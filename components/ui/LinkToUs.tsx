@@ -30,7 +30,7 @@ export default function LinkToUs() {
       id: 'html-text',
       title: 'Standard HTML Text Link',
       description:
-        'Recommended for editorial articles, tutorials, and creator resource directories. Standard voluntary links remain unqualified.',
+        'Recommended for editorial articles, tutorials, and creator resource directories.',
       code: '<a href="https://creovly.com" target="_blank" rel="noopener">Creovly</a>',
     },
     {
@@ -85,7 +85,7 @@ export default function LinkToUs() {
             </div>
             <div>
               <div className="text-xs font-semibold text-[var(--text-ink)]">Creovly Wordmark &amp; Aperture Mark</div>
-              <div className="text-[11px] font-mono text-[var(--text-muted)]">Vector SVG &bull; Modern-Minimal Canvas</div>
+              <div className="text-[11px] font-mono text-[var(--text-muted)]">Vector SVG &bull; 512&times;512 PNG</div>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -97,8 +97,8 @@ export default function LinkToUs() {
               Download SVG
             </a>
             <a
-              href="/apple-touch-icon.png"
-              download="creovly-mark.png"
+              href="/web-app-manifest-512x512.png"
+              download="creovly-mark-512x512.png"
               className="text-xs font-mono font-medium px-3 py-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] hover:text-[var(--brand-accent-deep)] hover:border-[var(--brand-accent)] transition-colors focus-ring"
             >
               Download PNG

@@ -18,5 +18,6 @@ export const logoRemover = {
   transparentLabel: 'Transparent PNG output',
   resultsPrompt: 'Select a logo with a solid background, then click Remove background to generate a transparent PNG.',
   noticePreserved: 'Enclosed letter openings (like O and D) remain protected while outer border-connected pixels are cleared.',
+  rightsNote: 'Only process logos and brand marks you own or have permission to edit.',
 };
 

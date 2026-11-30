@@ -1,21 +1,21 @@
 export const guides = {
   index: {
     heroBadge: 'Educational',
-    heroVerified: 'Verified Platform Standards',
+    heroVerified: 'Platform Standards',
     heading: 'Creator Guides & Benchmarks',
     subheading:
       'Engineered guides covering YouTube packaging standards, monetization mathematics, and pre-publish best practices with official platform citations.',
     readGuide: 'Read guide',
   },
   article: {
-    verifiedLabel: 'Verified Platform Standard',
-    lastVerifiedPrefix: 'Last verified:',
+    verifiedLabel: 'Platform Reference',
+    lastVerifiedPrefix: 'Updated:',
     officialSourcesHeading: 'Official Platform Citations',
     workedExampleHeading: 'Worked Practical Scenario',
     checklistHeading: 'Actionable Implementation Checklist',
     relatedToolsHeading: 'Related Creovly Tools',
     breadcrumbGuides: 'Creator Guides',
-    author: 'By Creovly Editorial Team',
+    author: 'By Rushi Anandgaonkar (Creovly)',
     sourcesDescription:
       'All technical specifications, aspect ratios, and revenue formulas in this guide are verified against official platform documentation:',
     keyTakeawayPrefix: 'Key Takeaway:',

@@ -20,7 +20,7 @@ export const calculator = {
     educationalLocalNote: 'All calculations execute locally in this browser session. The Copy action includes your inputs, formulas, and baseline assumptions for external spreadsheets or creator logs. No account sync, channel permissions, or cloud databases are required.',
   },
   revenue: {
-    title: 'Revenue scenario',
+    title: 'YouTube Revenue Calculator',
     fields: {
       views: { label: 'Monthly views', suffix: 'views' },
       low: { label: 'Lower RPM assumption (USD)', suffix: 'USD' },
@@ -37,7 +37,7 @@ export const calculator = {
     explanation: 'Actual revenue varies. The range comes entirely from your RPM assumptions.',
   },
   rpm: {
-    title: 'RPM calculation',
+    title: 'YouTube RPM Calculator',
     fields: {
       revenue: { label: 'Creator revenue in period (USD)', suffix: 'USD' },
       views: { label: 'Views in the same period', suffix: 'views' },
@@ -53,7 +53,7 @@ export const calculator = {
     explanation: 'This measures the revenue and view basis you entered. It does not infer CPM, monetized playbacks, or revenue trends.',
   },
   watchHours: {
-    title: 'Watch-hours scenario',
+    title: 'YouTube Watch Hours Calculator',
     fields: {
       current: { label: 'Current watch hours', suffix: 'hours' },
       goal: { label: 'Watch-hours goal', suffix: 'hours' },
@@ -75,7 +75,7 @@ export const calculator = {
     explanationAccumulation: 'A simple accumulation scenario. Expiring watch hours can make the actual timeline longer or prevent this goal being reached.',
   },
   monetization: {
-    title: 'Monthly income scenario',
+    title: 'YouTube Monetization Calculator',
     fields: {
       views: { label: 'Monthly views', suffix: 'views' },
       rpm: { label: 'Platform RPM assumption (USD)', suffix: 'USD' },

@@ -36,7 +36,7 @@ export const tools = {
     heading: 'Creator Pre-Publish Utilities',
     subheading: 'Zero sign-ups. Zero server uploads. Client-side tools to inspect thumbnails, optimize video titles, ensure Shorts UI safe zones, and model YouTube channel economics.',
     completeCatalog: 'Complete Catalog',
-    searchPlaceholder: 'Search tools (/)...',
+    searchPlaceholder: 'Search tools...',
     filterAll: 'All',
     toolsCount: '{count} {label} {status}',
     toolSingular: 'tool',

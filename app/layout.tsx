@@ -4,6 +4,7 @@ import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google';
 import Header from '@/components/layout/Header';
 import ConsentBanner from '@/components/feedback/ConsentBanner';
 import Footer from '@/components/layout/Footer';
+import SkipLink from '@/components/layout/SkipLink';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import '@/app/globals.css';
 
@@ -174,11 +175,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Google Tag Manager */}
+        {/* Google Tag Manager (Consent-gated) */}
         {/* eslint-disable-next-line @next/next/next-script-for-ga */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];function g(){w[l].push(arguments);}w.gtag=w.gtag||g;var c='denied';try{if(w.localStorage&&w.localStorage.getItem('creovly-consent')==='granted'){c='granted';}}catch(e){}g('consent','default',{analytics_storage:c,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});if(c!=='granted'){return;}w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
@@ -220,9 +221,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </noscript>
         {/* End Google Tag Manager (noscript) */}
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
+        <SkipLink />
         <TooltipProvider>
           <Header />
           <main id="main-content" className="flex-1 w-full focus:outline-none" tabIndex={-1}>

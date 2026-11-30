@@ -73,6 +73,32 @@ export function setConsentChoice(choice: ConsentChoice): void {
     }
   }
 
+  if (
+    choice === 'granted' &&
+    typeof document !== 'undefined' &&
+    typeof document.getElementsByTagName === 'function' &&
+    typeof document.createElement === 'function' &&
+    typeof window !== 'undefined'
+  ) {
+    const gtmSrc = 'https://www.googletagmanager.com/gtm.js?id=GTM-WFXB723W';
+    const alreadyLoaded = Array.from(document.getElementsByTagName('script')).some(
+      (s) => s.src === gtmSrc,
+    );
+    if (!alreadyLoaded) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      const firstScript = document.getElementsByTagName('script')[0];
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = gtmSrc;
+      if (firstScript?.parentNode) {
+        firstScript.parentNode.insertBefore(script, firstScript);
+      } else {
+        document.head?.appendChild(script);
+      }
+    }
+  }
+
   if (choice === 'denied') {
     purgeAnalyticsCookies();
   }

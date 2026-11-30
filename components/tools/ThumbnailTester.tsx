@@ -57,7 +57,7 @@ function ThumbImage({ thumb, duration, rounded }: { thumb: Thumb; duration: stri
   return (
     <div className={`relative aspect-video w-full overflow-hidden bg-black ${rounded}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={thumb.url} alt="" className="h-full w-full object-cover" />
+      <img src={thumb.url} alt={thumb.name || 'YouTube thumbnail preview'} className="h-full w-full object-cover" />
       {duration.trim() && (
         <span className="absolute bottom-1 right-1 rounded bg-black/80 px-1 py-px text-[11px] font-medium leading-4 text-white">
           {duration}

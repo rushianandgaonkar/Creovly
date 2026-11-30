@@ -30,7 +30,7 @@ function Avatar({ url, g, fill, size }: { url: string; g: Geometry; fill: string
   return (
     <span className="relative block shrink-0 overflow-hidden rounded-full" style={{ width: size, height: size, background: fill ?? undefined }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={url} alt="" draggable={false} className="absolute max-w-none select-none" style={imageStyle(g)} />
+      <img src={url} alt="Channel profile picture preview" draggable={false} className="absolute max-w-none select-none" style={imageStyle(g)} />
     </span>
   );
 }
@@ -212,7 +212,7 @@ export default function ProfilePictureResizer() {
                     style={{ background: fill ?? 'repeating-conic-gradient(#d4d4d4 0 25%, #ffffff 0 50%) 0 0 / 16px 16px' }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={previewUrl} alt="" draggable={false} className="pointer-events-none absolute max-w-none" style={imageStyle(g)} />
+                    <img src={previewUrl} alt="Profile picture circular crop preview" draggable={false} className="pointer-events-none absolute max-w-none" style={imageStyle(g)} />
                     <span aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(circle closest-side, transparent 99.5%, rgba(0,0,0,0.55) 100%)' }} />
                     <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full border-2 border-white/90" />
                   </div>

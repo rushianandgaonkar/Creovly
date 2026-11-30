@@ -3,25 +3,25 @@ export interface CalculatorField { key: string; label: string; suffix?: string; 
 export interface CalculatorDefinition { title: string; fields: CalculatorField[]; example: Record<string, string>; note: string }
 export const calculatorDefinitions: Record<CalculatorKind, CalculatorDefinition> = {
   revenue: {
-    title: 'Revenue scenario',
+    title: 'YouTube Revenue Calculator',
     fields: [{ key: 'views', label: 'Monthly views', suffix: 'views', integer: true }, { key: 'low', label: 'Lower RPM assumption (USD)', suffix: 'USD' }, { key: 'high', label: 'Upper RPM assumption (USD)', suffix: 'USD' }],
     example: { views: '150000', low: '2', high: '5' },
     note: 'Enter your own RPM range after YouTube’s share. No niche benchmarks or extra platform cut are applied. For Shorts, use engaged views and a Shorts RPM. Annual figures assume 12 identical months; they are scenarios, not forecasts.',
   },
   rpm: {
-    title: 'RPM calculation',
+    title: 'YouTube RPM Calculator',
     fields: [{ key: 'revenue', label: 'Creator revenue in period (USD)', suffix: 'USD' }, { key: 'views', label: 'Views in the same period', suffix: 'views', min: 1, integer: true }],
     example: { revenue: '1850', views: '420000' },
     note: 'Use revenue after YouTube’s share and views from the same period. For Shorts, enter engaged views. Include the revenue sources you intend to measure; ad-only revenue produces ad-only RPM. RPM cannot determine advertiser CPM.',
   },
   'watch-hours': {
-    title: 'Watch-hours scenario',
+    title: 'YouTube Watch Hours Calculator',
     fields: [{ key: 'current', label: 'Current watch hours', suffix: 'hours' }, { key: 'goal', label: 'Watch-hours goal', suffix: 'hours', min: 1 }, { key: 'monthly', label: 'Additional watch hours per month', suffix: 'hours' }, { key: 'duration', label: 'Average view duration', suffix: 'minutes', min: .01, max: 1440 }],
     example: { current: '1820', goal: '4000', monthly: '340', duration: '4.5' },
     note: 'The timeline assumes a constant pace and no hours expiring. It does not simulate YouTube’s rolling eligibility window or determine YPP eligibility. Shorts Feed watch time does not count toward the 4,000-hour path. Check the Earn tab in YouTube Studio.',
   },
   monetization: {
-    title: 'Monthly income scenario',
+    title: 'YouTube Monetization Calculator',
     fields: [{ key: 'views', label: 'Monthly views', suffix: 'views', integer: true }, { key: 'rpm', label: 'Platform RPM assumption (USD)', suffix: 'USD' }, { key: 'deals', label: 'Sponsorship deals per month', integer: true }, { key: 'fee', label: 'Fee per deal (USD)', suffix: 'USD' }, { key: 'affiliate', label: 'Monthly affiliate income (USD)', suffix: 'USD' }, { key: 'other', label: 'Other monthly income (USD)', suffix: 'USD' }, { key: 'costs', label: 'Monthly business costs (USD)', suffix: 'USD' }],
     example: { views: '150000', rpm: '4', deals: '1', fee: '2200', affiliate: '350', other: '0', costs: '500' },
     note: 'All amounts are USD assumptions. Platform income uses your RPM after YouTube’s share. Add only income not already included in that RPM to avoid double counting. Costs are subtracted once; taxes are not calculated. Subscriber count is not used to invent sponsorship rates.',

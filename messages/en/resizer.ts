@@ -32,7 +32,7 @@ export const resizer = {
     watermark: { label: 'Video Watermark', desc: '150 × 150 (Corner watermark badge)' },
   },
   warnings: {
-    bannerSafeZone: 'Only the central 1235 × 338 area is guaranteed visible across all mobile and tablet screens.',
+    bannerSafeZone: 'Only the central 1235 × 338 area is consistently visible across all mobile and tablet screens.',
     underSize: 'Your source is smaller than the target canvas. Upscaling can introduce softness or pixelation.',
   },
 };

@@ -126,6 +126,44 @@ export default function PrivacyContent() {
           </div>
         </section>
 
+        {/* Advertising & Third-Party Cookies */}
+        <section className="p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3">
+          <h2 className="text-base font-semibold text-[var(--text-ink)]">
+            {sections.advertisingTitle}
+          </h2>
+          <p>{sections.advertisingBody}</p>
+          <p className="text-xs text-[var(--text-muted)]">
+            {sections.advertisingOptOutPrefix}
+            <a
+              href="https://www.google.com/settings/ads"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--brand-accent-deep)] font-medium hover:underline"
+            >
+              {sections.advertisingOptOutGoogle}
+            </a>
+            {sections.advertisingOptOutMid}
+            <a
+              href="https://www.aboutads.info/choices/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--brand-accent-deep)] font-medium hover:underline"
+            >
+              {sections.advertisingOptOutAboutAds}
+            </a>
+            {sections.advertisingOptOutSuffix}
+          </p>
+        </section>
+
+        {/* Data Retention & Your Privacy Rights */}
+        <section className="p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3">
+          <h2 className="text-base font-semibold text-[var(--text-ink)]">
+            {sections.rightsTitle}
+          </h2>
+          <p>{sections.rightsRetention}</p>
+          <p>{sections.rightsList}</p>
+        </section>
+
         {/* Third-Party Links & Disclaimers */}
         <section className="p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3">
           <h2 className="text-base font-semibold text-[var(--text-ink)]">

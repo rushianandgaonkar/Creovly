@@ -402,8 +402,8 @@ export default function TagGenerator({}: TagGeneratorProps) {
                   style={{ width: `${charLimitPercentage}%` }}
                 />
               </div>
-              <div className="flex justify-between items-center text-[10px] font-mono text-[var(--text-muted)]">
-                <span>0</span>
+              <div className="flex justify-between items-center gap-2 text-[10px] font-mono text-[var(--text-muted)]">
+                <span>0</span>{' '}
                 {isOverLimit ? (
                   <span className="text-[var(--state-error-text)] font-bold">{tg.charLimitExceeded}</span>
                 ) : isWarningLimit ? (
@@ -412,7 +412,7 @@ export default function TagGenerator({}: TagGeneratorProps) {
                   <span className="text-[var(--brand-accent-deep)] font-medium">
                     {500 - totalCharacters} chars remaining
                   </span>
-                )}
+                )}{' '}
                 <span>500</span>
               </div>
             </div>
@@ -532,7 +532,15 @@ export default function TagGenerator({}: TagGeneratorProps) {
                 {tg.tagTipHeading}
               </span>
               <p className="text-[var(--text-body)] leading-relaxed">
-                {tg.tagTipBody}
+                {tg.tagTipBody}{' '}
+                <a
+                  href="https://support.google.com/youtube/answer/146402?hl=en"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--brand-accent-deep)] font-medium underline hover:no-underline"
+                >
+                  YouTube Help: Add tags to your YouTube videos
+                </a>
               </p>
             </div>
           </div>

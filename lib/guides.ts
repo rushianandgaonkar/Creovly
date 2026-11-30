@@ -399,12 +399,30 @@ export const guides: GuideItem[] = [
         description:
           'Official platform guidelines for pooled creator revenue sharing from vertical video in the YouTube Shorts feed.',
       },
+      {
+        label: 'YouTube Help: Advertiser-friendly content guidelines',
+        url: 'https://support.google.com/youtube/answer/6162278?hl=en',
+        description:
+          'Content suitability standards required to earn full ad revenue on YouTube videos and Shorts.',
+      },
+      {
+        label: 'YouTube Help: YouTube channel monetization policies (original content)',
+        url: 'https://support.google.com/youtube/answer/1311392?hl=en',
+        description:
+          'Rules on reused content, repetitious content, and original creator commentary for YPP approval.',
+      },
+      {
+        label: 'YouTube Help: Copyright and fair use overview',
+        url: 'https://support.google.com/youtube/answer/2797466?hl=en',
+        description:
+          'How copyright claims, strikes, and Content ID affect video monetization and channel standing.',
+      },
     ],
     contentSections: [
       {
         heading: '1. The two YouTube Partner Program eligibility tiers',
         body: 'YouTube offers two tiers of the YouTube Partner Program (YPP). The introductory tier (expanded access for fan funding) unlocks Super Thanks, Super Chat, Super Stickers, channel memberships, and YouTube Shopping. The requirements are: 500 subscribers, 3 valid public uploads in the last 90 days, AND either 3,000 valid public watch hours in the past 12 months OR 3 million public Shorts views in the past 90 days. The full revenue sharing tier unlocks ad revenue on long-form watch pages and Shorts feed ads. The requirements are: 1,000 subscribers, AND either 4,000 valid public watch hours in the past 12 months OR 10 million public Shorts views in the past 90 days. Note that availability for the 500-subscriber tier varies by country and region.',
-        keyTakeaway: 'You can start earning from fan funding at 500 subscribers and 3,000 watch hours, while full ad revenue sharing requires 1,000 subscribers and 4,000 watch hours.',
+        keyTakeaway: 'Fan-funding access requires 500 subscribers, 3 valid public uploads in 90 days, and either 3,000 watch hours (12 months) or 3M Shorts views (90 days). Full ad revenue sharing requires 1,000 subscribers and either 4,000 watch hours or 10M Shorts views (90 days).',
       },
       {
         heading: '2. Valid public watch hours vs invalid watch time',
@@ -424,7 +442,7 @@ export const guides: GuideItem[] = [
     ],
     workedExample: {
       title: 'Planning the Milestone Trajectory to 4,000 Watch Hours',
-      scenario: 'A creator has 850 subscribers and 2,400 public watch hours. They want to calculate how many views they need to complete the remaining 1,600 watch hours before their oldest hours begin expiring on the rolling 12-month window.',
+      scenario: 'A creator has 1,150 subscribers (above the 1,000-subscriber threshold) and 2,400 public watch hours. They want to calculate how many views they need to complete the remaining 1,600 watch hours before their oldest hours begin expiring on the rolling 12-month window.',
       steps: [
         'Calculate remaining hours: 4,000 goal − 2,400 current = 1,600 watch hours needed.',
         'Determine view requirements: With an average view duration of 4 minutes, each view yields 0.067 hours. 1,600 ÷ 0.067 = 24,000 views required.',
@@ -435,12 +453,12 @@ export const guides: GuideItem[] = [
     },
     checklist: [
       {
-        title: 'Subscriber Threshold',
-        detail: 'Reach 500 subscribers (for fan funding) or 1,000 subscribers (for ad revenue sharing).',
+        title: 'Subscriber & Upload Thresholds',
+        detail: 'Reach 500 subscribers + 3 public uploads in 90 days (for fan funding) or 1,000 subscribers (for full ad revenue sharing).',
       },
       {
         title: 'Watch Hours or Shorts Views',
-        detail: 'Accumulate 4,000 public watch hours in 12 months OR 10 million public Shorts views in 90 days.',
+        detail: 'For fan funding: 3,000 watch hours (12 months) or 3M Shorts views (90 days). For full ad revenue sharing: 4,000 watch hours (12 months) or 10M Shorts views (90 days).',
       },
       {
         title: '2-Step Verification',

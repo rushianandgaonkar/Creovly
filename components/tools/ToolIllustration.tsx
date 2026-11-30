@@ -462,9 +462,9 @@ export default function ToolIllustration({ toolId, className = '' }: ToolIllustr
           </div>
           <div className="flex flex-col items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/examples/avatar-vlog.png" alt="" width={48} height={48} className="w-12 h-12 rounded-full" loading="lazy" decoding="async" />
+            <img src="/examples/avatar-vlog.png" alt="Channel avatar 48px preview" width={48} height={48} className="w-12 h-12 rounded-full" loading="lazy" decoding="async" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/examples/avatar-vlog.png" alt="" width={24} height={24} className="w-6 h-6 rounded-full" loading="lazy" decoding="async" />
+            <img src="/examples/avatar-vlog.png" alt="Channel avatar 24px preview" width={24} height={24} className="w-6 h-6 rounded-full" loading="lazy" decoding="async" />
           </div>
           <div className="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded bg-black/80 border border-orange-400/40 text-[10px] font-semibold text-orange-200">
             1:1 • 800 × 800
@@ -506,7 +506,7 @@ export default function ToolIllustration({ toolId, className = '' }: ToolIllustr
             {[['w-[46%]', '1280×720'], ['w-[30%]', '640×480'], ['w-[18%]', '480×360']].map(([width, label]) => (
               <div key={label} className={`${width} space-y-1`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/examples/thumbnail-source.webp" alt="" width={160} height={90} className="aspect-video w-full rounded object-cover" loading="lazy" decoding="async" />
+                <img src="/examples/thumbnail-source.webp" alt={`YouTube thumbnail ${label} preview`} width={160} height={90} className="aspect-video w-full rounded object-cover" loading="lazy" decoding="async" />
                 <span className="block text-[10px] font-mono text-zinc-400">{label}</span>
               </div>
             ))}
@@ -521,7 +521,7 @@ export default function ToolIllustration({ toolId, className = '' }: ToolIllustr
             <div key={version} className="flex-1 min-w-0 space-y-1.5">
               <div className="relative aspect-video rounded-lg overflow-hidden bg-zinc-900">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={index ? '/examples/compressor-source.webp' : '/examples/thumbnail-source.webp'} alt="" width={160} height={90} className="w-full h-full object-cover" loading="lazy" decoding="async" />
+                <img src={index ? '/examples/compressor-source.webp' : '/examples/thumbnail-source.webp'} alt={`Thumbnail option ${version} preview`} width={160} height={90} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                 <span className="absolute bottom-1 right-1 rounded bg-black/80 px-1 text-[8px] font-medium text-white">10:24</span>
                 <span className="absolute top-1 left-1 rounded bg-white/90 px-1 text-[8px] font-bold">{version}</span>
               </div>

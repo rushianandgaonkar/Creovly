@@ -235,7 +235,7 @@ export default function LogoBackgroundRemover() {
           </div>
 
           <p className="text-xs text-[var(--text-muted)]">
-            {t.logoRemover.noticePreserved}
+            {t.logoRemover.noticePreserved} {t.logoRemover.rightsNote}
           </p>
         </>
       }

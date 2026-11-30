@@ -20,6 +20,17 @@ export const pages = {
       scopeTitle: 'Strict Platform Scope Discipline',
       scopeBody:
         'We believe creator software should never make false promises. Creovly tools do not claim to "guarantee viral views", fabricate algorithm secrets, or estimate inflated sponsorship values. All calculators operate on conservative platform mathematics and your explicit input parameters.',
+      noAccountTitle: 'Zero Account Friction',
+      noAccountBody:
+        'Every tool opens ready to use with no sign-up wall, OAuth channel permissions, or subscription paywall. Save drafts locally when you want, or clear your browser anytime.',
+      creatorTitle: 'Built & Maintained by Rushi Anandgaonkar',
+      creatorBody:
+        'Creovly is independently built and maintained by Rushi Anandgaonkar, a software engineer focused on fast, privacy-respecting creator utilities. Have feedback or a feature request? Write directly to support@creovly.com.',
+      attributionTitle: 'Media & Sample Asset Attribution',
+      attributionBody:
+        'Sample creator portraits and demonstration thumbnails used in tool previews include media licensed under Creative Commons Attribution (CC BY) via Wikimedia Commons.',
+      attributionWikimediaLabel: 'Wikimedia Commons',
+      attributionLicenseLabel: 'CC BY 4.0 License',
       disclaimerTitle: 'Independent Platform Boundaries',
       disclaimerBody:
         'Creovly is an independent software product developed for creators. YouTube™ is a registered trademark of Google LLC. Creovly is not affiliated with, endorsed by, or sponsored by YouTube or Google LLC.',
@@ -82,18 +93,18 @@ export const pages = {
   },
   privacy: {
     heroBadge: 'Data Transparency',
-    heroTag: 'Verified Client-Side Privacy',
+    heroTag: 'Client-Side Privacy',
     heading: 'Privacy Policy',
     subheading:
       'Creovly operates on a strict client-side architecture. We do not store, view, or transmit your media files or video drafts.',
-    lastUpdated: 'Last Updated: November 1, 2026',
+    lastUpdated: 'Last Updated: November 30, 2026',
     consentSettingsHeading: 'Cookie & Analytics Preferences',
-    consentGrantedText: 'Analytics cookies are currently allowed (with IP anonymization).',
+    consentGrantedText: 'Analytics cookies are currently allowed.',
     consentDeniedText: 'Analytics cookies are currently disabled. No tracking cookies are stored.',
     buttonRevoke: 'Disable Analytics Cookies',
     buttonGrant: 'Enable Analytics Cookies',
     sections: {
-      clientSideTitle: '1. 100% Client-Side Processing Architecture',
+      clientSideTitle: '1. Client-Side Processing Architecture',
       clientSideBody:
         'Unlike traditional creator SaaS platforms, all file processing tools on Creovly (including the YouTube Thumbnail Compressor, Thumbnail Resizer, Logo Background Remover, Shorts Safe Zone Checker, and Title Checker) execute entirely inside your local web browser session using modern Web APIs (HTML5 Canvas, File API, Web Workers, and local JavaScript threads).',
       clientSideItem1:
@@ -126,19 +137,32 @@ export const pages = {
         analyticsConsentDesc:
           'Stores your explicit analytics cookie choice (granted or denied) when responding to our consent banner.',
       },
-      analyticsTitle: '4. Analytics, Cookies & Consent Management',
+      analyticsTitle: '4. Analytics, Hosting, Cookies & Consent Management',
       analyticsBody:
-        'Creovly uses Google Tag Manager to deploy analytics tools, including Google Analytics 4 (GA4), which may use cookies to measure aggregate traffic metrics (such as daily active visitors, popular creator utilities, and device screen categories). We also store remembered user preferences such as your theme (light or dark mode) locally in your browser. You can manage or revoke analytics cookies at any time using the preferences below.',
+        'Creovly is hosted on Cloudflare Pages, which processes standard HTTP request logs for security and delivery. Creovly uses Google Tag Manager (GTM) to deploy Google Analytics 4 (GA4) only after you grant consent via the cookie banner or the preferences below; GTM does not load before consent. GA4 uses pseudonymous identifiers and cookies to measure aggregate traffic metrics. Remembered display preferences (creovly-theme) and your consent choice (creovly-consent) are stored in browser localStorage rather than HTTP cookies.',
       optOutPrefix:
         'You can also prevent your data from being used by Google Analytics across all websites by installing the ',
       optOutLinkText: 'Google Analytics Opt-out Browser Add-on',
       optOutSuffix: '.',
-      platformTitle: '5. Independent Platform Status & Fair Use',
+      advertisingTitle: '5. Advertising & Third-Party Cookies',
+      advertisingBody:
+        'When advertising is active on Creovly, third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites. Google’s use of advertising cookies (including the DoubleClick / IDE cookie) enables it and its partners to serve ads to visitors based on their visit to Creovly and/or other sites on the Internet.',
+      advertisingOptOutPrefix: 'You may opt out of personalized advertising by visiting ',
+      advertisingOptOutGoogle: 'Google Ads Settings',
+      advertisingOptOutMid: ' or by visiting ',
+      advertisingOptOutAboutAds: 'aboutads.info',
+      advertisingOptOutSuffix: '. For visitors in the EEA and UK, advertising and analytics cookies require your prior consent.',
+      rightsTitle: '6. Data Retention & Your Privacy Rights (GDPR / CCPA)',
+      rightsRetention:
+        'Retention: Browser localStorage keys remain on your device until you clear them. Support emails sent to support@creovly.com are retained only as long as needed to resolve your inquiry. Consented Google Analytics 4 event data follows standard 14-month retention.',
+      rightsList:
+        'Your Rights: Depending on your location (including the EEA, UK, California, and other US states), you have the right to request access to, correction of, or deletion of personal data we hold (such as support correspondence), to withdraw consent at any time, and to opt out of personalized advertising. Creovly does not sell personal information.',
+      platformTitle: '7. Independent Platform Status & Fair Use',
       platformBody:
         'Creovly is an independent software tool and is not affiliated with, endorsed by, sponsored by, or partner with YouTube, Google LLC, Alphabet Inc., or any of their subsidiaries. YouTube™ and the YouTube logo are registered trademarks of Google LLC.',
-      contactTitle: '6. Contact Data Protection Officer',
+      contactTitle: '8. Privacy & Data Protection Inquiries',
       contactBodyPrefix:
-        'If you have questions regarding this Privacy Policy or your data rights, please contact our team at ',
+        'For questions regarding this Privacy Policy or to exercise your data rights, please contact Rushi Anandgaonkar (Creovly Privacy Contact) at ',
       contactBodyMid: ' or use our ',
       contactFormLink: 'Contact Form',
     },

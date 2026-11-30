@@ -66,7 +66,6 @@ export const footerNavigation = {
         { name: 'Description Generator', href: '/tools/youtube-description-generator' },
         { name: 'Link Generator', href: '/tools/youtube-link-generator' },
         { name: 'Chapters & Timestamp Generator', href: '/tools/youtube-timestamp-generator' },
-        { name: 'Words to Minutes Calculator', href: '/tools/words-to-minutes-calculator' },
         { name: 'Title Checker & Analyzer', href: '/tools/youtube-title-checker' },
         { name: 'Pre-Publish Checklist', href: '/checklist' },
       ],
@@ -87,6 +86,7 @@ export const footerNavigation = {
       items: [
         { name: 'Publish Studio', href: '/studio' },
         { name: 'Pre-Publish Checklist', href: '/checklist' },
+        { name: 'Words to Minutes Calculator', href: '/tools/words-to-minutes-calculator' },
         { name: 'Creator Guides', href: '/guides' },
         { name: 'Pay per 1,000 Views Guide', href: '/guides/how-much-does-youtube-pay-per-1000-views' },
       ],

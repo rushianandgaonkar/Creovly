@@ -56,7 +56,7 @@ export default function ChannelNameGenerator({}: ChannelNameGeneratorProps) {
     noFavorites: 'No favorites saved yet. Click the bookmark icon on any name.',
     handleCheckTip: 'Check @handle availability in YouTube Studio or at youtube.com/@handle',
     emptyPrompt: 'Enter your niche or keywords and select a style archetype to generate creative YouTube channel names.',
-    aiBadge: 'Algorithmic Generator • 100% Client-Side',
+    aiBadge: 'Algorithmic Generator • In-Browser',
   };
 
   const [keyword, setKeyword] = useState('');

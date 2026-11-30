@@ -90,17 +90,54 @@ export default function AboutContent() {
                 03
               </div>
               <h3 className="text-base font-semibold text-[var(--text-ink)]">
-                {sections.disclaimerTitle}
+                {sections.noAccountTitle}
               </h3>
               <p className="text-xs text-[var(--text-body)] leading-relaxed">
-                {sections.disclaimerBody}
+                {sections.noAccountBody}
               </p>
             </SpotlightCard>
           </div>
         </section>
 
+        {/* Creator & Maintainer Bio */}
+        <section className="p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3">
+          <h2 className="text-base font-semibold text-[var(--text-ink)]">
+            {sections.creatorTitle}
+          </h2>
+          <p className="text-xs sm:text-sm text-[var(--text-body)] leading-relaxed">
+            {sections.creatorBody}
+          </p>
+        </section>
+
         {/* Media Kit & Brand Assets Section */}
         <LinkToUs />
+
+        {/* Media Attribution */}
+        <section className="p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-2">
+          <h2 className="text-base font-semibold text-[var(--text-ink)]">
+            {sections.attributionTitle}
+          </h2>
+          <p className="text-xs sm:text-sm text-[var(--text-body)] leading-relaxed">
+            {sections.attributionBody}{' '}
+            <a
+              href="https://commons.wikimedia.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--brand-accent-deep)] font-medium hover:underline"
+            >
+              {sections.attributionWikimediaLabel}
+            </a>{' '}
+            &bull;{' '}
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--brand-accent-deep)] font-medium hover:underline"
+            >
+              {sections.attributionLicenseLabel}
+            </a>
+          </p>
+        </section>
 
         {/* Independent Status Disclaimer & Legal Transparency */}
         <section className="p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] space-y-3">
