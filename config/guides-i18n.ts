@@ -127,36 +127,65 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       ],
       contentSections: [
         {
-          heading: '1. RPM vs CPM: The Crucial Structural Distinction',
-          body: 'Many creators confuse CPM (Cost Per Mille) with RPM (Revenue Per Mille). CPM is what advertisers pay to buy 1,000 ad impressions on YouTube before platform revenue cuts. In contrast, RPM measures your actual take-home revenue per 1,000 total video views, after YouTube takes its 45% revenue share on long-form content. Crucially, RPM includes views where no ads were served, and also aggregates earnings from YouTube Premium subscriptions, channel memberships, and Super Chat tips.',
-          keyTakeaway: 'CPM is what advertisers pay YouTube; RPM is what lands in your creator bank account per 1,000 views.',
+          heading: '1. What is RPM on YouTube? (Definition & CPM vs. RPM)',
+          body: 'RPM on YouTube stands for Revenue Per Mille (revenue per 1,000 views). It is the definitive creator-focused metric in YouTube Analytics that measures your actual net take-home earnings per 1,000 total video views across all monetized streams—after YouTube has already deducted its 45% platform cut. The official YouTube formula is: RPM = (Estimated Total Revenue / Total Views) × 1,000. To model your channel\'s exact numbers, use our free YouTube RPM Calculator. Many creators misunderstand YouTube earnings by conflating gross CPM with take-home RPM. CPM (Cost Per Mille) measures what advertisers pay for every 1,000 ad impressions served on your video before YouTube takes its 45% platform share. In contrast, RPM reflects what you actually take home. Because not every view triggers an ad impression, your RPM will virtually always be lower than your playback-based CPM.',
+          keyTakeaway: 'RPM measures your net take-home earnings per 1,000 total views across all native monetization features; CPM measures gross advertiser spend.',
         },
         {
-          heading: '2. The Revenue Mix: What Flows Into Creator RPM',
-          body: 'Unlike CPM which only tracks monetized ad impressions, your RPM reflects your blended channel monetization efficiency. If 40% of your viewers use ad blockers or view from geographic regions with low ad inventory, your CPM might remain high while your RPM drops significantly. Conversely, strong channel membership adoption and Super Thanks contributions lift your RPM well above baseline ad payouts.',
-          keyTakeaway: 'Maximize RPM by diversifying revenue streams beyond ad impressions into memberships, affiliate integrations, and Super Thanks.',
+          heading: '2. Avoiding the Double-Deduction Modeling Error',
+          body: 'A frequent error when modeling channel financials in spreadsheets or third-party tools is applying an additional 45% revenue cut to reported RPM figures. YouTube Studio RPM already has the platform revenue share deducted. When Studio reports an RPM of $4.50, that entire $4.50 belongs to your estimated earnings before local business taxes. Do not subtract 45% again from your RPM, or your financial forecasts will underestimate actual deposits by nearly half.',
+          keyTakeaway: 'Never deduct 45% from your YouTube Studio RPM; platform revenue share is already accounted for in that number.',
         },
         {
-          heading: '3. Platform Deductions & The Double-Counting Trap',
-          body: 'A widespread error when estimating channel income is subtracting YouTube’s 45% platform cut from the RPM reported in YouTube Studio. The RPM figure in your YouTube Studio analytics is already your net take-home metric. Deducting 45% again will underestimate your true financial yield by almost half. Furthermore, Shorts monetization follows a completely different pooled allocation model where creator payouts are based on your channel’s share of total nationwide Shorts views rather than direct per-video ad bidding.',
-          keyTakeaway: 'Never subtract 45% from YouTube Studio RPM; it has already been deducted by the platform.',
+          heading: '3. What Revenue is Included in Your RPM?',
+          body: 'Unlike advertiser CPM, which only tracks in-stream ads, RPM reflects your blended creator earnings across multiple native monetization features. This includes in-stream video ads, YouTube Premium subscription revenue allocations, Channel Memberships, Super Chat, Super Stickers, and Super Thanks. However, RPM excludes external business revenue such as direct brand sponsorships, affiliate marketing links, and merchandise sold through off-platform storefronts.',
+          keyTakeaway: 'RPM aggregates all native YouTube monetization (Ads, Premium, Memberships, Super Thanks) into one metric per 1,000 views.',
+        },
+        {
+          heading: '4. Long-Form vs. Shorts Revenue Mechanics',
+          body: 'Long-form videos and YouTube Shorts operate on fundamentally different monetization models. For standard long-form videos, revenue is tied directly to ad auctions on your specific video, with creators receiving 55% of net ad revenue. In YouTube Shorts, ad revenue from the Shorts Feed is aggregated into a pooled Creator Pool by country or territory. A portion of the pool pays music licensing fees, and the remaining Creator Pool allocates 45% of revenue to creators based on their proportion of total Shorts views. Because Shorts views accumulate at massive volumes with minimal ad density per swipe, Shorts RPMs typically range significantly lower than long-form RPMs.',
+          keyTakeaway: 'Long-form yields 55% of direct ad revenue; Shorts distributes 45% from a pooled creator fund based on total relative views.',
+        },
+        {
+          heading: '5. Four Primary Drivers That Shift Your Channel RPM',
+          body: 'Four variables determine your channel RPM: audience geographic distribution (Tier 1 regions command higher ad rates than emerging markets), content niche commercial intent (finance, software, and real estate attract higher advertiser bidding than general gaming or entertainment), seasonal ad spend cycles (advertisers surge budgets in Q4 holidays and reset in January), and average percentage viewed (longer watch duration creates mid-roll ad opportunities).',
+          keyTakeaway: 'Audience location, topic intent, seasonal auction cycles, and video length dictate your realized RPM.',
         },
       ],
       workedExample: {
-        title: 'Accurately Calculating Take-Home Channel Revenue',
-        scenario: 'A technology review channel accumulates 250,000 monthly views. YouTube Studio displays a reported RPM of $4.80 and a playback-based CPM of $11.50.',
+        title: 'Comparing Long-Form vs. Shorts Scenario Modeling',
+        scenario: 'A channel produces both long-form educational tutorials and short-form clips, generating 250,000 long-form views and 2,000,000 Shorts views in a single month.',
         steps: [
-          'Recognize that playback-based CPM ($11.50) is advertiser gross spend, while Studio RPM ($4.80) is the creator’s net earnings metric per 1,000 total views.',
-          'Avoid the double deduction trap: do not subtract 45% from the $4.80 RPM metric.',
-          'Multiply total monthly views by net RPM: (250,000 / 1,000) × $4.80 = $1,200. Add supplemental revenue (e.g., $425 in channel memberships) for total take-home revenue of $1,625.',
+          'Analyze long-form performance: 250,000 views with an observed Studio net RPM of $6.20.',
+          'Calculate long-form earnings: 250,000 × ($6.20 / 1,000) = $1,550.00 net.',
+          'Analyze Shorts performance: 2,000,000 views from the Shorts pooled feed with an observed RPM of $0.08.',
+          'Calculate Shorts earnings: 2,000,000 × ($0.08 / 1,000) = $160.00 net.',
+          'Add channel memberships: $240.00 from 50 recurring channel members.',
+          'Total take-home revenue: $1,550.00 + $160.00 + $240.00 = $1,950.00 (no double platform deduction).',
         ],
-        conclusion: 'The creator earns $1,625 net ad and membership income. Deducting 45% by mistake would have artificially deflated their estimated ad earnings to $660.',
+        conclusion: 'Separating long-form and Shorts models ensures realistic expectations: long-form drives core ad income while Shorts expands reach.',
       },
       checklist: [
-        { title: 'Isolate Long-Form from Shorts Metrics', detail: 'Evaluate long-form videos and Shorts separately due to distinct monetization mechanics.' },
-        { title: 'Verify Deductions Have Occurred', detail: 'Confirm that calculations use net Studio RPM rather than applying redundant platform revenue cuts.' },
-        { title: 'Audit Geographic View Distribution', detail: 'Review your audience geography report; high Tier 1 percentages (US, UK, CA, AU) substantially increase RPM.' },
-        { title: 'Calculate Multi-Stream Blended RPM', detail: 'Sum ad earnings, memberships, and viewer tipping to establish your true blended channel RPM.' },
+        {
+          title: 'Model Using Net RPM',
+          detail: 'Base cash flow forecasts on verified net RPM rather than gross advertiser CPM.',
+        },
+        {
+          title: 'Avoid Double Deduction',
+          detail: 'Do not subtract the 45% platform split from Studio RPM values; it is already deducted.',
+        },
+        {
+          title: 'Separate Long-Form from Shorts',
+          detail: 'Never combine long-form and Shorts views into a single average RPM expectation.',
+        },
+        {
+          title: 'Account for Geographic Blends',
+          detail: 'Review Studio geography reports to understand how viewer country mix impacts blended RPM.',
+        },
+        {
+          title: 'Plan for Seasonality Swings',
+          detail: 'Anticipate lower RPMs in January and February following peak Q4 holiday ad demand.',
+        },
       ],
       faqs: [
         {
@@ -333,9 +362,9 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       ],
       contentSections: [
         {
-          heading: '1. The two YouTube Partner Program eligibility tiers',
+          heading: '1. YouTube monetization requirements: the two YPP eligibility tiers',
           body: 'YouTube offers two tiers of the YouTube Partner Program (YPP). The introductory tier (expanded access for fan funding) unlocks Super Thanks, Super Chat, Super Stickers, channel memberships, and YouTube Shopping. The requirements are: 500 subscribers, 3 valid public uploads in the last 90 days, AND either 3,000 valid public watch hours in the past 12 months OR 3 million public Shorts views in the past 90 days. The full revenue sharing tier unlocks ad revenue on long-form watch pages and Shorts feed ads. The requirements are: 1,000 subscribers, AND either 4,000 valid public watch hours in the past 12 months OR 10 million public Shorts views in the past 90 days. Note that availability for the 500-subscriber tier varies by country and region.',
-          keyTakeaway: 'You can start earning from fan funding at 500 subscribers and 3,000 watch hours, while full ad revenue sharing requires 1,000 subscribers and 4,000 watch hours.',
+          keyTakeaway: 'Fan-funding access requires 500 subscribers, 3 valid public uploads in 90 days, and either 3,000 watch hours (12 months) or 3M Shorts views (90 days). Full ad revenue sharing requires 1,000 subscribers and either 4,000 watch hours or 10M Shorts views (90 days).',
         },
         {
           heading: '2. Valid public watch hours vs invalid watch time',
@@ -355,7 +384,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       ],
       workedExample: {
         title: 'Planning the Milestone Trajectory to 4,000 Watch Hours',
-        scenario: 'A creator has 850 subscribers and 2,400 public watch hours. They want to calculate how many views they need to complete the remaining 1,600 watch hours before their oldest hours begin expiring on the rolling 12-month window.',
+        scenario: 'A creator has 1,150 subscribers (above the 1,000-subscriber threshold) and 2,400 public watch hours. They want to calculate how many views they need to complete the remaining 1,600 watch hours before their oldest hours begin expiring on the rolling 12-month window.',
         steps: [
           'Calculate remaining hours: 4,000 goal − 2,400 current = 1,600 watch hours needed.',
           'Determine view requirements: With an average view duration of 4 minutes, each view yields 0.067 hours. 1,600 ÷ 0.067 = 24,000 views required.',
@@ -366,12 +395,12 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       },
       checklist: [
         {
-          title: 'Subscriber Threshold',
-          detail: 'Reach 500 subscribers (for fan funding) or 1,000 subscribers (for ad revenue sharing).',
+          title: 'Subscriber & Upload Thresholds',
+          detail: 'Reach 500 subscribers + 3 public uploads in 90 days (for fan funding) or 1,000 subscribers (for full ad revenue sharing).',
         },
         {
           title: 'Watch Hours or Shorts Views',
-          detail: 'Accumulate 4,000 public watch hours in 12 months OR 10 million public Shorts views in 90 days.',
+          detail: 'For fan funding: 3,000 watch hours (12 months) or 3M Shorts views (90 days). For full ad revenue sharing: 4,000 watch hours (12 months) or 10M Shorts views (90 days).',
         },
         {
           title: '2-Step Verification',
@@ -388,8 +417,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       ],
       faqs: [
         {
-          question: 'What are the requirements to get monetized on YouTube?',
-          answer: 'For full ad revenue sharing, you need 1,000 subscribers and either 4,000 valid public watch hours in the past 12 months or 10 million public Shorts views in the past 90 days. An introductory fan-funding tier is available at 500 subscribers and 3,000 watch hours.',
+          question: 'What are the YouTube monetization requirements?',
+          answer: 'For full ad revenue sharing, you need 1,000 subscribers and either 4,000 valid public watch hours in the past 12 months or 10 million public Shorts views in the past 90 days. An introductory fan-funding tier is available at 500 subscribers, 3 public uploads in the last 90 days, and either 3,000 watch hours or 3 million Shorts views.',
         },
         {
           question: 'Do YouTube Shorts watch hours count toward the 4,000 hours?',

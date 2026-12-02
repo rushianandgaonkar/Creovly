@@ -125,6 +125,12 @@ test('RPM guide addresses "what is rpm on youtube" search intent with definition
   const guidesConfig = load('config/guides-i18n.ts');
   const enGuide = guidesConfig.getLocalizedGuide('decoding-youtube-rpm', 'en');
   assert.ok(enGuide.faqs.some((f) => f.question.toLowerCase().includes('what is rpm on youtube')), 'en FAQ missing "what is rpm on youtube"');
+  // The rendered English page uses the en i18n sections, not lib/guides.ts
+  assert.ok(enGuide.contentSections[0].heading.toLowerCase().includes('what is rpm on youtube'), 'rendered en H2 missing "what is rpm on youtube"');
+
+  const monEn = guidesConfig.getLocalizedGuide('youtube-monetization-requirements', 'en');
+  assert.ok(monEn.contentSections[0].heading.toLowerCase().includes('youtube monetization requirements'));
+  assert.ok(!monEn.workedExample.scenario.includes('850 subscribers'), 'worked example must start above 1,000 subscribers');
 
   for (const loc of ['es', 'ja', 'fr', 'de', 'pt', 'ko', 'it']) {
     const locGuide = guidesConfig.getLocalizedGuide('decoding-youtube-rpm', loc);

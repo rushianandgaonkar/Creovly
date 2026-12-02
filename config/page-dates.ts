@@ -42,10 +42,10 @@ export const pageLastModified: Record<string, string> = {
   '/tools/engagement-rate-calculator': '2026-11-17',
 
   '/guides/youtube-thumbnail-blueprint': '2026-11-20',
-  '/guides/decoding-youtube-rpm': '2026-11-22',
+  '/guides/decoding-youtube-rpm': '2026-12-02',
   '/guides/youtube-shorts-safe-zone': '2026-11-17',
   '/guides/youtube-banner-size': '2026-11-17',
-  '/guides/youtube-monetization-requirements': '2026-11-17',
+  '/guides/youtube-monetization-requirements': '2026-12-02',
   '/guides/how-to-change-youtube-thumbnail': '2026-11-17',
   '/guides/how-much-does-youtube-pay-per-1000-views': '2026-11-22',
 };

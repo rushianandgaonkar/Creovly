@@ -420,7 +420,7 @@ export const guides: GuideItem[] = [
     ],
     contentSections: [
       {
-        heading: '1. The two YouTube Partner Program eligibility tiers',
+        heading: '1. YouTube monetization requirements: the two YPP eligibility tiers',
         body: 'YouTube offers two tiers of the YouTube Partner Program (YPP). The introductory tier (expanded access for fan funding) unlocks Super Thanks, Super Chat, Super Stickers, channel memberships, and YouTube Shopping. The requirements are: 500 subscribers, 3 valid public uploads in the last 90 days, AND either 3,000 valid public watch hours in the past 12 months OR 3 million public Shorts views in the past 90 days. The full revenue sharing tier unlocks ad revenue on long-form watch pages and Shorts feed ads. The requirements are: 1,000 subscribers, AND either 4,000 valid public watch hours in the past 12 months OR 10 million public Shorts views in the past 90 days. Note that availability for the 500-subscriber tier varies by country and region.',
         keyTakeaway: 'Fan-funding access requires 500 subscribers, 3 valid public uploads in 90 days, and either 3,000 watch hours (12 months) or 3M Shorts views (90 days). Full ad revenue sharing requires 1,000 subscribers and either 4,000 watch hours or 10M Shorts views (90 days).',
       },
