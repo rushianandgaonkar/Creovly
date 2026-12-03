@@ -364,7 +364,7 @@ export const toolPlaybookTranslations: Record<Locale, PlaybookI18n> = {
       ],
       'youtube-thumbnail-compressor': [
         { title: '画像ファイルを指定', body: '1枚〜最大10枚のサムネイル（各20MB以内）を選択します。画像はブラウザ内で1枚ずつ安全に処理されます。' },
-        { title: '目標容量を設定', body: 'YouTube Studioの2MB上限に合わせて容量スライダーと出力形式（JPEG/PNG/WebP）を指定します。' },
+        { title: '目標容量を設定', body: 'アップロードを速くするため、容量スライダーと出力形式（JPEG/PNG/WebP）を指定します。' },
         { title: '品質比較と一括保存', body: '圧縮結果の画質と容量を確認し、個別ダウンロードまたはZIP一括書き出しを行います。' },
       ],
       'youtube-shorts-safe-zone': [
@@ -515,7 +515,7 @@ export const toolPlaybookTranslations: Record<Locale, PlaybookI18n> = {
       ],
       'youtube-thumbnail-compressor': [
         { title: 'Importez vos miniatures', body: 'Sélectionnez 1 à 10 images (max 20 Mo chacune). Le traitement s\'effectue entièrement dans votre navigateur.' },
-        { title: 'Définissez la taille cible', body: 'Ajustez le curseur sous le plafond de 2 Mo de YouTube Studio mobile et choisissez le format de sortie.' },
+        { title: 'Définissez la taille cible', body: 'Réglez la taille cible (un fichier plus léger s’importe plus vite) et choisissez le format de sortie.' },
         { title: 'Comparez et téléchargez', body: 'Vérifiez la netteté et le poids final, puis téléchargez chaque image individuellement ou dans une archive ZIP.' },
       ],
       'youtube-shorts-safe-zone': [
@@ -666,7 +666,7 @@ export const toolPlaybookTranslations: Record<Locale, PlaybookI18n> = {
       ],
       'youtube-thumbnail-compressor': [
         { title: 'Bilder hochladen', body: 'Wählen Sie 1–10 Thumbnails (max. 20 MB je Datei). Die Verarbeitung erfolgt lokal in Ihrem Browser.' },
-        { title: 'Zielgröße festlegen', body: 'Schieberegler unter das 2-MB-Limit der mobilen YouTube-App einstellen und Dateiformat wählen.' },
+        { title: 'Zielgröße festlegen', body: 'Zielgröße einstellen (kleinere Dateien laden schneller hoch) und Dateiformat wählen.' },
         { title: 'Qualität prüfen & sichern', body: 'Bildschärfe kontrollieren und Dateien einzeln oder als komprimiertes ZIP-Archiv herunterladen.' },
       ],
       'youtube-shorts-safe-zone': [
@@ -817,7 +817,7 @@ export const toolPlaybookTranslations: Record<Locale, PlaybookI18n> = {
       ],
       'youtube-thumbnail-compressor': [
         { title: 'Selecione as suas miniaturas', body: 'Carregue de 1 a 10 imagens (até 20 MB cada). O processamento ocorre 100% no seu navegador sem envio para servidores.' },
-        { title: 'Defina o tamanho pretendido', body: 'Ajuste o limite abaixo do teto de 2 MB do YouTube Studio para telemóveis e escolha o formato final (JPEG/PNG/WebP).' },
+        { title: 'Defina o tamanho pretendido', body: 'Ajuste o tamanho pretendido (ficheiros mais leves carregam mais depressa) e escolha o formato final (JPEG/PNG/WebP).' },
         { title: 'Compare a qualidade e guarde', body: 'Examine a nitidez e o peso final. Descarregue cada ficheiro individualmente ou num arquivo ZIP unificado.' },
       ],
       'youtube-shorts-safe-zone': [
@@ -968,7 +968,7 @@ export const toolPlaybookTranslations: Record<Locale, PlaybookI18n> = {
       ],
       'youtube-thumbnail-compressor': [
         { title: '썸네일 파일 추가', body: '최대 20MB 용량의 썸네일 1~10장을 선택합니다. 파일은 외부 서버 전송 없이 브라우저 내에서 안전하게 처리됩니다.' },
-        { title: '목표 용량 슬라이더 설정', body: 'YouTube Studio 모바일 업로드 한도인 2MB 이하로 용량을 설정하고 원하는 출력 포맷을 지정합니다.' },
+        { title: '목표 용량 슬라이더 설정', body: '더 빠른 업로드를 위해 목표 용량을 설정하고 원하는 출력 포맷을 지정합니다.' },
         { title: '품질 비교 및 일괄 다운로드', body: '압축 결과를 확인한 후 개별 파일로 받거나 ZIP 압축 파일로 한 번에 다운로드합니다.' },
       ],
       'youtube-shorts-safe-zone': [
@@ -1119,7 +1119,7 @@ export const toolPlaybookTranslations: Record<Locale, PlaybookI18n> = {
       ],
       'youtube-thumbnail-compressor': [
         { title: 'Carica le tue miniature', body: 'Seleziona da 1 a 10 immagini (fino a 20 MB ciascuna). L\'elaborazione avviene al 100% nel tuo browser senza upload esterni.' },
-        { title: 'Imposta il peso desiderato', body: 'Regola il cursore sotto la soglia di 2 MB imposta dall\'app mobile di YouTube Studio e scegli il formato di output.' },
+        { title: 'Imposta il peso desiderato', body: 'Regola il peso desiderato (i file più leggeri si caricano più in fretta) e scegli il formato di output.' },
         { title: 'Controlla la nitidezza e salva', body: 'Verifica la qualità visiva e scarica i file singolarmente oppure raccolti in un comodo archivio ZIP compresso.' },
       ],
       'youtube-shorts-safe-zone': [
@@ -1296,10 +1296,10 @@ export const toolSeoContent: Record<Locale, ToolSeoContent> = {
       aspectRatio: 'Aspect Ratio',
       aspectRatioVal: '16:9',
       maxSize: 'Max File Size',
-      maxSizeVal: "2 MB mobile, 50 MB desktop",
+      maxSizeVal: "50 MB",
       formats: 'Formats',
       formatsVal: "JPG, PNG",
-      note: "YouTube recommends 3840 × 2160 at 16:9, with a minimum width of 640 pixels; 1280 × 720 also works. Files can be up to 2 MB in the mobile app and 50 MB on desktop.",
+      note: "YouTube recommends 3840 × 2160 at 16:9, with a minimum width of 640 pixels; 1280 × 720 also works. Files can be up to 50 MB, on desktop or in the mobile app.",
     },
     bannerSpecs: {
       heading: 'YouTube banner size specifications',
@@ -1343,10 +1343,10 @@ export const toolSeoContent: Record<Locale, ToolSeoContent> = {
       aspectRatio: 'Relación de aspecto',
       aspectRatioVal: '16:9',
       maxSize: 'Peso máximo',
-      maxSizeVal: "2 MB móvil, 50 MB ordenador",
+      maxSizeVal: "50 MB",
       formats: 'Formatos',
       formatsVal: "JPG, PNG",
-      note: "YouTube recomienda 3840 × 2160 en 16:9, con un ancho mínimo de 640 píxeles; 1280 × 720 también funciona. Hasta 2 MB en la app móvil y 50 MB en ordenador.",
+      note: "YouTube recomienda 3840 × 2160 en 16:9, con un ancho mínimo de 640 píxeles; 1280 × 720 también funciona. Hasta 50 MB, en ordenador o en la app móvil.",
     },
     bannerSpecs: {
       heading: 'Especificaciones del tamaño de banner de YouTube',
@@ -1390,10 +1390,10 @@ export const toolSeoContent: Record<Locale, ToolSeoContent> = {
       aspectRatio: 'アスペクト比',
       aspectRatioVal: '16:9',
       maxSize: '最大容量',
-      maxSizeVal: "モバイル2MB、PC 50MB",
+      maxSizeVal: "50MB",
       formats: '対応形式',
       formatsVal: "JPG, PNG",
-      note: "YouTubeの推奨は3840 × 2160（16:9）、最小幅640ピクセルで、1280 × 720も使えます。容量はモバイルアプリで2MB、パソコンで50MBまでです。",
+      note: "YouTubeの推奨は3840 × 2160（16:9）、最小幅640ピクセルで、1280 × 720も使えます。容量はパソコンでもモバイルアプリでも50MBまでです。",
     },
     bannerSpecs: {
       heading: 'YouTubeバナーの公式サイズ規格',
@@ -1437,10 +1437,10 @@ export const toolSeoContent: Record<Locale, ToolSeoContent> = {
       aspectRatio: "Format d'image",
       aspectRatioVal: '16:9',
       maxSize: 'Poids maximal',
-      maxSizeVal: "2 Mo mobile, 50 Mo ordinateur",
+      maxSizeVal: "50 Mo",
       formats: 'Formats acceptés',
       formatsVal: "JPG, PNG",
-      note: "YouTube recommande 3840 × 2160 en 16:9, avec une largeur minimale de 640 pixels ; 1280 × 720 fonctionne aussi. Jusqu’à 2 Mo dans l’application mobile et 50 Mo sur ordinateur.",
+      note: "YouTube recommande 3840 × 2160 en 16:9, avec une largeur minimale de 640 pixels ; 1280 × 720 fonctionne aussi. Jusqu’à 50 Mo, sur ordinateur comme dans l’application mobile.",
     },
     bannerSpecs: {
       heading: 'Spécifications de la taille de bannière YouTube',
@@ -1484,10 +1484,10 @@ export const toolSeoContent: Record<Locale, ToolSeoContent> = {
       aspectRatio: 'Seitenverhältnis',
       aspectRatioVal: '16:9',
       maxSize: 'Max. Dateigröße',
-      maxSizeVal: "2 MB mobil, 50 MB Desktop",
+      maxSizeVal: "50 MB",
       formats: 'Dateiformate',
       formatsVal: "JPG, PNG",
-      note: "YouTube empfiehlt 3840 × 2160 im Format 16:9 bei mindestens 640 Pixeln Breite; 1280 × 720 funktioniert auch. Bis 2 MB in der mobilen App und 50 MB am Computer.",
+      note: "YouTube empfiehlt 3840 × 2160 im Format 16:9 bei mindestens 640 Pixeln Breite; 1280 × 720 funktioniert auch. Bis 50 MB, am Computer wie in der mobilen App.",
     },
     bannerSpecs: {
       heading: 'YouTube-Banner-Größe & Richtlinien',
@@ -1531,10 +1531,10 @@ export const toolSeoContent: Record<Locale, ToolSeoContent> = {
       aspectRatio: 'Proporção da tela',
       aspectRatioVal: '16:9',
       maxSize: 'Tamanho máximo',
-      maxSizeVal: "2 MB celular, 50 MB computador",
+      maxSizeVal: "50 MB",
       formats: 'Formatos aceitos',
       formatsVal: "JPG, PNG",
-      note: "O YouTube recomenda 3840 × 2160 em 16:9, com largura mínima de 640 pixels; 1280 × 720 também funciona. Até 2 MB no app para celular e 50 MB no computador.",
+      note: "O YouTube recomenda 3840 × 2160 em 16:9, com largura mínima de 640 pixels; 1280 × 720 também funciona. Até 50 MB, no computador ou no app para celular.",
     },
     bannerSpecs: {
       heading: 'Especificações do tamanho de banner do YouTube',
@@ -1578,10 +1578,10 @@ export const toolSeoContent: Record<Locale, ToolSeoContent> = {
       aspectRatio: '화면 비율',
       aspectRatioVal: '16:9',
       maxSize: '최대 파일 크기',
-      maxSizeVal: "모바일 2MB, PC 50MB",
+      maxSizeVal: "50MB",
       formats: '지원 포맷',
       formatsVal: "JPG, PNG",
-      note: "유튜브 권장 크기는 3840 × 2160(16:9), 최소 너비 640픽셀이며 1280 × 720도 사용할 수 있습니다. 모바일 앱은 2MB, PC는 50MB까지입니다.",
+      note: "유튜브 권장 크기는 3840 × 2160(16:9), 최소 너비 640픽셀이며 1280 × 720도 사용할 수 있습니다. PC와 모바일 앱 모두 50MB까지입니다.",
     },
     bannerSpecs: {
       heading: '유튜브 채널 배너 크기 및 규격',
@@ -1625,10 +1625,10 @@ export const toolSeoContent: Record<Locale, ToolSeoContent> = {
       aspectRatio: 'Proporzioni',
       aspectRatioVal: '16:9',
       maxSize: 'Peso massimo',
-      maxSizeVal: "2 MB smartphone, 50 MB computer",
+      maxSizeVal: "50 MB",
       formats: 'Formati supportati',
       formatsVal: "JPG, PNG",
-      note: "YouTube consiglia 3840 × 2160 in 16:9, con una larghezza minima di 640 pixel; anche 1280 × 720 funziona. Fino a 2 MB nell’app mobile e 50 MB da computer.",
+      note: "YouTube consiglia 3840 × 2160 in 16:9, con una larghezza minima di 640 pixel; anche 1280 × 720 funziona. Fino a 50 MB, da computer o dall’app mobile.",
     },
     bannerSpecs: {
       heading: 'Dimensioni e specifiche banner YouTube',

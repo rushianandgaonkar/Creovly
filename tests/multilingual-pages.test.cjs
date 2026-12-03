@@ -182,7 +182,8 @@ test('all 8 languages render complete Privacy content with verified legal disclo
     'creovly-studio-draft-v1',
     'creovly-checklist',
     'creovly-theme',
-    'creovly-analytics-consent',
+    'creovly-consent', // must match CONSENT_STORAGE_KEY in lib/consent.ts
+    'creovly_channel_name_favorites',
   ];
 
   for (const locale of LOCALES) {
@@ -266,17 +267,19 @@ test('all 8 languages render complete About and Contact page content', () => {
     assert.ok(about, `About translations missing for ${locale}`);
     assert.ok(about.breadcrumb && about.breadcrumb.length >= 2);
     assert.ok(about.sections.missionTitle && about.sections.missionTitle.length > 3);
-    assert.ok(about.sections.principlesTag && about.sections.principlesTag.length > 3);
-    assert.ok(about.sections.differenceTitle && about.sections.differenceTitle.length > 3);
-    assert.ok(about.sections.privacyTitle && about.sections.privacyTitle.length > 3);
-    assert.ok(about.sections.supportTitle && about.sections.supportTitle.length > 3);
-    assert.ok(about.sections.ctaHeading && about.sections.ctaHeading.length > 3);
+    assert.ok(about.sections.principlesTitle && about.sections.principlesTitle.length > 3);
+    assert.equal(about.sections.principles.length, 4, `About principles in '${locale}' must have 4 entries`);
+    assert.ok(about.sections.developerTitle && about.sections.developerTitle.length > 3);
+    assert.ok(about.sections.developerBio.includes('{name}'), `About developerBio in '${locale}' must keep {name}`);
+    assert.ok(about.sections.portraitAlt.includes('{name}'), `About portraitAlt in '${locale}' must keep {name}`);
+    assert.ok(about.glanceTools.includes('{count}'), `About glanceTools in '${locale}' must keep {count}`);
+    assert.ok(about.sections.feedbackTitle && about.sections.feedbackTitle.length > 3);
 
     // Contact Page
     const contact = messages.pages.contact;
     assert.ok(contact, `Contact translations missing for ${locale}`);
     assert.ok(contact.sidebar.directTitle && contact.sidebar.directTitle.length > 3);
-    assert.ok(contact.sidebar.responseTitle && contact.sidebar.responseTitle.length > 3);
+    assert.equal(contact.sidebar.responseBody, undefined, `Contact in '${locale}' must not promise a response time`);
     assert.ok(contact.sidebar.featuresTitle && contact.sidebar.featuresTitle.length > 3);
     assert.ok(contact.form.launchEmailApp && contact.form.launchEmailApp.length > 3);
     assert.ok(contact.form.copiedNotification && contact.form.copiedNotification.length > 1);

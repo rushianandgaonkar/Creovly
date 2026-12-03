@@ -9,7 +9,7 @@ const items = [
   },
   {
     q: 'What should I check before uploading a video?',
-    a: 'Confirm the thumbnail is 16:9 and under the 2 MB limit that applies to mobile uploads, keep key text clear of the timestamp badge, and check that the first words of your title still read well when a phone feed truncates it. Publish Studio gathers these checks in one place.',
+    a: 'Confirm the thumbnail is 16:9 and within YouTube’s 50 MB file limit, keep key text clear of the timestamp badge, and check that the first words of your title still read well when a phone feed truncates it. Publish Studio gathers these checks in one place.',
   },
   {
     q: 'Do I need an account?',

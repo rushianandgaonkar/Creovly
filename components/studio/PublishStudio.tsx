@@ -212,7 +212,6 @@ export default function PublishStudio() {
           <fieldset disabled={!!busy} className="grid sm:grid-cols-2 gap-4 min-w-0">
             <legend className="sr-only">Image preparation settings</legend>
             <Select id="studio-fit" label={t.studio.packagingSection.framingLabel} value={draft.fit} onChange={event => change({ fit: event.target.value as StudioDraft['fit'] }, true)} options={[{ value: 'contain', label: t.studio.packagingSection.fitContain }, { value: 'cover', label: t.studio.packagingSection.fitCover }]} />
-            {draft.kind === 'video' && <Select id="studio-device" label={t.studio.packagingSection.uploadProfileLabel} value={draft.uploadDevice} onChange={event => change({ uploadDevice: event.target.value as StudioDraft['uploadDevice'] })} options={[{ value: 'mobile', label: t.studio.packagingSection.profileMobile }, { value: 'desktop', label: t.studio.packagingSection.profileDesktop }]} />}
           </fieldset>
           <p className="text-xs text-[var(--text-body)]">{t.studio.packagingSection.prepareHelp.replace('{dimensions}', draft.kind === 'video' ? '1280 × 720' : '1080 × 1920')} <LocalizedLink href="/tools/youtube-thumbnail-resizer" className="underline focus-ring text-[var(--brand-accent-deep)]">resizer</LocalizedLink>.</p>
           <div className="flex flex-wrap gap-2">

@@ -45,11 +45,11 @@ export interface LocalizedGuideData {
 export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>> = {
   en: {
     'youtube-thumbnail-blueprint': {
-      title: 'YouTube Thumbnail Size: 1280×720 Dimensions, 2 MB Limit & CTR Tips',
+      title: 'YouTube Thumbnail Size: 1280×720 Dimensions, 50 MB Limit & CTR Tips',
       seoTitle: 'YouTube Thumbnail Size, Limits & CTR Guide',
       category: 'Visual Packaging',
       readTime: '6 min read',
-      description: "YouTube recommends 3840×2160 thumbnails at 16:9, and 1280×720 still works. Files can be 2 MB on mobile and 50 MB on desktop, in JPG or PNG. See safe zones and how to resize or compress yours.",
+      description: "YouTube recommends 3840×2160 thumbnails at 16:9, and 1280×720 still works. Files can be up to 50 MB, in JPG or PNG. See safe zones and how to resize or compress yours.",
       officialSources: [
         {
           label: 'YouTube Help: Add video thumbnails',
@@ -59,8 +59,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       contentSections: [
         {
           heading: "1. YouTube thumbnail size in 2026: 3840×2160 recommended, 1280×720 still works",
-          body: "YouTube’s help page recommends 3840×2160 pixels for video thumbnails, at a 16:9 aspect ratio, with a minimum width of 640 pixels. 1280×720 is still a common size and meets both rules, so existing templates keep working. Upload as JPG or PNG. The file size limit depends on where you upload: 2 MB in the YouTube Studio mobile app and 50 MB on desktop. Shorts thumbnails use 9:16, with 2160×3840 recommended and a minimum height of 640 pixels.",
-          keyTakeaway: "Design at 16:9, export at 3840×2160 if you can (1280×720 also works), save as JPG or PNG, and stay under 2 MB if you upload from your phone.",
+          body: "YouTube’s help page recommends 3840×2160 pixels for video thumbnails, at a 16:9 aspect ratio, with a minimum width of 640 pixels. 1280×720 is still a common size and meets both rules, so existing templates keep working. Upload as JPG or PNG. Files can be up to 50 MB, whether you upload from a computer or the YouTube Studio mobile app. Shorts thumbnails use 9:16, with 2160×3840 recommended and a minimum height of 640 pixels.",
+          keyTakeaway: "Design at 16:9, export at 3840×2160 if you can (1280×720 also works), save as JPG or PNG, and stay under 50 MB.",
         },
         {
           heading: '2. YouTube thumbnail aspect ratio and framing standards',
@@ -82,7 +82,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         title: 'Resolving the Mobile Upload Failure Trap',
         scenario: 'A gaming creator designs a high-detail 1440p thumbnail in Photoshop. The uncompressed PNG weighs 4.8 MB. When attempting to upload the thumbnail via the YouTube Studio mobile app on iOS while traveling, the upload continuously fails with a generic error code.',
         steps: [
-          'Identify the root cause: The YouTube Studio mobile app strictly enforces a 2 MB ceiling on thumbnail uploads, even though desktop web uploads allow up to 50 MB.',
+          'Identify the root cause: YouTube accepts thumbnails up to 50 MB, so the size itself is allowed. A heavy file is simply slow to send over a weak mobile connection.',
           'Downscale the canvas from 2560×1440 down to the platform standard 1280×720 (16:9), eliminating unnecessary pixel overhead without visual fidelity loss on retina screens.',
           'Pass the graphic through local client-side WebAssembly compression, exporting as an optimized JPEG with 85% quality encoding to reduce the file payload to 420 KB.',
         ],
@@ -90,18 +90,18 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       },
       checklist: [
         { title: 'Verify Canvas Resolution', detail: 'Ensure your canvas is precisely 1280×720 pixels (16:9 aspect ratio) with a minimum width of 640px.' },
-        { title: 'Enforce the 2 MB Ceiling', detail: 'Compress your final image file below 2 MB to guarantee seamless mobile Studio app uploads.' },
+        { title: 'Stay Under 50 MB', detail: 'Keep the file under YouTube’s 50 MB limit, and compress large files so they upload quickly from your phone.' },
         { title: 'Clear the Timestamp Dead Zone', detail: 'Audit the bottom-right 20% width and 15% height to ensure no critical text, faces, or logos are obscured by the duration overlay.' },
         { title: 'Pass the 15% Mobile Zoom Test', detail: 'Zoom out to 15% scale on your monitor to verify that focal silhouettes and primary typography remain instantly legible.' },
       ],
       faqs: [
         {
           question: 'What size is a YouTube thumbnail?',
-          answer: "YouTube recommends 3840 × 2160 pixels at 16:9, with a minimum width of 640 pixels; 1280 × 720 also works. Use JPG or PNG. The mobile app accepts files up to 2 MB and desktop uploads up to 50 MB.",
+          answer: "YouTube recommends 3840 × 2160 pixels at 16:9, with a minimum width of 640 pixels; 1280 × 720 also works. Use JPG or PNG. Files can be up to 50 MB, from a computer or the mobile app.",
         },
         {
           question: "What are YouTube's official thumbnail dimensions and file size limits?",
-          answer: "YouTube recommends 3840 × 2160 pixels at 16:9, with a minimum width of 640 pixels; 1280 × 720 also works. Use JPG or PNG. The mobile app accepts files up to 2 MB and desktop uploads up to 50 MB.",
+          answer: "YouTube recommends 3840 × 2160 pixels at 16:9, with a minimum width of 640 pixels; 1280 × 720 also works. Use JPG or PNG. Files can be up to 50 MB, from a computer or the mobile app.",
         },
         {
           question: "Where is the thumbnail timestamp dead zone?",
@@ -455,7 +455,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         },
         {
           heading: '3. How to change a thumbnail on the YouTube Studio mobile app',
-          body: 'Open the YouTube Studio app on iOS or Android. Tap "Content" in the bottom navigation bar and select the video. Tap the Edit icon (pencil) at the top of the screen, then tap the pencil icon in the upper-left corner of the thumbnail preview. Tap "Change" to select a new image from your device photos, crop if prompted, tap "Done", and select "Save". Remember that mobile uploads strictly enforce a 2 MB file limit.',
+          body: 'Open the YouTube Studio app on iOS or Android. Tap "Content" in the bottom navigation bar and select the video. Tap the Edit icon (pencil) at the top of the screen, then tap the pencil icon in the upper-left corner of the thumbnail preview. Tap "Change" to select a new image from your device photos, crop if prompted, tap "Done", and select "Save". The file can be up to 50 MB.',
           keyTakeaway: 'Tap the pencil edit icon in the YouTube Studio mobile app to replace your thumbnail on the go.',
         },
         {
@@ -465,8 +465,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         },
         {
           heading: '5. Technical preparation: dimensions and compression',
-          body: 'For optimal visual quality, prepare your image to 1280 × 720 resolution (16:9 aspect ratio) using Creovly’s YouTube Thumbnail Resizer. Ensure the file weight is under 2 MB with our YouTube Thumbnail Compressor to avoid mobile upload rejections. For full CTR optimization strategies, read The YouTube Thumbnail Blueprint.',
-          keyTakeaway: 'Format thumbnails to 1280 × 720 and compress below 2 MB before uploading to ensure fast processing and zero upload errors.',
+          body: 'For optimal visual quality, prepare your image to 1280 × 720 resolution (16:9 aspect ratio) using Creovly’s YouTube Thumbnail Resizer. If the file is large, shrink it with our YouTube Thumbnail Compressor so it uploads faster (YouTube’s limit is 50 MB). For full CTR optimization strategies, read The YouTube Thumbnail Blueprint.',
+          keyTakeaway: 'Format thumbnails to 1280 × 720, stay under 50 MB, and compress large files so they upload faster.',
         },
       ],
       workedExample: {
@@ -492,7 +492,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         },
         {
           title: 'File Size Compliance',
-          detail: 'Ensure file is under 2 MB for mobile Studio compatibility.',
+          detail: 'Keep the file under YouTube’s 50 MB limit.',
         },
         {
           title: 'Format Selection',
@@ -635,11 +635,11 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
 
   es: {
     'youtube-thumbnail-blueprint': {
-      title: 'Tamaño de miniatura de YouTube: 1280×720, límite de 2 MB y CTR',
+      title: 'Tamaño de miniatura de YouTube: 1280×720, límite de 50 MB y CTR',
       seoTitle: 'Miniaturas de YouTube: tamaño, límites y CTR',
       category: 'Presentación visual',
       readTime: '6 min de lectura',
-      description: "YouTube recomienda miniaturas de 3840×2160 en 16:9, y 1280×720 sigue funcionando. Hasta 2 MB en móvil y 50 MB en ordenador, en JPG o PNG. Consulta zonas seguras y cómo redimensionar o comprimir.",
+      description: "YouTube recomienda miniaturas de 3840×2160 en 16:9, y 1280×720 sigue funcionando. Hasta 50 MB, en JPG o PNG. Consulta zonas seguras y cómo redimensionar o comprimir.",
       officialSources: [
         {
           label: 'Ayuda de YouTube: Añadir miniaturas de vídeo',
@@ -649,8 +649,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       contentSections: [
         {
           heading: "1. Tamaño de miniatura de YouTube en 2026: 3840×2160 recomendado, 1280×720 sigue funcionando",
-          body: "La ayuda de YouTube recomienda 3840×2160 píxeles para las miniaturas de vídeo, con relación 16:9 y un ancho mínimo de 640 píxeles. 1280×720 sigue siendo un tamaño habitual y cumple ambas reglas, así que tus plantillas siguen sirviendo. Súbela en JPG o PNG. El límite de peso depende de dónde la subas: 2 MB en la app móvil de YouTube Studio y 50 MB en ordenador. Las miniaturas de Shorts usan 9:16, con 2160×3840 recomendado y una altura mínima de 640 píxeles.",
-          keyTakeaway: "Diseña en 16:9, exporta a 3840×2160 si puedes (1280×720 también vale), guarda en JPG o PNG y no superes 2 MB si subes desde el móvil.",
+          body: "La ayuda de YouTube recomienda 3840×2160 píxeles para las miniaturas de vídeo, con relación 16:9 y un ancho mínimo de 640 píxeles. 1280×720 sigue siendo un tamaño habitual y cumple ambas reglas, así que tus plantillas siguen sirviendo. Súbela en JPG o PNG. El archivo puede pesar hasta 50 MB, tanto desde un ordenador como desde la app móvil de YouTube Studio. Las miniaturas de Shorts usan 9:16, con 2160×3840 recomendado y una altura mínima de 640 píxeles.",
+          keyTakeaway: "Diseña en 16:9, exporta a 3840×2160 si puedes (1280×720 también vale), guarda en JPG o PNG y no superes 50 MB.",
         },
         {
           heading: '2. Legibilidad pensada para móvil y prueba a escala reducida',
@@ -667,7 +667,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         title: 'Solución del error de subida en la app móvil',
         scenario: 'Un creador diseña una miniatura en 1440p en Photoshop con un archivo PNG de 4,8 MB. Al intentar subirla desde la aplicación móvil de YouTube Studio, la subida falla repetidamente con un error genérico.',
         steps: [
-          'Identificar la causa: la aplicación móvil YouTube Studio exige un límite estricto de 2 MB, a diferencia de la versión de escritorio que admite hasta 50 MB.',
+          'Identificar la causa: YouTube acepta miniaturas de hasta 50 MB, así que el tamaño está permitido. Un archivo pesado simplemente tarda en enviarse con una conexión móvil débil.',
           'Redimensionar el lienzo de 2560×1440 al estándar de plataforma de 1280×720 (16:9) sin pérdida visual perceptible.',
           'Comprimir mediante WebAssembly local exportando en JPEG con calidad al 85% para reducir el archivo a 420 KB.',
         ],
@@ -675,14 +675,14 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       },
       checklist: [
         { title: 'Verificar resolución del lienzo', detail: 'Asegúrate de que el lienzo mide exactamente 1280×720 píxeles (relación 16:9) con un mínimo de 640px.' },
-        { title: 'Cumplir el límite de 2 MB', detail: 'Comprime el archivo final por debajo de 2 MB para evitar rechazos en la app de YouTube Studio móvil.' },
+        { title: 'No superar 50 MB', detail: 'Mantén el archivo por debajo del límite de 50 MB de YouTube y comprime los archivos grandes para subirlos rápido desde el móvil.' },
         { title: 'Despejar la zona de duración', detail: 'Comprueba que no hay textos ni rostros clave en el 20% inferior derecho de la miniatura.' },
         { title: 'Comprobar zoom al 15%', detail: 'Reduce la vista al 15% en tu monitor para verificar que el sujeto y el texto son legibles a tamaño de móvil.' },
       ],
       faqs: [
         {
           question: "¿Cuáles son las dimensiones y límites de peso oficiales para miniaturas de YouTube?",
-          answer: "YouTube recomienda 3840 × 2160 píxeles en 16:9, con un ancho mínimo de 640 píxeles; 1280 × 720 también funciona. Usa JPG o PNG. La app móvil acepta hasta 2 MB y el ordenador hasta 50 MB.",
+          answer: "YouTube recomienda 3840 × 2160 píxeles en 16:9, con un ancho mínimo de 640 píxeles; 1280 × 720 también funciona. Usa JPG o PNG. El archivo puede pesar hasta 50 MB, desde ordenador o desde la app móvil.",
         },
         {
           question: "¿Dónde está la zona muerta de la marca de tiempo en la miniatura?",
@@ -1120,7 +1120,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "3. Cómo cambiar la miniatura en la app móvil de YouTube Studio",
-                "body": "Abre la app YouTube Studio en iOS o Android. Ve a \"Contenido\", selecciona el vídeo y pulsa el icono de lápiz (Editar). Luego pulsa el icono de lápiz sobre la miniatura, toca \"Cambiar\", selecciona la imagen de tu galería y guarda los cambios. Recuerda que el límite en móvil es de 2 MB.",
+                "body": "Abre la app YouTube Studio en iOS o Android. Ve a \"Contenido\", selecciona el vídeo y pulsa el icono de lápiz (Editar). Luego pulsa el icono de lápiz sobre la miniatura, toca \"Cambiar\", selecciona la imagen de tu galería y guarda los cambios. El archivo puede pesar hasta 50 MB.",
                 "keyTakeaway": "Usa el icono del lápiz en la app móvil de YouTube Studio para cambiar miniaturas estés donde estés."
             },
             {
@@ -1130,7 +1130,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "5. Preparación técnica: dimensiones y compresión",
-                "body": "Para una visualización nítida, prepara tu imagen a 1280 × 720 (16:9) usando el Redimensionador de Miniaturas de Creovly. Asegúrate de que pese menos de 2 MB con nuestro Compresor de Miniaturas para evitar errores de subida en móviles.",
+                "body": "Para una visualización nítida, prepara tu imagen a 1280 × 720 (16:9) usando el Redimensionador de Miniaturas de Creovly. Si el archivo es grande, redúcelo con nuestro Compresor de Miniaturas para subirlo más rápido (el límite de YouTube es 50 MB).",
                 "keyTakeaway": "Configura las miniaturas en 1280 × 720 y comprímelas por debajo de 2 MB antes de subirlas."
             }
         ],
@@ -1157,7 +1157,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "title": "Límite de tamaño de archivo",
-                "detail": "Asegura que el archivo pese menos de 2 MB para admitir subidas móviles."
+                "detail": "Mantén el archivo por debajo del límite de 50 MB de YouTube."
             },
             {
                 "title": "Formato admitido",
@@ -1188,10 +1188,10 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
 
   ja: {
     'youtube-thumbnail-blueprint': {
-      title: 'YouTubeサムネイルのサイズ：1280×720、2MB制限とCTRのコツ',
+      title: 'YouTubeサムネイルのサイズ：1280×720、50MB制限とCTRのコツ',
       category: 'ビジュアル設計',
       readTime: '読了目安 6分',
-      description: "YouTubeが推奨するサムネイルは3840×2160（16:9）で、1280×720も使えます。容量はモバイル2MB、パソコン50MBまで、形式はJPGまたはPNG。セーフゾーンやリサイズ・圧縮の方法も解説します。",
+      description: "YouTubeが推奨するサムネイルは3840×2160（16:9）で、1280×720も使えます。容量は50MBまで、形式はJPGまたはPNG。セーフゾーンやリサイズ・圧縮の方法も解説します。",
       officialSources: [
         {
           label: 'YouTubeヘルプ：動画のサムネイルを追加する',
@@ -1201,8 +1201,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       contentSections: [
         {
           heading: "1. 2026年のYouTubeサムネイルサイズ：推奨は3840×2160、1280×720も可",
-          body: "YouTubeのヘルプでは、動画のサムネイルに3840×2160ピクセル、アスペクト比16:9、最小幅640ピクセルを推奨しています。1280×720も一般的なサイズで両方の条件を満たすため、既存のテンプレートはそのまま使えます。形式はJPGまたはPNGです。容量の上限はアップロード方法で異なり、YouTube Studioモバイルアプリでは2MB、パソコンでは50MBです。ショートのサムネイルは9:16で、推奨は2160×3840、最小の高さは640ピクセルです。",
-          keyTakeaway: "16:9で作成し、可能なら3840×2160で書き出し（1280×720も可）、JPGまたはPNGで保存。スマホからアップロードするなら2MB未満に抑えましょう。",
+          body: "YouTubeのヘルプでは、動画のサムネイルに3840×2160ピクセル、アスペクト比16:9、最小幅640ピクセルを推奨しています。1280×720も一般的なサイズで両方の条件を満たすため、既存のテンプレートはそのまま使えます。形式はJPGまたはPNGです。容量の上限は、パソコンでもYouTube Studioモバイルアプリでも50MBです。ショートのサムネイルは9:16で、推奨は2160×3840、最小の高さは640ピクセルです。",
+          keyTakeaway: "16:9で作成し、可能なら3840×2160で書き出し（1280×720も可）、JPGまたはPNGで保存。50MB未満に抑えましょう。",
         },
         {
           heading: '2. モバイルファーストの視認性と縮小表示テスト',
@@ -1219,7 +1219,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         title: 'スマホアプリでのアップロード失敗の解消',
         scenario: '1440pで作成した4.8MBのPNGサムネイルを、YouTube Studioモバイルアプリからアップロードしようとしたところ、エラーで拒否される事態が発生。',
         steps: [
-          '原因を特定：モバイルアプリはデスクトップと異なり、厳格な2MBファイル上限が存在します。',
+          '原因を特定：YouTubeは50MBまでのサムネイルを受け付けるため、容量自体は問題ありません。重いファイルは弱いモバイル回線では送信に時間がかかります。',
           'キャンバスを公式推奨の1280×720（16:9）にリサイズし、過剰なピクセルを削減。',
           'ブラウザ内のWebAssemblyでJPEG品質85%に最適化圧縮し、ファイル容量を420KBに圧縮。',
         ],
@@ -1227,14 +1227,14 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       },
       checklist: [
         { title: 'キャンバス解像度を確認', detail: '1280×720ピクセル（16:9、最小幅640px）に設定されているか確認します。' },
-        { title: '2MB制限を遵守', detail: 'モバイルアプリでの拒否を防ぐため、容量を2MB以下に圧縮します。' },
+        { title: '50MB未満に収める', detail: 'YouTubeの上限50MB未満に収め、大きなファイルはスマホから素早くアップロードできるよう圧縮します。' },
         { title: '再生時間バッジの死角を回避', detail: '右下の幅20%・高さ15%に重要な文字や被写体がないか確認します。' },
         { title: '15%縮小プレビューを実施', detail: 'モニター上で15%に縮小し、スマホ画面でも一瞬で内容が伝わるか検証します。' },
       ],
       faqs: [
         {
           question: "YouTubeサムネイルの公式推奨サイズとファイル容量上限は？",
-          answer: "YouTubeの推奨は3840 × 2160ピクセル（16:9）、最小幅640ピクセルで、1280 × 720も使えます。形式はJPGまたはPNG。モバイルアプリは2MBまで、パソコンからは50MBまでアップロードできます。",
+          answer: "YouTubeの推奨は3840 × 2160ピクセル（16:9）、最小幅640ピクセルで、1280 × 720も使えます。形式はJPGまたはPNG。パソコンからでもモバイルアプリからでも50MBまでアップロードできます。",
         },
         {
           question: "サムネイルの右下デッドゾーンとは何ですか？",
@@ -1665,7 +1665,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "3. スマホアプリ（YouTube Studio）でサムネイルを変更する手順",
-                "body": "iOSまたはAndroidの「YouTube Studioアプリ」を開きます。「コンテンツ」から該当動画をタップし、画面上部の鉛筆アイコン（編集）を押します。さらにサムネイル左上の鉛筆アイコンをタップし、「変更」からスマホ内の画像を選択して「完了」>「保存」をタップします。スマホからのアップロードは2MB制限が厳格に適用されます。",
+                "body": "iOSまたはAndroidの「YouTube Studioアプリ」を開きます。「コンテンツ」から該当動画をタップし、画面上部の鉛筆アイコン（編集）を押します。さらにサムネイル左上の鉛筆アイコンをタップし、「変更」からスマホ内の画像を選択して「完了」>「保存」をタップします。ファイルは50MBまでアップロードできます。",
                 "keyTakeaway": "スマホのYouTube Studioアプリで鉛筆アイコンをタップすれば、外出先でもサムネイルを差し替え可能です。"
             },
             {
@@ -1675,7 +1675,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "5. 技術仕様：解像度1280×720とファイル容量2MBの事前準備",
-                "body": "高画質な表示のために、Creovlyのサムネイルリサイズツールで1280 × 720（16:9）に整え、Creovlyのサムネイル圧縮ツールで2MB以下に圧縮してからアップロードしてください。モバイルアプリでのアップロード失敗を防げます。",
+                "body": "高画質な表示のために、Creovlyのサムネイルリサイズツールで1280 × 720（16:9）に整え、ファイルが大きい場合はCreovlyのサムネイル圧縮ツールで軽くしてからアップロードすると速く終わります（YouTubeの上限は50MB）。",
                 "keyTakeaway": "1280 × 720ピクセルにリサイズし、2MB以下に圧縮してからアップロードするのが鉄則です。"
             }
         ],
@@ -1701,8 +1701,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "detail": "サムネイル画像が公式推奨の16:9比率になっているか確認。"
             },
             {
-                "title": "ファイル容量2MB以下",
-                "detail": "スマホ Studioでのアップロードを想定し、2MB以下に圧縮。"
+                "title": "ファイル容量50MB未満",
+                "detail": "YouTubeの上限50MB未満に収め、大きなファイルは圧縮。"
             },
             {
                 "title": "カラープロファイルsRGB",
@@ -1724,7 +1724,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "question": "カスタムサムネイルがアップロードできない原因は？",
-                "answer": "アカウントの電話番号確認（中級機能）が完了していない場合、自作サムネイルはアップロードできません。また、ファイルサイズが上限（モバイル2MB、PC 50MB）を超えている場合もエラーになります。"
+                "answer": "アカウントの電話番号確認（中級機能）が完了していない場合、自作サムネイルはアップロードできません。また、ファイルサイズが上限（50MB）を超えている場合もエラーになります。"
             }
         ]
     },
@@ -1733,11 +1733,11 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
 
   fr: {
     'youtube-thumbnail-blueprint': {
-      title: 'Taille de miniature YouTube : 1280×720, limite de 2 Mo et CTR',
+      title: 'Taille de miniature YouTube : 1280×720, limite de 50 Mo et CTR',
       seoTitle: 'Miniatures YouTube : dimensions, limites et CTR',
       category: 'Packaging visuel',
       readTime: '6 min de lecture',
-      description: "YouTube recommande des miniatures de 3840×2160 en 16:9, et 1280×720 fonctionne toujours. Jusqu’à 2 Mo sur mobile et 50 Mo sur ordinateur, en JPG ou PNG. Zones sûres, redimensionnement et compression.",
+      description: "YouTube recommande des miniatures de 3840×2160 en 16:9, et 1280×720 fonctionne toujours. Jusqu’à 50 Mo, en JPG ou PNG. Zones sûres, redimensionnement et compression.",
       officialSources: [
         {
           label: 'Aide YouTube : Ajouter des miniatures vidéo',
@@ -1747,8 +1747,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       contentSections: [
         {
           heading: "1. Taille de miniature YouTube en 2026 : 3840×2160 recommandé, 1280×720 toujours valable",
-          body: "L’aide YouTube recommande 3840×2160 pixels pour les miniatures de vidéo, au ratio 16:9, avec une largeur minimale de 640 pixels. 1280×720 reste une taille courante et respecte ces deux règles, vos modèles existants restent donc valables. Importez en JPG ou PNG. La limite de poids dépend de l’endroit d’où vous importez : 2 Mo dans l’application mobile YouTube Studio et 50 Mo sur ordinateur. Les miniatures de Shorts sont en 9:16, avec 2160×3840 recommandé et une hauteur minimale de 640 pixels.",
-          keyTakeaway: "Créez en 16:9, exportez en 3840×2160 si possible (1280×720 convient aussi), enregistrez en JPG ou PNG et restez sous 2 Mo si vous importez depuis votre téléphone.",
+          body: "L’aide YouTube recommande 3840×2160 pixels pour les miniatures de vidéo, au ratio 16:9, avec une largeur minimale de 640 pixels. 1280×720 reste une taille courante et respecte ces deux règles, vos modèles existants restent donc valables. Importez en JPG ou PNG. Le fichier peut peser jusqu’à 50 Mo, depuis un ordinateur comme depuis l’application mobile YouTube Studio. Les miniatures de Shorts sont en 9:16, avec 2160×3840 recommandé et une hauteur minimale de 640 pixels.",
+          keyTakeaway: "Créez en 16:9, exportez en 3840×2160 si possible (1280×720 convient aussi), enregistrez en JPG ou PNG et restez sous 50 Mo.",
         },
         {
           heading: '2. Lisibilité mobile et test à échelle réduite',
@@ -1765,7 +1765,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         title: 'Résolution de l’erreur de téléversement sur l’application mobile',
         scenario: 'Un créateur conçoit une miniature 1440p de 4,8 Mo dans Photoshop. Lors de la mise en ligne via l’application mobile YouTube Studio, le téléversement échoue systématiquement.',
         steps: [
-          'Identifier la cause : l’application mobile YouTube Studio impose un plafond strict de 2 Mo, contrairement au web de bureau qui accepte 50 Mo.',
+          'Identifier la cause : YouTube accepte des miniatures jusqu’à 50 Mo, la taille est donc autorisée. Un fichier lourd est simplement lent à envoyer avec une connexion mobile faible.',
           'Redimensionner le plan de travail à 1280×720 (16:9), éliminant les pixels superflus sans perte de qualité perçue.',
           'Compresser en local via WebAssembly au format JPEG à 85% de qualité pour ramener le fichier à 420 Ko.',
         ],
@@ -1773,14 +1773,14 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       },
       checklist: [
         { title: 'Vérifier la résolution', detail: 'Assurez-vous que l’image mesure 1280×720 pixels (16:9) avec une largeur minimale de 640px.' },
-        { title: 'Respecter le plafond de 2 Mo', detail: 'Compressez le fichier sous 2 Mo pour éviter les rejets sur l’app mobile YouTube Studio.' },
+        { title: 'Rester sous 50 Mo', detail: 'Gardez le fichier sous la limite de 50 Mo de YouTube et compressez les gros fichiers pour les importer vite depuis votre téléphone.' },
         { title: 'Dégager la zone du minuteur', detail: 'Vérifiez qu’aucun texte ou visage ne se trouve dans les 20% en largeur et 15% en hauteur inférieurs droits.' },
         { title: 'Effectuer le test à 15%', detail: 'Dézoomez à 15% pour vous assurer que le sujet principal et le texte restent lisibles sur mobile.' },
       ],
       faqs: [
         {
           question: "Quelles sont les dimensions et limites de taille officielles pour une miniature YouTube ?",
-          answer: "YouTube recommande 3840 × 2160 pixels en 16:9, avec une largeur minimale de 640 pixels ; 1280 × 720 fonctionne aussi. Utilisez JPG ou PNG. L’application mobile accepte jusqu’à 2 Mo et l’ordinateur jusqu’à 50 Mo.",
+          answer: "YouTube recommande 3840 × 2160 pixels en 16:9, avec une largeur minimale de 640 pixels ; 1280 × 720 fonctionne aussi. Utilisez JPG ou PNG. Le fichier peut peser jusqu’à 50 Mo, depuis un ordinateur ou l’application mobile.",
         },
         {
           question: "Où se trouve la zone masquée par le minuteur sur la miniature ?",
@@ -2222,8 +2222,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "keyTakeaway": "Choisissez votre image de Short lors de l’importation mobile ; le remplacement après publication n’est pas supporté sur PC."
             },
             {
-                "heading": "5. Caractéristiques techniques : 1280×720 et moins de 2 Mo",
-                "body": "Pour un rendu parfait, formatez votre visuel en 1280 × 720 pixels (ratio 16:9) avec le Redimensionneur de Miniatures Creovly. Réduisez le poids sous 2 Mo avec le Compresseur de Miniatures Creovly pour éviter tout blocage sur mobile.",
+                "heading": "5. Caractéristiques techniques : 1280×720 et poids du fichier",
+                "body": "Pour un rendu parfait, formatez votre visuel en 1280 × 720 pixels (ratio 16:9) avec le Redimensionneur de Miniatures Creovly. Si le fichier est lourd, allégez-le avec le Compresseur de Miniatures Creovly pour l’importer plus vite (la limite de YouTube est de 50 Mo).",
                 "keyTakeaway": "Respectez le format 1280 × 720 et compressez le fichier sous 2 Mo avant importation."
             }
         ],
@@ -2249,8 +2249,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "detail": "1280 × 720 pixels avec ratio 16:9."
             },
             {
-                "title": "Poids du fichier sous 2 Mo",
-                "detail": "Assurer la compatibilité avec l’application Studio mobile."
+                "title": "Poids du fichier sous 50 Mo",
+                "detail": "Respecter la limite de 50 Mo de YouTube et alléger les gros fichiers."
             },
             {
                 "title": "Format de fichier JPG/PNG",
@@ -2281,11 +2281,11 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
 
   de: {
     'youtube-thumbnail-blueprint': {
-      title: 'YouTube-Thumbnail-Größe: 1280×720, 2-MB-Limit & Klickrate',
+      title: 'YouTube-Thumbnail-Größe: 1280×720, 50-MB-Limit & Klickrate',
       seoTitle: 'YouTube-Thumbnails: Maße, Limits & Klickrate',
       category: 'Visuelle Gestaltung',
       readTime: '6 Min. Lesezeit',
-      description: "YouTube empfiehlt Thumbnails mit 3840×2160 im Format 16:9, 1280×720 funktioniert weiterhin. Bis 2 MB mobil und 50 MB am Computer, als JPG oder PNG. Mit sicheren Bereichen, Skalieren und Komprimieren.",
+      description: "YouTube empfiehlt Thumbnails mit 3840×2160 im Format 16:9, 1280×720 funktioniert weiterhin. Bis 50 MB, als JPG oder PNG. Mit sicheren Bereichen, Skalieren und Komprimieren.",
       officialSources: [
         {
           label: 'YouTube-Hilfe: Benutzerdefinierte Video-Thumbnails hinzufügen',
@@ -2295,8 +2295,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       contentSections: [
         {
           heading: "1. YouTube-Thumbnail-Größe 2026: 3840×2160 empfohlen, 1280×720 funktioniert weiter",
-          body: "Die YouTube-Hilfe empfiehlt für Video-Thumbnails 3840×2160 Pixel im Seitenverhältnis 16:9 und eine Mindestbreite von 640 Pixeln. 1280×720 ist weiterhin eine gängige Größe und erfüllt beide Regeln, bestehende Vorlagen funktionieren also weiter. Lade das Bild als JPG oder PNG hoch. Das Größenlimit hängt davon ab, wo du hochlädst: 2 MB in der YouTube Studio App und 50 MB am Computer. Shorts-Thumbnails nutzen 9:16, empfohlen sind 2160×3840 bei mindestens 640 Pixeln Höhe.",
-          keyTakeaway: "Gestalte in 16:9, exportiere wenn möglich in 3840×2160 (1280×720 geht auch), speichere als JPG oder PNG und bleib unter 2 MB, wenn du vom Handy hochlädst.",
+          body: "Die YouTube-Hilfe empfiehlt für Video-Thumbnails 3840×2160 Pixel im Seitenverhältnis 16:9 und eine Mindestbreite von 640 Pixeln. 1280×720 ist weiterhin eine gängige Größe und erfüllt beide Regeln, bestehende Vorlagen funktionieren also weiter. Lade das Bild als JPG oder PNG hoch. Die Datei darf bis 50 MB groß sein, egal ob du am Computer oder in der YouTube Studio App hochlädst. Shorts-Thumbnails nutzen 9:16, empfohlen sind 2160×3840 bei mindestens 640 Pixeln Höhe.",
+          keyTakeaway: "Gestalte in 16:9, exportiere wenn möglich in 3840×2160 (1280×720 geht auch), speichere als JPG oder PNG und bleib unter 50 MB.",
         },
         {
           heading: '2. Mobile-First-Lesbarkeit und Verkleinerungstest',
@@ -2313,7 +2313,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         title: 'Behebung von Upload-Fehlern in der YouTube Studio App',
         scenario: 'Ein Gaming-Creator erstellt ein 1440p-Thumbnail mit 4,8 MB in Photoshop. Beim Upload über die YouTube Studio App schlägt der Vorgang mit einer Fehlermeldung fehl.',
         steps: [
-          'Ursache analysieren: Die YouTube Studio App auf Mobilgeräten setzt ein striktes Limit von 2 MB durch, anders als der Desktop-Browser.',
+          'Ursache analysieren: YouTube akzeptiert Thumbnails bis 50 MB, die Größe ist also erlaubt. Eine schwere Datei braucht über eine schwache Mobilverbindung nur lange.',
           'Die Arbeitsfläche von 2560×1440 auf den Plattformstandard 1280×720 (16:9) verkleinern.',
           'Mittels lokaler WebAssembly-Komprimierung als JPEG mit 85 % Qualität exportieren, um die Dateigröße auf 420 KB zu senken.',
         ],
@@ -2321,14 +2321,14 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       },
       checklist: [
         { title: 'Auflösung prüfen', detail: 'Stellen Sie sicher, dass die Datei exakt 1280×720 Pixel (16:9) bei mindestens 640px Breite misst.' },
-        { title: '2-MB-Grenze einhalten', detail: 'Komprimieren Sie die finale Datei auf unter 2 MB für fehlerfreie Uploads in der Mobil-App.' },
+        { title: 'Unter 50 MB bleiben', detail: 'Halten Sie die Datei unter dem 50-MB-Limit von YouTube und komprimieren Sie große Dateien, damit sie vom Handy schnell hochladen.' },
         { title: 'Zeitstempel-Bereich freihalten', detail: 'Prüfen Sie, dass die unteren rechten 20 % Breite und 15 % Höhe frei von wichtigen Elementen sind.' },
         { title: '15-%-Verkleinerungstest bestehen', detail: 'Zoomen Sie auf 15 % heraus, um sicherzustellen, dass Schrift und Motiv auf Smartphones sofort erfassbar sind.' },
       ],
       faqs: [
         {
           question: "Welche Maße und Dateigrößen gelten offiziell für YouTube-Thumbnails?",
-          answer: "YouTube empfiehlt 3840 × 2160 Pixel im Format 16:9 bei mindestens 640 Pixeln Breite; 1280 × 720 funktioniert auch. Nutze JPG oder PNG. Die mobile App akzeptiert bis 2 MB, am Computer sind bis 50 MB möglich.",
+          answer: "YouTube empfiehlt 3840 × 2160 Pixel im Format 16:9 bei mindestens 640 Pixeln Breite; 1280 × 720 funktioniert auch. Nutze JPG oder PNG. Die Datei darf bis 50 MB groß sein, am Computer wie in der mobilen App.",
         },
         {
           question: "Wo befindet sich der tote Winkel durch den Zeitstempel?",
@@ -2761,7 +2761,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "3. Thumbnail in der mobilen YouTube Studio App ändern",
-                "body": "Öffnen Sie die YouTube Studio App auf iOS oder Android. Tippen Sie auf \"Inhalte\", wählen Sie das Video und tippen Sie oben auf das Stiftsymbol. Tippen Sie auf das Stiftsymbol in der Thumbnail-Vorschau, wählen Sie \"Ändern\", suchen Sie das neue Bild aus Ihrer Galerie aus und tippen Sie auf \"Speichern\". Beachten Sie das mobile 2 MB Dateilimit.",
+                "body": "Öffnen Sie die YouTube Studio App auf iOS oder Android. Tippen Sie auf \"Inhalte\", wählen Sie das Video und tippen Sie oben auf das Stiftsymbol. Tippen Sie auf das Stiftsymbol in der Thumbnail-Vorschau, wählen Sie \"Ändern\", suchen Sie das neue Bild aus Ihrer Galerie aus und tippen Sie auf \"Speichern\". Die Datei darf bis 50 MB groß sein.",
                 "keyTakeaway": "Nutzen Sie das Stiftsymbol in der YouTube Studio App, um Thumbnails unterwegs anzupassen."
             },
             {
@@ -2771,8 +2771,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "5. Technische Vorbereitung: 1280×720 und unter 2 MB komprimieren",
-                "body": "Bringen Sie Ihr Bild mit dem Creovly YouTube Thumbnail Resizer auf 1280 × 720 Pixel (16:9). Komprimieren Sie die Datei mit dem Creovly Thumbnail Compressor auf unter 2 MB, um Fehler beim mobilen Upload zu vermeiden.",
-                "keyTakeaway": "Auf 1280 × 720 formatieren und auf unter 2 MB komprimieren, um Upload-Fehler zu vermeiden."
+                "body": "Bringen Sie Ihr Bild mit dem Creovly YouTube Thumbnail Resizer auf 1280 × 720 Pixel (16:9). Ist die Datei groß, verkleinern Sie sie mit dem Creovly Thumbnail Compressor, damit der Upload schneller geht (YouTubes Limit liegt bei 50 MB).",
+                "keyTakeaway": "Auf 1280 × 720 formatieren und bei großen Dateien komprimieren, damit der Upload schneller geht."
             }
         ],
         "workedExample": {
@@ -2797,8 +2797,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "detail": "1280 × 720 Pixel im Seitenverhältnis 16:9."
             },
             {
-                "title": "Dateigröße unter 2 MB",
-                "detail": "Kompatibilität mit mobilen Uploads sicherstellen."
+                "title": "Dateigröße unter 50 MB",
+                "detail": "YouTubes 50-MB-Limit einhalten und große Dateien verkleinern."
             },
             {
                 "title": "Format JPG oder PNG",
@@ -2829,11 +2829,11 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
 
   pt: {
     'youtube-thumbnail-blueprint': {
-      title: 'Tamanho da miniatura do YouTube: 1280×720, limite de 2 MB e CTR',
+      title: 'Tamanho da miniatura do YouTube: 1280×720, limite de 50 MB e CTR',
       seoTitle: 'Miniaturas do YouTube: tamanho, limites e CTR',
       category: 'Identidade visual',
       readTime: '6 min de leitura',
-      description: "O YouTube recomenda miniaturas de 3840×2160 em 16:9, e 1280×720 continua funcionando. Até 2 MB no celular e 50 MB no computador, em JPG ou PNG. Veja zonas seguras e como redimensionar ou comprimir.",
+      description: "O YouTube recomenda miniaturas de 3840×2160 em 16:9, e 1280×720 continua funcionando. Até 50 MB, em JPG ou PNG. Veja zonas seguras e como redimensionar ou comprimir.",
       officialSources: [
         {
           label: 'Ajuda do YouTube: Adicionar miniaturas de vídeo',
@@ -2843,8 +2843,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       contentSections: [
         {
           heading: "1. Tamanho da miniatura do YouTube em 2026: 3840×2160 recomendado, 1280×720 ainda funciona",
-          body: "A ajuda do YouTube recomenda 3840×2160 pixels para miniaturas de vídeo, na proporção 16:9, com largura mínima de 640 pixels. 1280×720 continua sendo um tamanho comum e cumpre as duas regras, então seus modelos atuais continuam valendo. Envie em JPG ou PNG. O limite de tamanho depende de onde você envia: 2 MB no app YouTube Studio para celular e 50 MB no computador. Miniaturas de Shorts usam 9:16, com 2160×3840 recomendado e altura mínima de 640 pixels.",
-          keyTakeaway: "Crie em 16:9, exporte em 3840×2160 se puder (1280×720 também serve), salve em JPG ou PNG e fique abaixo de 2 MB se enviar pelo celular.",
+          body: "A ajuda do YouTube recomenda 3840×2160 pixels para miniaturas de vídeo, na proporção 16:9, com largura mínima de 640 pixels. 1280×720 continua sendo um tamanho comum e cumpre as duas regras, então seus modelos atuais continuam valendo. Envie em JPG ou PNG. O arquivo pode ter até 50 MB, enviado pelo computador ou pelo app YouTube Studio no celular. Miniaturas de Shorts usam 9:16, com 2160×3840 recomendado e altura mínima de 640 pixels.",
+          keyTakeaway: "Crie em 16:9, exporte em 3840×2160 se puder (1280×720 também serve), salve em JPG ou PNG e fique abaixo de 50 MB.",
         },
         {
           heading: '2. Foco em dispositivos móveis e teste em escala reduzida',
@@ -2861,7 +2861,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         title: 'Solução do erro de envio no aplicativo móvel',
         scenario: 'Um criador exporta uma miniatura de 1440p com 4,8 MB no Photoshop. Ao tentar enviá-la pelo app móvel do YouTube Studio, o upload falha com mensagem genérica.',
         steps: [
-          'Identificar a causa: o app YouTube Studio no celular impõe um limite estrito de 2 MB, ao contrário do desktop que permite até 50 MB.',
+          'Identificar a causa: o YouTube aceita miniaturas de até 50 MB, então o tamanho é permitido. Um arquivo pesado só demora a ser enviado numa conexão móvel fraca.',
           'Redimensionar o arquivo para 1280×720 (16:9), reduzindo a quantidade de pixels sem perder qualidade percebida.',
           'Comprimir em JPEG com 85% de qualidade no navegador via WebAssembly para reduzir o peso para 420 KB.',
         ],
@@ -2869,14 +2869,14 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       },
       checklist: [
         { title: 'Verificar resolução da imagem', detail: 'Garanta que a imagem tenha 1280×720 pixels (16:9) com largura mínima de 640px.' },
-        { title: 'Respeitar o limite de 2 MB', detail: 'Comprima abaixo de 2 MB para evitar erros de upload no app YouTube Studio móvel.' },
+        { title: 'Ficar abaixo de 50 MB', detail: 'Mantenha o arquivo abaixo do limite de 50 MB do YouTube e comprima arquivos grandes para enviá-los rápido pelo celular.' },
         { title: 'Liberar a área de duração', detail: 'Evite textos ou rostos nos 20% de largura e 15% de altura do canto inferior direito.' },
         { title: 'Fazer o teste de zoom a 15%', detail: 'Diminua o zoom para 15% na tela e confirme se o texto e o elemento principal continuam nítidos.' },
       ],
       faqs: [
         {
           question: "Quais são as dimensões e limites de tamanho oficiais para miniaturas do YouTube?",
-          answer: "O YouTube recomenda 3840 × 2160 pixels em 16:9, com largura mínima de 640 pixels; 1280 × 720 também funciona. Use JPG ou PNG. O app para celular aceita até 2 MB e o computador até 50 MB.",
+          answer: "O YouTube recomenda 3840 × 2160 pixels em 16:9, com largura mínima de 640 pixels; 1280 × 720 também funciona. Use JPG ou PNG. O arquivo pode ter até 50 MB, pelo computador ou pelo app para celular.",
         },
         {
           question: "Onde fica a zona morta do marcador de tempo na miniatura?",
@@ -3309,7 +3309,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "3. Como mudar a miniatura no aplicativo YouTube Studio para celular",
-                "body": "Abra o app YouTube Studio no iOS ou Android. Toque em \"Conteúdo\", escolha o vídeo e toque no ícone de lápis (Editar). Toque no lápis no canto da miniatura, escolha \"Alterar\", selecione a foto da sua galeria e toque em \"Salvar\". Lembre-se do limite de 2 MB no celular.",
+                "body": "Abra o app YouTube Studio no iOS ou Android. Toque em \"Conteúdo\", escolha o vídeo e toque no ícone de lápis (Editar). Toque no lápis no canto da miniatura, escolha \"Alterar\", selecione a foto da sua galeria e toque em \"Salvar\". O arquivo pode ter até 50 MB.",
                 "keyTakeaway": "Use o ícone de lápis no aplicativo YouTube Studio para atualizar sua miniatura de qualquer lugar."
             },
             {
@@ -3319,7 +3319,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "5. Especificações técnicas: 1280×720 e compressão abaixo de 2 MB",
-                "body": "Para máxima nitidez, crie sua arte em 1280 × 720 pixels (16:9) usando o Redimensionador de Miniaturas Creovly. Certifique-se de que o arquivo tenha menos de 2 MB com o Compressor de Miniaturas Creovly para evitar falhas no envio móvel.",
+                "body": "Para máxima nitidez, crie sua arte em 1280 × 720 pixels (16:9) usando o Redimensionador de Miniaturas Creovly. Se o arquivo for grande, reduza-o com o Compressor de Miniaturas Creovly para enviar mais rápido (o limite do YouTube é 50 MB).",
                 "keyTakeaway": "Formate em 1280 × 720 e comprima abaixo de 2 MB antes do envio."
             }
         ],
@@ -3345,8 +3345,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "detail": "1280 × 720 pixels na proporção 16:9."
             },
             {
-                "title": "Arquivo abaixo de 2 MB",
-                "detail": "Garantir compatibilidade com o app móvel."
+                "title": "Arquivo abaixo de 50 MB",
+                "detail": "Respeitar o limite de 50 MB do YouTube e reduzir arquivos grandes."
             },
             {
                 "title": "Formato JPG ou PNG",
@@ -3377,10 +3377,10 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
 
   ko: {
     'youtube-thumbnail-blueprint': {
-      title: '유튜브 썸네일 크기: 1280×720, 2MB 제한과 CTR 팁',
+      title: '유튜브 썸네일 크기: 1280×720, 50MB 제한과 CTR 팁',
       category: '비주얼 패키징',
       readTime: '6분 분량',
-      description: "유튜브 권장 썸네일 크기는 3840×2160(16:9)이며 1280×720도 사용할 수 있습니다. 모바일 2MB, PC 50MB까지, JPG 또는 PNG. 안전 영역과 크기 조정·압축 방법도 확인하세요.",
+      description: "유튜브 권장 썸네일 크기는 3840×2160(16:9)이며 1280×720도 사용할 수 있습니다. 50MB까지, JPG 또는 PNG. 안전 영역과 크기 조정·압축 방법도 확인하세요.",
       officialSources: [
         {
           label: 'YouTube 고객센터: 동영상 썸네일 추가',
@@ -3390,8 +3390,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       contentSections: [
         {
           heading: "1. 2026년 유튜브 썸네일 크기: 권장 3840×2160, 1280×720도 사용 가능",
-          body: "유튜브 고객센터는 동영상 썸네일에 3840×2160 픽셀, 16:9 비율, 최소 너비 640픽셀을 권장합니다. 1280×720도 여전히 널리 쓰이는 크기로 두 조건을 모두 충족하므로 기존 템플릿을 그대로 쓸 수 있습니다. 파일은 JPG 또는 PNG로 업로드하세요. 용량 제한은 업로드 위치에 따라 달라서 YouTube Studio 모바일 앱은 2MB, PC는 50MB입니다. 쇼츠 썸네일은 9:16이며 권장 크기는 2160×3840, 최소 높이는 640픽셀입니다.",
-          keyTakeaway: "16:9로 디자인하고 가능하면 3840×2160으로 내보내세요(1280×720도 가능). JPG 또는 PNG로 저장하고 휴대폰에서 올린다면 2MB 미만으로 맞추세요.",
+          body: "유튜브 고객센터는 동영상 썸네일에 3840×2160 픽셀, 16:9 비율, 최소 너비 640픽셀을 권장합니다. 1280×720도 여전히 널리 쓰이는 크기로 두 조건을 모두 충족하므로 기존 템플릿을 그대로 쓸 수 있습니다. 파일은 JPG 또는 PNG로 업로드하세요. 용량 제한은 PC와 YouTube Studio 모바일 앱 모두 50MB입니다. 쇼츠 썸네일은 9:16이며 권장 크기는 2160×3840, 최소 높이는 640픽셀입니다.",
+          keyTakeaway: "16:9로 디자인하고 가능하면 3840×2160으로 내보내세요(1280×720도 가능). JPG 또는 PNG로 저장하고 50MB 미만으로 맞추세요.",
         },
         {
           heading: '2. 모바일 중심 가독성과 15% 축소 테스트',
@@ -3408,7 +3408,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         title: '모바일 스튜디오 앱 업로드 오류 해결 사례',
         scenario: '포토샵에서 1440p 해상도의 4.8MB PNG 썸네일을 제작한 크리에이터가 모바일 YouTube Studio 앱에서 업로드를 시도했으나 오류가 발생함.',
         steps: [
-          '원인 분석: 데스크톱과 달리 모바일 YouTube Studio 앱은 2MB 용량 제한을 엄격하게 적용함.',
+          '원인 분석: 유튜브는 최대 50MB 썸네일을 받으므로 용량 자체는 허용됨. 무거운 파일은 약한 모바일 연결에서 전송이 오래 걸릴 뿐임.',
           '캔버스 크기를 플랫폼 표준인 1280×720(16:9)으로 조정하여 불필요한 고해상도 픽셀 제거.',
           '브라우저 로컬 WebAssembly 압축을 통해 85% 품질의 JPEG로 변환하여 파일 용량을 420KB로 축소.',
         ],
@@ -3416,14 +3416,14 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       },
       checklist: [
         { title: '캔버스 해상도 확인', detail: '캔버스 크기가 정확히 1280×720 픽셀(16:9, 최소 너비 640px)인지 확인합니다.' },
-        { title: '2MB 이하 용량 준수', detail: '모바일 스튜디오 앱의 거부를 막기 위해 최종 이미지 크기를 2MB 이하로 압축합니다.' },
+        { title: '50MB 미만 유지', detail: '유튜브 한도인 50MB 미만으로 유지하고, 큰 파일은 휴대폰에서 빨리 올릴 수 있게 압축합니다.' },
         { title: '우측 하단 데드존 여백 확보', detail: '우측 하단 가로 20%, 세로 15% 영역에 텍스트나 얼굴이 없는지 확인합니다.' },
         { title: '15% 축소 테스트 수행', detail: '모니터에서 15% 배율로 축소하여 스마트폰 화면에서도 문구와 피사체가 선명한지 점검합니다.' },
       ],
       faqs: [
         {
           question: "유튜브 썸네일 공식 권장 해상도와 파일 용량 한도는?",
-          answer: "유튜브 권장 크기는 3840 × 2160픽셀(16:9), 최소 너비 640픽셀이며 1280 × 720도 사용할 수 있습니다. JPG 또는 PNG를 쓰세요. 모바일 앱은 2MB, PC는 50MB까지 업로드할 수 있습니다.",
+          answer: "유튜브 권장 크기는 3840 × 2160픽셀(16:9), 최소 너비 640픽셀이며 1280 × 720도 사용할 수 있습니다. JPG 또는 PNG를 쓰세요. PC와 모바일 앱 모두 50MB까지 업로드할 수 있습니다.",
         },
         {
           question: "썸네일 우측 하단 데드존이란 무엇인가요?",
@@ -3854,7 +3854,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "3. 모바일 유튜브 스튜디오 앱에서 썸네일 변경하는 방법",
-                "body": "스마트폰에서 YouTube Studio 앱을 실행합니다.「콘텐츠」에서 영상을 탭하고 상단의 연필 아이콘(수정)을 누릅니다. 썸네일 미리보기 좌측 상단의 연필 아이콘을 누른 뒤「변경」을 탭하여 갤러리의 새 이미지를 선택하고 저장합니다. 모바일에서는 2MB 용량 제한이 적용됩니다.",
+                "body": "스마트폰에서 YouTube Studio 앱을 실행합니다.「콘텐츠」에서 영상을 탭하고 상단의 연필 아이콘(수정)을 누릅니다. 썸네일 미리보기 좌측 상단의 연필 아이콘을 누른 뒤「변경」을 탭하여 갤러리의 새 이미지를 선택하고 저장합니다. 파일은 최대 50MB까지 가능합니다.",
                 "keyTakeaway": "모바일 Studio 앱의 연필 아이콘을 이용하면 이동 중에도 간편하게 썸네일을 교체할 수 있습니다."
             },
             {
@@ -3864,7 +3864,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "5. 기술 사양: 1280×720 규격 및 2MB 이하 압축",
-                "body": "선명한 노출을 위해 Creovly 썸네일 리사이즈 도구로 1280 × 720(16:9) 비율을 맞추고, Creovly 썸네일 압축 도구로 2MB 이하로 용량을 줄여 업로드하세요. 모바일 업로드 시 발생할 수 있는 오류를 사전에 차단할 수 있습니다.",
+                "body": "선명한 노출을 위해 Creovly 썸네일 리사이즈 도구로 1280 × 720(16:9) 비율을 맞추고, 파일이 크다면 Creovly 썸네일 압축 도구로 용량을 줄여 더 빨리 업로드하세요(유튜브 한도는 50MB).",
                 "keyTakeaway": "1280 × 720 픽셀로 맞추고 2MB 이하로 용량을 압축한 뒤 업로드하세요."
             }
         ],
@@ -3890,8 +3890,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "detail": "16:9 비율의 1280 × 720 픽셀 준수."
             },
             {
-                "title": "파일 용량 2MB 이하",
-                "detail": "모바일 Studio 업로드 호환성을 위해 2MB 이하로 압축."
+                "title": "파일 용량 50MB 미만",
+                "detail": "유튜브 한도인 50MB 미만으로 유지하고 큰 파일은 압축."
             },
             {
                 "title": "JPG 또는 PNG 형식",
@@ -3913,7 +3913,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "question": "맞춤 썸네일이 업로드되지 않는 이유는 무엇인가요?",
-                "answer": "채널의 전화번호 인증(중급 기능)이 완료되지 않은 경우 맞춤 이미지를 등록할 수 없습니다. 또한 파일 용량이 한도(모바일 2MB, PC 50MB)를 초과한 경우에도 등록되지 않습니다."
+                "answer": "채널의 전화번호 인증(중급 기능)이 완료되지 않은 경우 맞춤 이미지를 등록할 수 없습니다. 또한 파일 용량이 한도(50MB)를 초과한 경우에도 등록되지 않습니다."
             }
         ]
     },
@@ -3922,11 +3922,11 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
 
   it: {
     'youtube-thumbnail-blueprint': {
-      title: 'Dimensioni miniatura YouTube: 1280×720, limite 2 MB e CTR',
+      title: 'Dimensioni miniatura YouTube: 1280×720, limite 50 MB e CTR',
       seoTitle: 'Miniature YouTube: dimensioni, limiti e CTR',
       category: 'Packaging visivo',
       readTime: '6 min di lettura',
-      description: "YouTube consiglia miniature da 3840×2160 in 16:9, e 1280×720 funziona ancora. Fino a 2 MB da smartphone e 50 MB da computer, in JPG o PNG. Scopri zone sicure e come ridimensionare o comprimere.",
+      description: "YouTube consiglia miniature da 3840×2160 in 16:9, e 1280×720 funziona ancora. Fino a 50 MB, in JPG o PNG. Scopri zone sicure e come ridimensionare o comprimere.",
       officialSources: [
         {
           label: 'Guida di YouTube: Aggiungere miniature dei video',
@@ -3936,8 +3936,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       contentSections: [
         {
           heading: "1. Dimensioni miniature YouTube nel 2026: consigliato 3840×2160, 1280×720 funziona ancora",
-          body: "La guida di YouTube consiglia 3840×2160 pixel per le miniature dei video, in formato 16:9, con una larghezza minima di 640 pixel. 1280×720 resta una dimensione comune e rispetta entrambe le regole, quindi i modelli che usi già restano validi. Caricala in JPG o PNG. Il limite di peso dipende da dove carichi: 2 MB nell’app mobile di YouTube Studio e 50 MB da computer. Le miniature degli Shorts sono in 9:16, con 2160×3840 consigliato e un’altezza minima di 640 pixel.",
-          keyTakeaway: "Progetta in 16:9, esporta in 3840×2160 se puoi (va bene anche 1280×720), salva in JPG o PNG e resta sotto i 2 MB se carichi dallo smartphone.",
+          body: "La guida di YouTube consiglia 3840×2160 pixel per le miniature dei video, in formato 16:9, con una larghezza minima di 640 pixel. 1280×720 resta una dimensione comune e rispetta entrambe le regole, quindi i modelli che usi già restano validi. Caricala in JPG o PNG. Il file può pesare fino a 50 MB, da computer o dall’app mobile di YouTube Studio. Le miniature degli Shorts sono in 9:16, con 2160×3840 consigliato e un’altezza minima di 640 pixel.",
+          keyTakeaway: "Progetta in 16:9, esporta in 3840×2160 se puoi (va bene anche 1280×720), salva in JPG o PNG e resta sotto i 50 MB.",
         },
         {
           heading: '2. Leggibilità mobile e test in scala ridotta',
@@ -3954,7 +3954,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         title: 'Risoluzione dell’errore di caricamento su app mobile',
         scenario: 'Un creator realizza una miniatura 1440p da 4,8 MB in Photoshop. Tentando di caricarla dall’app mobile YouTube Studio, l’operazione fallisce sistematicamente.',
         steps: [
-          'Individuare la causa: l’app YouTube Studio per smartphone applica un tetto rigido di 2 MB, a differenza della versione desktop che accetta fino a 50 MB.',
+          'Individuare la causa: YouTube accetta miniature fino a 50 MB, quindi il peso è consentito. Un file pesante è solo lento da inviare con una connessione mobile debole.',
           'Ridimensionare l’area di lavoro a 1280×720 (16:9), eliminando i pixel in eccesso senza perdita di qualità visiva percepibile.',
           'Comprimere in locale con WebAssembly in formato JPEG con qualità all’85%, riducendo il file a 420 KB.',
         ],
@@ -3962,14 +3962,14 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       },
       checklist: [
         { title: 'Verificare la risoluzione', detail: 'Assicurati che l’immagine misuri esattamente 1280×720 pixel (16:9) con larghezza minima di 640px.' },
-        { title: 'Rispettare il tetto dei 2 MB', detail: 'Comprimi il file sotto i 2 MB per evitare il rifiuto dell’app YouTube Studio mobile.' },
+        { title: 'Restare sotto i 50 MB', detail: 'Tieni il file sotto il limite di 50 MB di YouTube e comprimi i file grandi per caricarli in fretta dallo smartphone.' },
         { title: 'Liberare l’area della durata', detail: 'Controlla che non vi siano testi o volti nel 20% di larghezza e 15% di altezza in basso a destra.' },
         { title: 'Superare il test zoom al 15%', detail: 'Riduci la vista al 15% per verificare che soggetto e testo rimangano chiari su schermi piccoli.' },
       ],
       faqs: [
         {
           question: "Quali sono le dimensioni e i limiti di peso ufficiali per le miniature di YouTube?",
-          answer: "YouTube consiglia 3840 × 2160 pixel in 16:9, con una larghezza minima di 640 pixel; anche 1280 × 720 funziona. Usa JPG o PNG. L’app mobile accetta fino a 2 MB e il computer fino a 50 MB.",
+          answer: "YouTube consiglia 3840 × 2160 pixel in 16:9, con una larghezza minima di 640 pixel; anche 1280 × 720 funziona. Usa JPG o PNG. Il file può pesare fino a 50 MB, da computer o dall’app mobile.",
         },
         {
           question: "Dove si trova la zona d'ombra del minutaggio sulla miniatura?",
@@ -4402,7 +4402,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "3. Come cambiare la miniatura dall’app mobile di YouTube Studio",
-                "body": "Apri l’app YouTube Studio su iOS o Android. Tocca \"Contenuti\", seleziona il video e tocca l’icona a forma di matita (Modifica) in alto. Tocca l’icona a matita sopra l’anteprima della miniatura, scegli \"Modifica\", seleziona la foto dalla tua galleria e tocca \"Salva\". Ricorda che su mobile vige il limite di 2 MB.",
+                "body": "Apri l’app YouTube Studio su iOS o Android. Tocca \"Contenuti\", seleziona il video e tocca l’icona a forma di matita (Modifica) in alto. Tocca l’icona a matita sopra l’anteprima della miniatura, scegli \"Modifica\", seleziona la foto dalla tua galleria e tocca \"Salva\". Il file può pesare fino a 50 MB.",
                 "keyTakeaway": "Tocca l’icona a matita nell’app mobile di YouTube Studio per sostituire la miniatura ovunque ti trovi."
             },
             {
@@ -4412,7 +4412,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "5. Specifiche tecniche: 1280×720 e compressione sotto i 2 MB",
-                "body": "Per una visualizzazione impeccabile, formatta la tua grafica a 1280 × 720 pixel (16:9) con il Ridimensionatore di Miniature di Creovly. Assicurati che il file pesi meno di 2 MB con il Compressore di Miniature di Creovly per evitare errori durante l’upload mobile.",
+                "body": "Per una visualizzazione impeccabile, formatta la tua grafica a 1280 × 720 pixel (16:9) con il Ridimensionatore di Miniature di Creovly. Se il file è pesante, alleggeriscilo con il Compressore di Miniature di Creovly per caricarlo più in fretta (il limite di YouTube è 50 MB).",
                 "keyTakeaway": "Imposta le miniature a 1280 × 720 e comprimile sotto i 2 MB prima di effettuare il caricamento."
             }
         ],
@@ -4438,8 +4438,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "detail": "Imposta il file a 1280 × 720 pixel in formato 16:9."
             },
             {
-                "title": "Peso file sotto i 2 MB",
-                "detail": "Garantisci la piena compatibilità con i caricamenti da smartphone."
+                "title": "Peso file sotto i 50 MB",
+                "detail": "Rispetta il limite di 50 MB di YouTube e alleggerisci i file grandi."
             },
             {
                 "title": "Formato JPG o PNG",

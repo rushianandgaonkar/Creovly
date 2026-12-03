@@ -26,7 +26,7 @@ export const checklist = {
         {
           id: 'thumb-size',
           title: 'Thumbnail format, dimensions, and file size suit your upload',
-          description: "Use a 16:9 aspect ratio (YouTube recommends 3840×2160; 1280×720 also works; minimum width 640 px) in JPG or PNG. The YouTube Studio mobile app accepts files up to 2 MB; desktop uploads accept up to 50 MB.",
+          description: "Use a 16:9 aspect ratio (YouTube recommends 3840×2160; 1280×720 also works; minimum width 640 px) in JPG or PNG. Files can be up to 50 MB.",
         },
         {
           id: 'thumb-mobile',

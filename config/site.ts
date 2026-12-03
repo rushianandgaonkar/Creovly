@@ -16,9 +16,6 @@ export const siteConfig: SiteConfig = {
     tagline: 'The unified pre-publish command center for creators',
     path: '/studio',
   },
-  links: {
-    github: 'https://github.com/rushianandgaonkar/Creovly',
-  },
   ogImage: '/og-image.png',
 };
 
@@ -26,6 +23,15 @@ export const toolCategories = [
   { id: 'thumbnail', label: 'Thumbnails & Shorts' },
   { id: 'title', label: 'Titles' },
   { id: 'money-growth', label: 'Money & Growth' },
+] as const;
+
+// Homepage "What are you working on today?" groups: a short starting point per task, not the full directory.
+export const homeTaskGroups = [
+  { id: 'channel', tools: ['youtube-channel-name-generator', 'youtube-banner-maker', 'youtube-profile-picture-resizer'] },
+  { id: 'video', tools: ['youtube-thumbnail-resizer', 'youtube-title-checker', 'youtube-description-generator'] },
+  { id: 'shorts', tools: ['youtube-shorts-safe-zone', 'youtube-hashtag-generator', 'best-time-to-post-on-youtube'] },
+  { id: 'scripts', tools: ['words-to-minutes-calculator', 'youtube-timestamp-generator'] },
+  { id: 'earnings', tools: ['youtube-revenue-calculator', 'youtube-rpm-calculator', 'youtube-watch-hours-calculator'] },
 ] as const;
 
 export const navItems: NavItem[] = [
@@ -123,7 +129,7 @@ export const toolRegistry: ToolDefinition[] = [
     category: 'thumbnail',
     categoryLabel: 'Thumbnail Tools',
     description:
-      'Thumbnail file too big? Compress your YouTube thumbnail under the 2 MB size limit in your browser, compare before and after, and download the smaller file.',
+      'Thumbnail file too big? Compress your YouTube thumbnail to under 2 MB in your browser for faster uploads, compare before and after, and download the smaller file.',
     status: 'available',
     seoTarget: 'YouTube Thumbnail Compressor',
   },
@@ -298,7 +304,7 @@ export const toolRegistry: ToolDefinition[] = [
     category: 'thumbnail',
     categoryLabel: 'Thumbnail Tools',
     description:
-      'YouTube profile picture size: 800 × 800 px, 1:1, up to 4 MB, shown as a circle. Crop, preview the circle in light and dark mode, and export for free.',
+      'YouTube profile picture size: a square 1:1 image shown at 98 × 98 px, up to 15 MB. Crop, preview the circle in light and dark mode, and export 800 × 800 free.',
     status: 'available',
     seoTarget: 'YouTube Profile Picture Size',
     applicationCategory: 'MultimediaApplication',

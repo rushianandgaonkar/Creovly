@@ -1,4 +1,27 @@
 export const home = {
+  tasks: {
+    heading: 'What are you working on today?',
+    subheading: 'Start from the job in front of you. Each group links to the tools that help with it.',
+    groups: {
+      channel: { title: 'Starting a channel', description: 'Choose a name, then prepare your banner and profile picture.' },
+      video: { title: 'Preparing a video', description: 'Get the thumbnail, title and description ready to upload.' },
+      shorts: { title: 'Creating Shorts', description: 'Keep captions clear of the player buttons and pick hashtags.' },
+      scripts: { title: 'Writing scripts', description: 'Time your script and turn your outline into chapters.' },
+      earnings: { title: 'Understanding earnings', description: 'Estimate revenue and track progress toward monetization.' },
+    },
+    viewAll: 'Browse all tools',
+  },
+  trust: {
+    heading: 'Built to earn your trust',
+    items: [
+      { title: 'Free access', body: 'Every tool is free to use, with no account or subscription.' },
+      { title: 'Privacy', body: 'Image tools process your files in your browser. Analytics run only if you allow them.' },
+      { title: 'Transparent results', body: 'Calculations and previews explain their assumptions and limitations.' },
+    ],
+    aboutLink: 'About Creovly',
+    privacyLink: 'Privacy policy',
+    guidesLink: 'Creator guides',
+  },
   hero: {
     badge: 'The pre-publish workspace for YouTube creators',
     title: 'Free YouTube Creator Tools',
@@ -18,7 +41,7 @@ export const home = {
       pack: {
         number: '01',
         title: 'Calibrate Packaging',
-        description: 'Compress thumbnails under 2 MB, eliminate safe-zone overlap, and preview how titles wrap on mobile.',
+        description: 'Compress thumbnails for faster uploads, eliminate safe-zone overlap, and preview how titles wrap on mobile.',
       },
       audit: {
         number: '02',
@@ -85,7 +108,7 @@ export const home = {
     colChecklist: '3. Pre-Flight Check',
     readyCount: '{passed} / {total} Ready',
     checkAspect: '16:9 Aspect Ratio',
-    checkFileSize: '< 2 MB Mobile Cap (≤ 50 MB Desktop)',
+    checkFileSize: '≤ 50 MB file size',
     checkSafeZone: 'Timestamp Zone Clear',
     checkHook: 'First 50 Chars Hook',
     checkAudio: 'Music rights reviewed',

@@ -60,15 +60,6 @@ export default function ContactContent() {
 
           <div className="p-5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-2">
             <h2 className="font-semibold text-sm text-[var(--text-ink)]">
-              {sidebar.responseTitle}
-            </h2>
-            <p className="leading-relaxed text-[var(--text-muted)]">
-              {sidebar.responseBody}
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-2">
-            <h2 className="font-semibold text-sm text-[var(--text-ink)]">
               {sidebar.featuresTitle}
             </h2>
             <p className="leading-relaxed text-[var(--text-muted)]">

@@ -358,6 +358,8 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({
         'youtube-banner-maker': { href: 'https://support.google.com/youtube/answer/10456525', label: (about as any).sourceLabel },
         'youtube-thumbnail-size': { href: 'https://support.google.com/youtube/answer/72431', label: (about as any).sourceLabel },
         'youtube-hashtag-generator': { href: 'https://support.google.com/youtube/answer/6390658', label: (about as any).sourceLabel },
+        'youtube-profile-picture-resizer': { href: 'https://support.google.com/youtube/answer/10456525', label: (about as any).sourceLabel },
+        'youtube-timestamp-generator': { href: 'https://support.google.com/youtube/answer/9884579', label: (about as any).sourceLabel },
       }[toolSlug];
       return (
         <>

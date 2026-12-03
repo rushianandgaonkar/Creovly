@@ -9,10 +9,6 @@ export interface SiteConfig {
     tagline: string;
     path: string;
   };
-  links: {
-    twitter?: string;
-    github: string;
-  };
   ogImage?: string;
 }
 

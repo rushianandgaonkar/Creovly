@@ -1,4 +1,5 @@
 import { siteConfig, toolRegistry } from '@/config/site';
+import { developer } from '@/config/developer';
 import type { Locale } from '@/config/i18n';
 import { defaultLocale, translatePath, translations } from '@/config/i18n';
 import { getMessages } from '@/messages';
@@ -67,7 +68,7 @@ export function websiteJsonLd() {
 }
 
 /**
- * Generate Organization JSON-LD with site name, url, logo, and links.
+ * Generate Organization JSON-LD with site name, url and logo.
  */
 export function organizationJsonLd() {
   return {
@@ -78,7 +79,40 @@ export function organizationJsonLd() {
     url: siteConfig.url,
     logo: `${siteConfig.url}/favicon.svg`,
     description: siteConfig.description,
-    sameAs: [siteConfig.links.github].filter(Boolean),
+  };
+}
+
+/**
+ * AboutPage + the developer as a Person. Organization and WebSite are declared
+ * once in the root layout and referenced here by @id.
+ */
+export function aboutPageJsonLd(locale: Locale = defaultLocale) {
+  const about = getMessages(locale).pages.about;
+  const url = new URL(translatePath('/about', locale), siteConfig.url).toString();
+  const personId = `${siteConfig.url}/about#developer`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: about.heroChip,
+        description: about.subheading,
+        inLanguage: locale === defaultLocale ? 'en' : locale,
+        isPartOf: { '@id': `${siteConfig.url}/#website` },
+        about: [{ '@id': `${siteConfig.url}/#organization` }, { '@id': personId }],
+      },
+      {
+        '@type': 'Person',
+        '@id': personId,
+        name: developer.name,
+        url,
+        image: `${siteConfig.url}${developer.portrait.src}`,
+        description: about.sections.developerBio.replace('{name}', developer.name),
+        sameAs: developer.links.map((link) => link.href),
+      },
+    ],
   };
 }
 
@@ -209,10 +243,10 @@ export function guideArticleJsonLd(guide: {
     datePublished: '2026-10-01T00:00:00Z',
     dateModified: '2026-11-03T00:00:00Z',
     author: {
-      '@type': 'Organization',
-      '@id': `${siteConfig.url}/#organization`,
-      name: siteConfig.name,
-      url: siteConfig.url,
+      '@type': 'Person',
+      '@id': `${siteConfig.url}/about#developer`,
+      name: developer.name,
+      url: `${siteConfig.url}/about`,
     },
     publisher: {
       '@type': 'Organization',

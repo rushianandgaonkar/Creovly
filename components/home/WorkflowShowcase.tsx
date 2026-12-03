@@ -17,7 +17,7 @@ export default function WorkflowShowcase() {
       description: t.home.workflow.steps.pack.description,
       highlights: [
         'Automatic 16:9 aspect ratio verification (1280×720 up to 3840×2160)',
-        'Client-side JPEG compression below 2 MB (mobile-safe)',
+        'Client-side JPEG compression for smaller, faster uploads',
         'Timestamp & Shorts mobile UI danger-zone clearance',
       ],
       toolLink: '/tools/youtube-thumbnail-compressor',

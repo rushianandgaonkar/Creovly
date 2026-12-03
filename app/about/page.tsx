@@ -1,14 +1,22 @@
 import { createPageMetadata } from '@/lib/metadata';
+import { translations } from '@/config/i18n';
 import AboutContent from '@/components/pages/AboutContent';
+import JsonLd from '@/components/seo/JsonLd';
+import { aboutPageJsonLd, breadcrumbJsonLd } from '@/lib/structured-data';
+import { getMessages } from '@/messages';
 
 export const metadata = createPageMetadata({
-  title: 'About Creovly: Pre-Publish Tools for YouTubers',
-  description:
-    'Creovly is a free, privacy-first pre-publish workspace for YouTube creators: compress thumbnails, test titles, check Shorts safe zones and model revenue.',
+  title: translations.en.about.title,
+  description: translations.en.about.description,
   path: '/about',
   ogImage: '/og/about.png',
 });
 
 export default function AboutPage() {
-  return <AboutContent />;
+  return (
+    <>
+      <JsonLd data={[aboutPageJsonLd(), breadcrumbJsonLd([{ name: getMessages('en').pages.about.breadcrumb, href: '/about' }])]} />
+      <AboutContent />
+    </>
+  );
 }

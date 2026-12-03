@@ -125,11 +125,7 @@ export default function ThumbnailSizeChecker() {
       case 'size': {
         const sizeStr = formatBytes(check.bytes ?? 0);
         const tpl =
-          check.level === 'pass'
-            ? t.thumbnailSize.checkSizePass
-            : check.level === 'warn'
-              ? t.thumbnailSize.checkSizeWarn
-              : t.thumbnailSize.checkSizeFail;
+          check.level === 'pass' ? t.thumbnailSize.checkSizePass : t.thumbnailSize.checkSizeFail;
         return tpl.replace('{size}', sizeStr);
       }
     }

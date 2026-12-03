@@ -1,47 +1,70 @@
 export const pages = {
   about: {
-    heroBadge: 'Our Mission',
-    heroTag: 'Built for YouTube Creators',
-    heading: 'Create smarter. Publish better.',
-    subheading:
-      'Creovly is an independent, privacy-first pre-publish workspace. We provide digital video creators, editors, and channel managers with fast, client-side tools to inspect thumbnails, stress-test title hooks, eliminate Shorts UI overlap, and project channel revenue—all before hitting publish.',
-    buttonStudio: 'Launch Publish Studio',
-    buttonTools: 'Explore All Tools',
     breadcrumb: 'About',
+    heroChip: 'About Creovly',
+    heading: 'Better tools. Fewer barriers.',
+    subheading:
+      'Creovly is an independent platform offering free online tools for YouTube creators, video editors and channel managers. From preparing thumbnails and checking video titles to planning content and estimating revenue, our tools simplify everyday publishing tasks. No subscriptions or mandatory accounts.',
+    buttonTools: 'Explore tools',
+    buttonStudio: 'Open Publish Studio',
+    glanceLabel: 'At a glance',
+    glanceTools: '{count} free creator tools',
+    glancePrice: '$0 to use any tool',
+    glanceAccount: 'No account required',
     sections: {
-      missionTitle: 'What Creovly Is & Who It’s For',
+      missionTitle: 'Why Creovly exists',
       missionBody:
-        'Creovly serves YouTube video creators, thumbnail designers, scriptwriters, and channel operators. Most creator tools push heavy subscription fees, demand full channel access permissions, or run slow cloud processing. Creovly was engineered as a lightweight, private, and instant alternative: run pre-flight checks, optimize packaging assets, and verify specifications without account logins or cloud uploads.',
-      principlesTag: 'Engineering Principles',
-      differenceTitle: 'What makes Creovly different',
-      privacyTitle: '100% In-Browser Privacy Architecture',
-      privacyBody:
-        'Every visual tool—from thumbnail compression to Shorts safe-zone verification—runs entirely in your client web browser via WebAssembly and Canvas APIs. Your images, titles, and draft descriptions are never transmitted to external cloud servers, stored in remote databases, or indexed by third parties. When you close the browser tab, memory is cleared.',
-      scopeTitle: 'Strict Platform Scope Discipline',
-      scopeBody:
-        'We believe creator software should never make false promises. Creovly tools do not claim to "guarantee viral views", fabricate algorithm secrets, or estimate inflated sponsorship values. All calculators operate on conservative platform mathematics and your explicit input parameters.',
-      noAccountTitle: 'Zero Account Friction',
-      noAccountBody:
-        'Every tool opens ready to use with no sign-up wall, OAuth channel permissions, or subscription paywall. Save drafts locally when you want, or clear your browser anytime.',
-      creatorTitle: 'Built & Maintained by Rushi Anandgaonkar',
-      creatorBody:
-        'Creovly is independently built and maintained by Rushi Anandgaonkar, a software engineer focused on fast, privacy-respecting creator utilities. Have feedback or a feature request? Write directly to support@creovly.com.',
-      attributionTitle: 'Media & Sample Asset Attribution',
+        'Creating videos involves more than recording and editing. Resizing images, formatting timestamps and preparing uploads can interrupt an otherwise productive workflow. Creovly brings practical tools together in one accessible workspace, helping creators spend less time switching between websites and more time working on their content.',
+      audienceBody:
+        'It is built for YouTube creators, video editors and channel managers, whether you are setting up a first channel or publishing every week.',
+      principlesTitle: 'Our principles',
+      principles: [
+        {
+          title: 'Accessible to everyone',
+          body: 'Our creator tools are free to use without mandatory accounts or subscriptions.',
+        },
+        {
+          title: 'Privacy by design',
+          body: 'Image tools process your files in your browser instead of uploading them. When a feature needs an outside resource, such as the Thumbnail Downloader loading images from YouTube, or saves to browser storage, we say so.',
+        },
+        {
+          title: 'Transparent results',
+          body: 'Calculations and previews explain their assumptions and limitations where relevant.',
+        },
+        {
+          title: 'Continuous improvement',
+          body: 'We aim to keep tools useful, correct inaccurate information and respond to changing creator needs.',
+        },
+      ],
+      developerTitle: 'Meet the developer',
+      developerRole: 'Developer and maintainer',
+      developerBio:
+        '{name} is the developer and maintainer behind Creovly. The project focuses on building practical, accessible web tools that simplify everyday tasks for creators.',
+      developerLinksLabel: '{name} online',
+      portraitAlt: 'Portrait of {name}',
+      newTab: '(opens in a new tab)',
+      freeTitle: 'Why our tools are free',
+      freeBody:
+        'We believe essential creator utilities should be accessible at every stage of a creator’s journey. Creovly’s current tools are free to use without mandatory subscriptions. Where appropriate, processing happens in your browser, which keeps the experience simple and reduces what has to run on a server.',
+      qualityTitle: 'How we approach quality',
+      qualityBody:
+        'Our aim is to provide clear inputs, useful results and understandable explanations. Where tools rely on platform specifications, we reference official YouTube documentation. Calculators describe their assumptions, and simulated previews explain where they may differ from YouTube’s actual interface.',
+      qualityCorrections: 'Spotted a mistake or an outdated specification? Tell us and we will review and correct it.',
+      qualityGuidesLink: 'Browse the creator guides',
+      independenceTitle: 'Independent and creator-focused',
+      independenceBody:
+        'Creovly is independently developed and is not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC, and platform names belong to their respective owners.',
       attributionBody:
         'Sample creator portraits and demonstration thumbnails used in tool previews include media licensed under Creative Commons Attribution (CC BY) via Wikimedia Commons.',
       attributionWikimediaLabel: 'Wikimedia Commons',
       attributionLicenseLabel: 'CC BY 4.0 License',
-      disclaimerTitle: 'Independent Platform Boundaries',
-      disclaimerBody:
-        'Creovly is an independent software product developed for creators. YouTube™ is a registered trademark of Google LLC. Creovly is not affiliated with, endorsed by, or sponsored by YouTube or Google LLC.',
-      supportTitle: 'Get in Touch',
-      supportBody:
-        'Have feedback on our tools, noticed an update in YouTube platform specifications, or need technical assistance? Our team is here to help:',
-      contactFormLink: 'Contact Form',
-      ctaHeading: 'Ready to streamline your pre-publish workflow?',
-      ctaBody:
-        'Open Publish Studio to consolidate your title, thumbnail, and checklist into a complete, upload-ready package.',
-      ctaButton: 'Launch Studio',
+      privacyLink: 'Privacy policy',
+      termsLink: 'Terms of service',
+      contactLink: 'Contact',
+      feedbackTitle: 'Help shape Creovly',
+      feedbackBody:
+        'Have a suggestion for a new tool, found an issue or noticed outdated information? Use our contact page to let us know. Explore our creator tools and publishing workspace to find support for your next video.',
+      feedbackButton: 'Send feedback',
     },
   },
   contact: {
@@ -49,15 +72,13 @@ export const pages = {
     heroTag: 'Independent Engineering',
     heading: 'Contact Us',
     subheading:
-      'Have questions, bug reports, or feature suggestions for Creovly? Reach out directly to our engineering team.',
+      'Have questions, bug reports, or feature suggestions for Creovly? Write to us directly.',
     sidebar: {
       directTitle: 'Direct Contact',
       directBody: 'Prefer writing directly from your mail client? Email our creator inbox anytime:',
-      responseTitle: 'Response Time',
-      responseBody: 'We typically review creator feedback and support inquiries within 24–48 business hours.',
       featuresTitle: 'Feature Requests',
       featuresBody:
-        'Most tools on Creovly were built directly from creator suggestions. If a pre-publish step is frustrating in your workflow, tell us!',
+        'If a pre-publish step slows down your workflow, tell us. Your suggestions help decide what to improve or build next.',
     },
     form: {
       nameLabel: 'Your name',
@@ -97,7 +118,7 @@ export const pages = {
     heading: 'Privacy Policy',
     subheading:
       'Creovly operates on a strict client-side architecture. We do not store, view, or transmit your media files or video drafts.',
-    lastUpdated: 'Last Updated: November 30, 2026',
+    lastUpdated: 'Last Updated: December 3, 2026',
     consentSettingsHeading: 'Cookie & Analytics Preferences',
     consentGrantedText: 'Analytics cookies are currently allowed.',
     consentDeniedText: 'Analytics cookies are currently disabled. No tracking cookies are stored.',
@@ -113,6 +134,7 @@ export const pages = {
         'Calculated financial models, RPM estimates, and scenario figures remain solely in temporary browser memory.',
       clientSideItem3:
         'No media files, raw video assets, or photographic uploads are ever logged, cached, or retained on servers.',
+      clientSideItem4: 'Exception: the YouTube Thumbnail Downloader loads the public thumbnail of the video you enter directly from YouTube’s image servers (i.ytimg.com), so YouTube receives that image request. No files from your device are sent.',
       dataCollectTitle: '2. Information We Do and Do Not Collect',
       noAccountHeading: 'No Account Required:',
       noAccountBody:
@@ -133,9 +155,11 @@ export const pages = {
         themeKey: 'creovly-theme',
         themeDesc:
           'Stores your light or dark display preference (light or dark) to prevent screen flickering between page navigations.',
-        analyticsConsentKey: 'creovly-analytics-consent',
+        analyticsConsentKey: 'creovly-consent',
         analyticsConsentDesc:
           'Stores your explicit analytics cookie choice (granted or denied) when responding to our consent banner.',
+        channelFavoritesKey: 'creovly_channel_name_favorites',
+        channelFavoritesDesc: 'Used in the Channel Name Generator. Saves the name ideas you bookmark as favorites so they are still there next time. Click the bookmark again to remove a name, or clear your browser storage to delete the list.',
       },
       analyticsTitle: '4. Analytics, Hosting, Cookies & Consent Management',
       analyticsBody:
@@ -162,7 +186,7 @@ export const pages = {
         'Creovly is an independent software tool and is not affiliated with, endorsed by, sponsored by, or partner with YouTube, Google LLC, Alphabet Inc., or any of their subsidiaries. YouTube™ and the YouTube logo are registered trademarks of Google LLC.',
       contactTitle: '8. Privacy & Data Protection Inquiries',
       contactBodyPrefix:
-        'For questions regarding this Privacy Policy or to exercise your data rights, please contact Rushi Anandgaonkar (Creovly Privacy Contact) at ',
+        'For questions regarding this Privacy Policy or to exercise your data rights, please contact Madhuri Lonikar (Creovly Privacy Contact) at ',
       contactBodyMid: ' or use our ',
       contactFormLink: 'Contact Form',
     },

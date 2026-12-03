@@ -15,7 +15,7 @@ export const guides = {
     checklistHeading: 'Actionable Implementation Checklist',
     relatedToolsHeading: 'Related Creovly Tools',
     breadcrumbGuides: 'Creator Guides',
-    author: 'By Rushi Anandgaonkar (Creovly)',
+    author: 'By Madhuri Lonikar (Creovly)',
     sourcesDescription:
       'All technical specifications, aspect ratios, and revenue formulas in this guide are verified against official platform documentation:',
     keyTakeawayPrefix: 'Key Takeaway:',
@@ -34,11 +34,11 @@ export const guides = {
   },
   items: {
     'youtube-thumbnail-blueprint': {
-      title: 'YouTube Thumbnail Size: 1280×720 Dimensions, 2 MB Limit & CTR Tips',
+      title: 'YouTube Thumbnail Size: 1280×720 Dimensions, 50 MB Limit & CTR Tips',
       category: 'Visual Packaging',
       readTime: '6 min read',
       description:
-        "YouTube recommends 3840×2160 thumbnails at 16:9, and 1280×720 still works. Files can be 2 MB on mobile and 50 MB on desktop, in JPG or PNG. See safe zones and how to resize or compress yours.",
+        "YouTube recommends 3840×2160 thumbnails at 16:9, and 1280×720 still works. Files can be up to 50 MB, in JPG or PNG. See safe zones and how to resize or compress yours.",
     },
     'decoding-youtube-rpm': {
       title: 'What Is RPM on YouTube? How Creators Actually Get Paid in 2026',

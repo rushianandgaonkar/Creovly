@@ -2,6 +2,7 @@ export const chapterGenerator = {
   title: 'YouTube Chapters & Timestamp Generator',
   about1: 'YouTube turns a list of timestamps in your description into chapters: the progress bar splits into sections and viewers can jump to the part they want. It only works when the list follows YouTube’s rules: the first timestamp is 0:00, there are at least three, they run in order and every chapter lasts at least 10 seconds.',
   about2: 'Paste your notes with the time before or after each title. This generator reads every line, checks the rules, shows how long each chapter runs and gives you a clean list to paste into YouTube Studio. Everything happens in your browser.',
+  sourceLabel: 'Read YouTube’s rules for video chapters',
   inputLabel: 'Chapter list',
   inputPlaceholder: '0:00 Intro\n1:45 Setup\n5:20 First test',
   inputHint: 'One chapter per line. Times like 1:45, 01:45 or 1:02:03 work before or after the title.',

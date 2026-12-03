@@ -41,12 +41,12 @@ export interface GuideItem {
 export const guides: GuideItem[] = [
   {
     slug: 'youtube-thumbnail-blueprint',
-    title: 'YouTube Thumbnail Size: 1280×720 Dimensions, 2 MB Limit & CTR Tips',
+    title: 'YouTube Thumbnail Size: 1280×720 Dimensions, 50 MB Limit & CTR Tips',
     seoTitle: 'YouTube Thumbnail Size, Limits & CTR Guide',
     category: 'Visual Packaging',
     readTime: '6 min read',
     description:
-      "YouTube recommends 3840×2160 thumbnails at 16:9, and 1280×720 still works. Files can be 2 MB on mobile and 50 MB on desktop, in JPG or PNG. See safe zones and how to resize or compress yours.",
+      "YouTube recommends 3840×2160 thumbnails at 16:9, and 1280×720 still works. Files can be up to 50 MB, in JPG or PNG. See safe zones and how to resize or compress yours.",
     lastVerified: 'October 2026',
     officialSources: [
       {
@@ -58,8 +58,8 @@ export const guides: GuideItem[] = [
     contentSections: [
       {
         heading: "1. YouTube thumbnail size in 2026: 3840×2160 recommended, 1280×720 still works",
-        body: "YouTube’s help page recommends 3840×2160 pixels for video thumbnails, at a 16:9 aspect ratio, with a minimum width of 640 pixels. 1280×720 is still a common size and meets both rules, so existing templates keep working. Upload as JPG or PNG. The file size limit depends on where you upload: 2 MB in the YouTube Studio mobile app and 50 MB on desktop. Shorts thumbnails use 9:16, with 2160×3840 recommended and a minimum height of 640 pixels.",
-        keyTakeaway: "Design at 16:9, export at 3840×2160 if you can (1280×720 also works), save as JPG or PNG, and stay under 2 MB if you upload from your phone.",
+        body: "YouTube’s help page recommends 3840×2160 pixels for video thumbnails, at a 16:9 aspect ratio, with a minimum width of 640 pixels. 1280×720 is still a common size and meets both rules, so existing templates keep working. Upload as JPG or PNG. Files can be up to 50 MB, whether you upload from a computer or the YouTube Studio mobile app. Shorts thumbnails use 9:16, with 2160×3840 recommended and a minimum height of 640 pixels.",
+        keyTakeaway: "Design at 16:9, export at 3840×2160 if you can (1280×720 also works), save as JPG or PNG, and stay under 50 MB.",
       },
       {
         heading: '2. YouTube thumbnail aspect ratio and framing standards',
@@ -83,13 +83,13 @@ export const guides: GuideItem[] = [
       },
     ],
     workedExample: {
-      title: 'Preparing a 4.2 MB PNG Thumbnail for Mobile Upload',
-      scenario: 'A creator exports a 1920×1080 thumbnail as an uncompressed PNG weighing 4.2 MB. They need to upload the video via the YouTube Studio mobile app, which rejects files over 2 MB.',
+      title: 'Shrinking a 4.2 MB PNG Thumbnail Before Upload',
+      scenario: 'A creator exports a 1920×1080 thumbnail as an uncompressed PNG weighing 4.2 MB. They want a smaller file so it uploads quickly from the YouTube Studio mobile app on a phone connection.',
       steps: [
         'Input check: Original image is 1920×1080 (16:9 aspect ratio) with PNG format at 4.2 MB.',
         'Dimension adjustment: Downscale the canvas to YouTube standard 1280×720 HD using a proportional bilinear resizer.',
         'Compression run: Re-encode as a JPEG with encoder quality set to 88% using Creovly Thumbnail Compressor.',
-        'Output verification: Resulting file size is 642 KB (an 84.7% reduction), well under the 2 MB mobile ceiling.',
+        'Output verification: Resulting file size is 642 KB (an 84.7% reduction), small enough to upload quickly.',
         'Dead-zone audit: Verified that the host face is left-aligned and text is centered, leaving the bottom-right timestamp zone completely unobstructed.',
       ],
       conclusion: 'The thumbnail maintains crisp focal details, satisfies YouTube 16:9 specifications, and uploads without mobile rejection errors.',
@@ -101,7 +101,7 @@ export const guides: GuideItem[] = [
       },
       {
         title: 'Universal File Size Cap',
-        detail: 'Ensure file is strictly under 2 MB for mobile upload compliance (or up to 50 MB on desktop).',
+        detail: 'Keep the file under YouTube’s 50 MB limit; smaller files upload faster.',
       },
       {
         title: 'Recommended Format',
@@ -509,7 +509,7 @@ export const guides: GuideItem[] = [
       },
       {
         heading: '3. How to change a thumbnail on the YouTube Studio mobile app',
-        body: 'Open the YouTube Studio app on iOS or Android. Tap "Content" in the bottom navigation bar and select the video. Tap the Edit icon (pencil) at the top of the screen, then tap the pencil icon in the upper-left corner of the thumbnail preview. Tap "Change" to select a new image from your device photos, crop if prompted, tap "Done", and select "Save". Remember that mobile uploads strictly enforce a 2 MB file limit.',
+        body: 'Open the YouTube Studio app on iOS or Android. Tap "Content" in the bottom navigation bar and select the video. Tap the Edit icon (pencil) at the top of the screen, then tap the pencil icon in the upper-left corner of the thumbnail preview. Tap "Change" to select a new image from your device photos, crop if prompted, tap "Done", and select "Save". The file can be up to 50 MB.',
         keyTakeaway: 'Tap the pencil edit icon in the YouTube Studio mobile app to replace your thumbnail on the go.',
       },
       {
@@ -519,8 +519,8 @@ export const guides: GuideItem[] = [
       },
       {
         heading: '5. Technical preparation: dimensions and compression',
-        body: 'For optimal visual quality, prepare your image to 1280 × 720 resolution (16:9 aspect ratio) using Creovly’s YouTube Thumbnail Resizer. Ensure the file weight is under 2 MB with our YouTube Thumbnail Compressor to avoid mobile upload rejections. For full CTR optimization strategies, read The YouTube Thumbnail Blueprint.',
-        keyTakeaway: 'Format thumbnails to 1280 × 720 and compress below 2 MB before uploading to ensure fast processing and zero upload errors.',
+        body: 'For optimal visual quality, prepare your image to 1280 × 720 resolution (16:9 aspect ratio) using Creovly’s YouTube Thumbnail Resizer. If the file is large, shrink it with our YouTube Thumbnail Compressor so it uploads faster (YouTube’s limit is 50 MB). For full CTR optimization strategies, read The YouTube Thumbnail Blueprint.',
+        keyTakeaway: 'Format thumbnails to 1280 × 720, stay under 50 MB, and compress large files so they upload faster.',
       },
     ],
     workedExample: {
@@ -546,7 +546,7 @@ export const guides: GuideItem[] = [
       },
       {
         title: 'File Size Compliance',
-        detail: 'Ensure file is under 2 MB for mobile Studio compatibility.',
+        detail: 'Keep the file under YouTube’s 50 MB limit.',
       },
       {
         title: 'Format Selection',

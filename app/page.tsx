@@ -4,6 +4,7 @@ import CreatorHero from '@/components/home/CreatorHero';
 import { toolRegistry } from '@/config/site';
 import WorkflowShowcase from '@/components/home/WorkflowShowcase';
 import WorkflowDestinations from '@/components/home/WorkflowDestinations';
+import { HomeTasks, HomeTrust } from '@/components/home/HomeTasksAndTrust';
 import HomeGuide from '@/components/home/HomeGuide';
 import JsonLd from '@/components/seo/JsonLd';
 import { websiteJsonLd, organizationJsonLd } from '@/lib/structured-data';
@@ -26,9 +27,13 @@ export default function HomePage() {
         <PolaroidLineCarousel tools={toolRegistry.filter(tool => tool.status === 'available')} />
       </div>
 
+      <HomeTasks />
+
       <WorkflowShowcase />
 
       <WorkflowDestinations />
+
+      <HomeTrust />
 
       <HomeGuide />
     </>

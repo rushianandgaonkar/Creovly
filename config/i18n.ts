@@ -247,7 +247,7 @@ export const translations: Record<Locale, I18nContent> = {
     },
     about: {
       title: 'About Creovly: Pre-Publish Tools for YouTubers',
-      description: 'Learn about Creovly: an independent, privacy-first pre-publish command center offering 100% in-browser YouTube creator tools.',
+      description: 'Creovly offers free YouTube creator tools with no account needed. Meet developer Madhuri Lonikar and see how Creovly handles your files, quality and feedback.',
       heading: 'About Creovly',
       subheading: 'Privacy-first pre-publish workspace engineered for YouTube creators.',
     },
@@ -259,9 +259,9 @@ export const translations: Record<Locale, I18nContent> = {
     },
     privacy: {
       title: 'Privacy Policy — Creovly',
-      description: 'Creovly is engineered with a strict 100% local, client-side privacy architecture. Your files never touch a server.',
+      description: 'How Creovly handles your data: image tools process your files in your browser, preferences stay in local storage, and analytics run only if you allow them.',
       heading: 'Privacy Policy',
-      subheading: 'Complete transparency: 100% in-browser client-side execution.',
+      subheading: 'What data Creovly uses, where it stays, and the choices you have.',
     },
     terms: {
       title: 'Terms of Service — Creovly',
@@ -280,7 +280,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-thumbnail-compressor': {
         title: 'YouTube Thumbnail Compressor',
         seoTitle: 'YouTube Thumbnail Compressor: Get Under 2 MB',
-        description: 'Thumbnail file too big? Compress your YouTube thumbnail under the 2 MB size limit in your browser, compare before and after, and download the smaller file.',
+        description: 'Thumbnail file too big? Compress your YouTube thumbnail to under 2 MB in your browser for faster uploads, compare before and after, and download the smaller file.',
         categoryLabel: 'Thumbnail Tools',
         keywords: ['youtube thumbnail compressor', 'compress thumbnail under 2mb', 'reduce thumbnail file size', 'youtube image compressor', 'free thumbnail optimizer'],
       },
@@ -371,7 +371,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-profile-picture-resizer': {
         title: 'YouTube Profile Picture Size & Resizer (800 × 800)',
         seoTitle: 'YouTube Profile Picture Size 2026 – Free 800×800 Resizer',
-        description: 'YouTube profile picture size: 800 × 800 px, 1:1, up to 4 MB, shown as a circle. Crop, preview the circle in light and dark mode, and export for free.',
+        description: 'YouTube profile picture size: a square 1:1 image shown at 98 × 98 px, up to 15 MB. Crop, preview the circle in light and dark mode, and export 800 × 800 free.',
         categoryLabel: 'Thumbnail Tools',
         keywords: ['youtube profile picture size', 'youtube profile picture resizer', 'youtube channel icon size', 'youtube pfp size', 'youtube profile picture 800x800'],
       },
@@ -507,7 +507,7 @@ export const translations: Record<Locale, I18nContent> = {
     },
     about: {
       title: 'Acerca de Creovly: herramientas para YouTube',
-      description: 'Conoce Creovly: espacio de trabajo independiente y privado que ofrece utilidades 100% locales en tu navegador.',
+      description: 'Herramientas gratuitas para creadores de YouTube, sin cuenta. Conoce a Madhuri Lonikar, que desarrolla Creovly, y cómo cuidamos tus archivos y la calidad.',
       heading: 'Acerca de Creovly',
       subheading: 'Espacio de trabajo privado diseñado para creadores de YouTube.',
     },
@@ -519,9 +519,9 @@ export const translations: Record<Locale, I18nContent> = {
     },
     privacy: {
       title: 'Política de privacidad — Creovly',
-      description: 'Arquitectura 100% del lado del cliente. Tus archivos e imágenes nunca se envían a ningún servidor.',
+      description: 'Cómo trata Creovly tus datos: las herramientas de imagen procesan tus archivos en tu navegador, las preferencias se guardan en el almacenamiento local y la analítica solo se activa si lo permites.',
       heading: 'Política de privacidad',
-      subheading: 'Transparencia total: procesamiento seguro en tu propio navegador.',
+      subheading: 'Qué datos usa Creovly, dónde se quedan y qué opciones tienes.',
     },
     terms: {
       title: 'Términos de servicio — Creovly',
@@ -540,7 +540,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-thumbnail-compressor': {
         title: 'Compresor de miniaturas de YouTube',
         seoTitle: 'Compresor de miniaturas de YouTube: menos de 2 MB',
-        description: '¿Tu miniatura pesa demasiado? Comprime tu miniatura de YouTube por debajo del límite de 2 MB en tu navegador, compara el antes y el después y descarga el archivo.',
+        description: '¿Tu miniatura pesa demasiado? Comprime tu miniatura de YouTube a menos de 2 MB en tu navegador para subirla más rápido, compara el antes y el después y descarga el archivo.',
         categoryLabel: 'Herramientas de miniaturas',
         keywords: ['compresor miniaturas youtube', 'comprimir miniatura menos 2mb', 'reducir tamano imagen youtube', 'optimizar imagen youtube', 'compresor png youtube'],
       },
@@ -631,7 +631,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-profile-picture-resizer': {
         title: 'Tamaño de foto de perfil de YouTube (800 × 800) y redimensionador',
         seoTitle: 'Tamaño de foto de perfil de YouTube 2026: 800×800 gratis',
-        description: 'Tamaño de la foto de perfil de YouTube: 800 × 800 px, 1:1, hasta 4 MB, mostrada en círculo. Recorta, previsualiza en modo claro y oscuro y exporta gratis.',
+        description: 'Tamaño de la foto de perfil de YouTube: imagen cuadrada 1:1 que se muestra a 98 × 98 px, hasta 15 MB. Recorta, previsualiza el círculo y exporta a 800 × 800 gratis.',
         categoryLabel: 'Herramientas de miniaturas',
         keywords: ['tamaño foto de perfil youtube', 'tamaño icono youtube', 'foto de perfil youtube 800x800', 'redimensionar foto de perfil youtube', 'medidas foto de perfil youtube'],
       },
@@ -767,7 +767,7 @@ export const translations: Record<Locale, I18nContent> = {
     },
     about: {
       title: 'Creovlyについて — YouTube公開前ワークスペース',
-      description: 'Creovlyは完全ブラウザ実行・プライバシー重視のYouTube制作サポートツールです。',
+      description: 'Creovlyは、アカウント不要で使える無料のYouTubeクリエイター向けツールです。開発者のMadhuri Lonikarと、ファイルの扱い方や品質への取り組みを紹介します。',
       heading: 'Creovlyについて',
       subheading: 'プライバシー最優先で設計されたクリエイター専用ツール。',
     },
@@ -779,9 +779,9 @@ export const translations: Record<Locale, I18nContent> = {
     },
     privacy: {
       title: 'プライバシーポリシー — Creovly',
-      description: '画像や入力データはサーバーに一切送信されず、すべてブラウザ内で処理されます。',
+      description: 'Creovlyのデータの扱い：画像ツールはファイルをブラウザ内で処理し、設定はローカルストレージに保存されます。アクセス解析は許可した場合のみ動作します。',
       heading: 'プライバシーポリシー',
-      subheading: '完全な透明性：100%クライアントサイド処理の安心設計。',
+      subheading: 'Creovlyが使うデータ、その保存場所、そしてあなたが選べること。',
     },
     terms: {
       title: '利用規約 — Creovly',
@@ -800,7 +800,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-thumbnail-compressor': {
         title: 'YouTubeサムネイル圧縮ツール',
         seoTitle: 'YouTubeサムネイル圧縮：2MB未満にする',
-        description: 'サムネイルの容量が大きすぎる？ブラウザ上でYouTubeサムネイルを2MBの上限以下に圧縮し、前後を比較して小さくなったファイルをダウンロード。',
+        description: 'サムネイルの容量が大きすぎる？ブラウザ上でYouTubeサムネイルを2MB未満に圧縮してアップロードを速くし、前後を比較して小さくなったファイルをダウンロード。',
         categoryLabel: 'サムネイルツール',
         keywords: ['YouTube サムネイル 圧縮', 'サムネ 容量 減らす 2MB以下', 'サムネイル 画質 落とさず 圧縮', 'YouTube 画像 圧縮 無料', 'サムネイル PNG 圧縮'],
       },
@@ -891,7 +891,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-profile-picture-resizer': {
         title: 'YouTube アイコンサイズ（800×800）と無料リサイズツール',
         seoTitle: 'YouTube アイコン サイズ 2026｜800×800 無料リサイズ',
-        description: 'YouTubeアイコンのサイズは800×800px（1:1）、4MBまで、表示は円形。トリミングしてライト・ダークモードの円形プレビューを確認し、無料で書き出せます。',
+        description: 'YouTubeのプロフィール写真は1:1の正方形で、98×98pxで表示、15MBまで。トリミングして円形をライト・ダークで確認し、800×800で無料書き出し。',
         categoryLabel: 'サムネイルツール',
         keywords: ['youtube アイコン サイズ', 'youtube アイコン 作成', 'youtube プロフィール画像 サイズ', 'youtube アイコン 800x800', 'youtube アイコン 丸 切り抜き'],
       },
@@ -1027,7 +1027,7 @@ export const translations: Record<Locale, I18nContent> = {
     },
     about: {
       title: 'À propos de Creovly — Espace créateur YouTube',
-      description: 'Découvrez Creovly : boîte à outils indépendante, privée et 100% exécutée dans votre navigateur web.',
+      description: 'Des outils gratuits pour créateurs YouTube, sans compte. Découvrez Madhuri Lonikar, qui développe Creovly, et notre approche des fichiers et de la qualité.',
       heading: 'À propos de Creovly',
       subheading: 'Conçu avec une exigence stricte de confidentialité pour les créateurs.',
     },
@@ -1039,9 +1039,9 @@ export const translations: Record<Locale, I18nContent> = {
     },
     privacy: {
       title: 'Politique de confidentialité — Creovly',
-      description: 'Traitement 100% côté client. Vos fichiers et visuels ne quittent jamais votre navigateur.',
+      description: 'Comment Creovly traite vos données : les outils d’image traitent vos fichiers dans votre navigateur, les préférences restent dans le stockage local et les statistiques ne s’activent qu’avec votre accord.',
       heading: 'Politique de confidentialité',
-      subheading: 'Transparence absolue : zéro serveur, zéro télémétrie abusive.',
+      subheading: 'Les données utilisées par Creovly, où elles restent et les choix dont vous disposez.',
     },
     terms: {
       title: 'Conditions d’utilisation — Creovly',
@@ -1060,7 +1060,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-thumbnail-compressor': {
         title: 'Compresseur de miniatures YouTube',
         seoTitle: 'Compresseur de miniatures YouTube : moins de 2 Mo',
-        description: 'Miniature trop lourde ? Compressez votre miniature YouTube sous la limite de 2 Mo dans votre navigateur, comparez avant et après, puis téléchargez le fichier allégé.',
+        description: 'Miniature trop lourde ? Compressez votre miniature YouTube sous 2 Mo dans votre navigateur pour l’importer plus vite, comparez avant et après, puis téléchargez le fichier allégé.',
         categoryLabel: 'Outils de miniatures',
         keywords: ['compresseur miniature youtube', 'reduire taille miniature youtube 2mo', 'compresser image youtube', 'optimiser miniature youtube', 'compresseur png gratuit'],
       },
@@ -1151,7 +1151,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-profile-picture-resizer': {
         title: 'Taille de la photo de profil YouTube (800 × 800) et redimensionneur',
         seoTitle: 'Taille photo de profil YouTube 2026 – 800×800 gratuit',
-        description: 'Taille de la photo de profil YouTube : 800 × 800 px, 1:1, 4 Mo maximum, affichée en cercle. Recadrez, prévisualisez en mode clair et sombre, exportez gratuitement.',
+        description: 'Taille de la photo de profil YouTube : image carrée 1:1 affichée en 98 × 98 px, 15 Mo maximum. Recadrez, prévisualisez le cercle et exportez en 800 × 800 gratuitement.',
         categoryLabel: 'Outils de miniatures',
         keywords: ['taille photo de profil youtube', 'taille icône chaîne youtube', 'photo de profil youtube 800x800', 'redimensionner photo de profil youtube', 'format photo de profil youtube'],
       },
@@ -1287,7 +1287,7 @@ export const translations: Record<Locale, I18nContent> = {
     },
     about: {
       title: 'Über Creovly: Tools für YouTube-Creator',
-      description: 'Creovly bietet unabhängige, datenschutzfreundliche Creator-Tools direkt im Webbrowser.',
+      description: 'Kostenlose Tools für YouTube-Creator, ohne Konto. Creovly wird von Madhuri Lonikar entwickelt – erfahren Sie, wie wir mit Ihren Dateien und mit Qualität umgehen.',
       heading: 'Über Creovly',
       subheading: 'Entwickelt für maximale Privatsphäre und Effizienz bei der Videoerstellung.',
     },
@@ -1299,9 +1299,9 @@ export const translations: Record<Locale, I18nContent> = {
     },
     privacy: {
       title: 'Datenschutzerklärung — Creovly',
-      description: 'Strikte Client-Side-Architektur: Ihre Bilder und Daten bleiben immer auf Ihrem Gerät.',
+      description: 'So geht Creovly mit Ihren Daten um: Bild-Tools verarbeiten Ihre Dateien im Browser, Einstellungen bleiben im lokalen Speicher, und Analysen laufen nur mit Ihrer Zustimmung.',
       heading: 'Datenschutzerklärung',
-      subheading: 'Vollständige Transparenz: Lokale Verarbeitung ohne Datenspeicherung auf Servern.',
+      subheading: 'Welche Daten Creovly nutzt, wo sie bleiben und welche Wahl Sie haben.',
     },
     terms: {
       title: 'Nutzungsbedingungen — Creovly',
@@ -1320,7 +1320,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-thumbnail-compressor': {
         title: 'YouTube-Thumbnail-Komprimierer',
         seoTitle: 'YouTube-Thumbnail-Kompressor: unter 2 MB',
-        description: 'Thumbnail zu groß? Komprimiere dein YouTube-Thumbnail im Browser unter das 2-MB-Limit, vergleiche Vorher und Nachher und lade die kleinere Datei herunter.',
+        description: 'Thumbnail zu groß? Komprimiere dein YouTube-Thumbnail im Browser auf unter 2 MB für schnellere Uploads, vergleiche Vorher und Nachher und lade die kleinere Datei herunter.',
         categoryLabel: 'Thumbnail-Tools',
         keywords: ['youtube thumbnail komprimieren', 'thumbnail unter 2mb verkleinern', 'youtube bild dateigroesse reduzieren', 'thumbnail optimizer kostenlos', 'png bild komprimieren'],
       },
@@ -1411,7 +1411,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-profile-picture-resizer': {
         title: 'YouTube Profilbild Größe (800 × 800) & Profilbild-Resizer',
         seoTitle: 'YouTube Profilbild Größe 2026 – 800×800 kostenlos anpassen',
-        description: 'YouTube Profilbild Größe: 800 × 800 px, 1:1, bis 4 MB, als Kreis angezeigt. Zuschneiden, den Kreis im hellen und dunklen Modus prüfen und kostenlos exportieren.',
+        description: 'YouTube Profilbild Größe: quadratisch 1:1, angezeigt mit 98 × 98 px, bis 15 MB. Zuschneiden, den Kreis hell und dunkel prüfen und kostenlos in 800 × 800 exportieren.',
         categoryLabel: 'Thumbnail-Tools',
         keywords: ['youtube profilbild größe', 'youtube kanalbild größe', 'youtube profilbild 800x800', 'youtube profilbild zuschneiden', 'youtube profilbild format'],
       },
@@ -1547,7 +1547,7 @@ export const translations: Record<Locale, I18nContent> = {
     },
     about: {
       title: 'Sobre o Creovly — Espaço de trabalho para YouTube',
-      description: 'Conheça o Creovly: conjunto de ferramentas focado em privacidade e execução 100% no navegador.',
+      description: 'Ferramentas gratuitas para criadores do YouTube, sem conta. Conheça Madhuri Lonikar, que desenvolve a Creovly, e como tratamos os seus ficheiros e a qualidade.',
       heading: 'Sobre o Creovly',
       subheading: 'Ferramentas de alta performance com privacidade absoluta.',
     },
@@ -1559,9 +1559,9 @@ export const translations: Record<Locale, I18nContent> = {
     },
     privacy: {
       title: 'Política de privacidade — Creovly',
-      description: 'Privacidade de ponta a ponta: seus arquivos e imagens nunca saem da sua máquina.',
+      description: 'Como a Creovly trata os seus dados: as ferramentas de imagem processam os seus ficheiros no navegador, as preferências ficam no armazenamento local e a análise só funciona se a autorizar.',
       heading: 'Política de privacidade',
-      subheading: 'Processamento totalmente local sem coleta invasiva de dados.',
+      subheading: 'Que dados a Creovly usa, onde ficam e que escolhas tem.',
     },
     terms: {
       title: 'Termos de serviço — Creovly',
@@ -1580,7 +1580,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-thumbnail-compressor': {
         title: 'Compressor de miniaturas do YouTube',
         seoTitle: 'Compressor de miniaturas do YouTube: menos de 2 MB',
-        description: 'Miniatura pesada demais? Comprima sua miniatura do YouTube abaixo do limite de 2 MB no navegador, compare antes e depois e baixe o arquivo menor.',
+        description: 'Miniatura pesada demais? Comprima sua miniatura do YouTube para menos de 2 MB no navegador e envie mais rápido, compare antes e depois e baixe o arquivo menor.',
         categoryLabel: 'Ferramentas de miniatura',
         keywords: ['compressor miniatura youtube', 'diminuir tamanho thumb youtube 2mb', 'comprimir imagem youtube', 'otimizar miniatura youtube', 'comprimir png gratis'],
       },
@@ -1671,7 +1671,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-profile-picture-resizer': {
         title: 'Tamanho da foto de perfil do YouTube (800 × 800) e redimensionador',
         seoTitle: 'Tamanho da foto de perfil do YouTube 2026: 800×800 grátis',
-        description: 'Tamanho da foto de perfil do YouTube: 800 × 800 px, 1:1, até 4 MB, exibida em círculo. Recorte, veja o círculo no modo claro e escuro e exporte grátis.',
+        description: 'Tamanho da foto de perfil do YouTube: imagem quadrada 1:1 exibida a 98 × 98 px, até 15 MB. Recorte, veja o círculo e exporte em 800 × 800 grátis.',
         categoryLabel: 'Ferramentas de miniatura',
         keywords: ['tamanho foto de perfil youtube', 'tamanho ícone youtube', 'foto de perfil youtube 800x800', 'redimensionar foto de perfil youtube', 'medidas foto de perfil youtube'],
       },
@@ -1807,7 +1807,7 @@ export const translations: Record<Locale, I18nContent> = {
     },
     about: {
       title: 'Creovly 소개 — YouTube 크리에이터 워크스페이스',
-      description: 'Creovly는 사용자의 개인정보를 최우선으로 생각하는 100% 브라우저 기반 크리에이터 툴킷입니다.',
+      description: 'Creovly는 계정 없이 쓸 수 있는 무료 YouTube 크리에이터 도구입니다. 개발자 Madhuri Lonikar와 파일 처리 방식, 품질에 대한 접근 방식을 소개합니다.',
       heading: 'Creovly 소개',
       subheading: '크리에이터의 프라이버시와 작업 효율을 위해 개발되었습니다.',
     },
@@ -1819,9 +1819,9 @@ export const translations: Record<Locale, I18nContent> = {
     },
     privacy: {
       title: '개인정보처리방침 — Creovly',
-      description: '완벽한 클라이언트 사이드 아키텍처: 업로드하신 이미지와 텍스트는 서버로 전송되지 않습니다.',
+      description: 'Creovly의 데이터 처리 방식: 이미지 도구는 파일을 브라우저에서 처리하고, 설정은 로컬 저장소에 저장되며, 분석은 허용한 경우에만 작동합니다.',
       heading: '개인정보처리방침',
-      subheading: '완벽한 투명성: 외부 서버 통신 없는 안전한 로컬 브라우저 처리.',
+      subheading: 'Creovly가 사용하는 데이터, 저장 위치, 그리고 선택할 수 있는 사항.',
     },
     terms: {
       title: '이용약관 — Creovly',
@@ -1840,7 +1840,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-thumbnail-compressor': {
         title: '유튜브 썸네일 압축기',
         seoTitle: '유튜브 썸네일 압축: 2MB 이하로 줄이기',
-        description: '썸네일 용량이 너무 큰가요? 브라우저에서 유튜브 썸네일을 2MB 제한 이하로 압축하고, 전후를 비교한 뒤 작아진 파일을 다운로드하세요.',
+        description: '썸네일 용량이 너무 큰가요? 브라우저에서 유튜브 썸네일을 2MB 이하로 압축해 더 빨리 업로드하고, 전후를 비교한 뒤 작아진 파일을 다운로드하세요.',
         categoryLabel: '썸네일 도구',
         keywords: ['유튜브 썸네일 압축', '썸네일 2mb 이하 줄이기', '유튜브 이미지 용량 줄이기', '썸네일 화질 손실없이 압축', 'png 무료 압축'],
       },
@@ -1931,7 +1931,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-profile-picture-resizer': {
         title: '유튜브 프로필 사진 크기 (800×800) & 무료 리사이저',
         seoTitle: '유튜브 프로필 사진 크기 2026 – 800×800 무료 변환',
-        description: '유튜브 프로필 사진 크기는 800×800px(1:1), 최대 4MB이며 원형으로 표시됩니다. 자르고 라이트·다크 모드 원형 미리보기를 확인한 뒤 무료로 내보내세요.',
+        description: '유튜브 프로필 사진은 1:1 정사각형으로 98×98px로 표시되며 최대 15MB입니다. 자르고 라이트·다크 모드에서 원형을 확인한 뒤 800×800으로 무료 내보내기.',
         categoryLabel: '썸네일 도구',
         keywords: ['유튜브 프로필 사진 크기', '유튜브 프로필 사진 사이즈', '유튜브 채널 아이콘 크기', '유튜브 프로필 800x800', '유튜브 프로필 사진 자르기'],
       },
@@ -2067,7 +2067,7 @@ export const translations: Record<Locale, I18nContent> = {
     },
     about: {
       title: 'Chi siamo — Creovly per creator di YouTube',
-      description: 'Scopri Creovly: un kit di strumenti indipendente, riservato ed eseguito al 100% nel tuo browser.',
+      description: 'Strumenti gratuiti per creator di YouTube, senza account. Scopri Madhuri Lonikar, che sviluppa Creovly, e come gestiamo i tuoi file e la qualità.',
       heading: 'Informazioni su Creovly',
       subheading: 'Sviluppato per garantire la massima privacy e produttività ai creator.',
     },
@@ -2079,9 +2079,9 @@ export const translations: Record<Locale, I18nContent> = {
     },
     privacy: {
       title: 'Informativa sulla privacy — Creovly',
-      description: 'Architettura rigorosamente client-side: le tue immagini e i tuoi testi non lasciano mai il tuo computer.',
+      description: 'Come Creovly tratta i tuoi dati: gli strumenti per le immagini elaborano i file nel tuo browser, le preferenze restano nella memoria locale e le statistiche si attivano solo con il tuo consenso.',
       heading: 'Informativa sulla privacy',
-      subheading: 'Massima trasparenza: elaborazione sicura senza memorizzazione remota.',
+      subheading: 'Quali dati usa Creovly, dove restano e quali scelte hai.',
     },
     terms: {
       title: 'Termini di servizio — Creovly',
@@ -2100,7 +2100,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-thumbnail-compressor': {
         title: 'Compressore miniature YouTube',
         seoTitle: 'Compressore miniature YouTube: sotto i 2 MB',
-        description: 'Miniatura troppo pesante? Comprimi la tua miniatura YouTube sotto il limite di 2 MB nel browser, confronta prima e dopo e scarica il file più leggero.',
+        description: 'Miniatura troppo pesante? Comprimi la tua miniatura YouTube sotto i 2 MB nel browser per caricarla più in fretta, confronta prima e dopo e scarica il file più leggero.',
         categoryLabel: 'Strumenti miniatura',
         keywords: ['compressore miniature youtube', 'ridurre dimensione miniatura sotto 2mb', 'comprimere immagini youtube', 'ottimizzare miniatura youtube', 'comprimere png gratis'],
       },
@@ -2191,7 +2191,7 @@ export const translations: Record<Locale, I18nContent> = {
       'youtube-profile-picture-resizer': {
         title: 'Dimensioni immagine del profilo YouTube (800 × 800) e ridimensionatore',
         seoTitle: 'Dimensioni immagine profilo YouTube 2026 – 800×800 gratis',
-        description: 'Dimensioni dell’immagine del profilo YouTube: 800 × 800 px, 1:1, fino a 4 MB, mostrata in un cerchio. Ritaglia, controlla il cerchio in modalità chiara e scura ed esporta.',
+        description: 'Dimensioni dell’immagine del profilo YouTube: quadrata 1:1, mostrata a 98 × 98 px, fino a 15 MB. Ritaglia, controlla il cerchio ed esporta a 800 × 800 gratis.',
         categoryLabel: 'Strumenti miniatura',
         keywords: ['dimensioni immagine profilo youtube', 'dimensioni foto profilo youtube', 'icona canale youtube dimensioni', 'immagine profilo youtube 800x800', 'ridimensionare foto profilo youtube'],
       },
@@ -2302,7 +2302,7 @@ export const toolFeatureTags: Record<Locale, Record<string, string>> = {
     'youtube-timestamp-generator': '0:00 • 3+ chapters • 10 s rule',
     'words-to-minutes-calculator': 'Words → minutes • Target length',
     'engagement-rate-calculator': 'Views • Followers • Reach',
-    'youtube-thumbnail-size': "3840×2160, 16:9, 2 MB mobile, 50 MB desktop",
+    'youtube-thumbnail-size': "3840×2160, 16:9, up to 50 MB",
     'best-time-to-post-on-youtube': "Peak hour, Lead time, 7-day schedule",
     'youtube-hashtag-generator': "CamelCase, Max 15, #Shorts option",
     'youtube-cpm-calculator': "Playback CPM, 55% share, Ad RPM",
@@ -2329,7 +2329,7 @@ export const toolFeatureTags: Record<Locale, Record<string, string>> = {
     'youtube-timestamp-generator': '0:00 • 3+ capítulos • regla de 10 s',
     'words-to-minutes-calculator': 'Palabras → minutos • Duración objetivo',
     'engagement-rate-calculator': 'Vistas • Seguidores • Alcance',
-    'youtube-thumbnail-size': "3840×2160, 16:9, 2 MB móvil, 50 MB escritorio",
+    'youtube-thumbnail-size': "3840×2160, 16:9, hasta 50 MB",
     'best-time-to-post-on-youtube': "Hora pico, Margen de publicación, Plan de 7 días",
     'youtube-hashtag-generator': "CamelCase, Máximo 15, Opción #Shorts",
     'youtube-cpm-calculator': "CPM de reproducción, 55% de cuota, RPM de anuncios",
@@ -2356,7 +2356,7 @@ export const toolFeatureTags: Record<Locale, Record<string, string>> = {
     'youtube-timestamp-generator': '0:00 • 3つ以上 • 10秒ルール',
     'words-to-minutes-calculator': '文字数 → 分 • 目標の長さ',
     'engagement-rate-calculator': '再生数 • フォロワー • リーチ',
-    'youtube-thumbnail-size': "3840×2160, 16:9, スマホ2MB, PC50MB",
+    'youtube-thumbnail-size': "3840×2160, 16:9, 50MBまで",
     'best-time-to-post-on-youtube': "ピーク時間, 公開リードタイム, 週間スケジュール",
     'youtube-hashtag-generator': "CamelCase, 最大15件, #Shorts対応",
     'youtube-cpm-calculator': "再生ベースCPM, 配分率55%, 広告RPM",
@@ -2383,7 +2383,7 @@ export const toolFeatureTags: Record<Locale, Record<string, string>> = {
     'youtube-timestamp-generator': '0:00 • 3+ chapitres • règle des 10 s',
     'words-to-minutes-calculator': 'Mots → minutes • Durée visée',
     'engagement-rate-calculator': 'Vues • Abonnés • Portée',
-    'youtube-thumbnail-size': "3840×2160, 16:9, 2 Mo mobile, 50 Mo PC",
+    'youtube-thumbnail-size': "3840×2160, 16:9, jusqu’à 50 Mo",
     'best-time-to-post-on-youtube': "Heure de pointe, Marge de mise en ligne, Plan 7 jours",
     'youtube-hashtag-generator': "CamelCase, Max 15, Option #Shorts",
     'youtube-cpm-calculator': "CPM de lecture, Part 55%, RPM publicitaire",
@@ -2410,7 +2410,7 @@ export const toolFeatureTags: Record<Locale, Record<string, string>> = {
     'youtube-timestamp-generator': '0:00 • 3+ Kapitel • 10-s-Regel',
     'words-to-minutes-calculator': 'Wörter → Minuten • Ziellänge',
     'engagement-rate-calculator': 'Aufrufe • Follower • Reichweite',
-    'youtube-thumbnail-size': "3840×2160, 16:9, 2 MB mobil, 50 MB Desktop",
+    'youtube-thumbnail-size': "3840×2160, 16:9, bis 50 MB",
     'best-time-to-post-on-youtube': "Peak-Stunde, Vorlaufzeit, 7-Tage-Plan",
     'youtube-hashtag-generator': "CamelCase, Max 15, #Shorts-Option",
     'youtube-cpm-calculator': "Wiedergabe-CPM, 55% Creator-Anteil, Werbe-RPM",
@@ -2437,7 +2437,7 @@ export const toolFeatureTags: Record<Locale, Record<string, string>> = {
     'youtube-timestamp-generator': '0:00 • 3+ capítulos • regra de 10 s',
     'words-to-minutes-calculator': 'Palavras → minutos • Duração desejada',
     'engagement-rate-calculator': 'Views • Seguidores • Alcance',
-    'youtube-thumbnail-size': "3840×2160, 16:9, 2 MB celular, 50 MB desktop",
+    'youtube-thumbnail-size': "3840×2160, 16:9, até 50 MB",
     'best-time-to-post-on-youtube': "Horário de pico, Margem de publicação, Agenda de 7 dias",
     'youtube-hashtag-generator': "CamelCase, Máx 15, Opção #Shorts",
     'youtube-cpm-calculator': "CPM de reprodução, 55% de repasse, RPM de anúncios",
@@ -2464,7 +2464,7 @@ export const toolFeatureTags: Record<Locale, Record<string, string>> = {
     'youtube-timestamp-generator': '0:00 • 3개 이상 • 10초 규칙',
     'words-to-minutes-calculator': '글자수 → 분 • 목표 길이',
     'engagement-rate-calculator': '조회수 • 팔로워 • 도달',
-    'youtube-thumbnail-size': "3840×2160, 16:9, 모바일 2MB, PC 50MB",
+    'youtube-thumbnail-size': "3840×2160, 16:9, 최대 50MB",
     'best-time-to-post-on-youtube': "피크 시간대, 업로드 여유 시간, 7일 일정표",
     'youtube-hashtag-generator': "CamelCase, 최대 15개, #Shorts 옵션",
     'youtube-cpm-calculator': "재생 CPM, 정산율 55%, 광고 RPM",
@@ -2491,7 +2491,7 @@ export const toolFeatureTags: Record<Locale, Record<string, string>> = {
     'youtube-timestamp-generator': '0:00 • 3+ capitoli • regola dei 10 s',
     'words-to-minutes-calculator': 'Parole → minuti • Durata desiderata',
     'engagement-rate-calculator': 'Visualizzazioni • Follower • Copertura',
-    'youtube-thumbnail-size': "3840×2160, 16:9, 2 MB mobile, 50 MB desktop",
+    'youtube-thumbnail-size': "3840×2160, 16:9, up to 50 MB",
     'best-time-to-post-on-youtube': "Ora di punta, Anticipo di pubblicazione, Piano 7 giorni",
     'youtube-hashtag-generator': "CamelCase, Max 15, Opzione #Shorts",
     'youtube-cpm-calculator': "CPM riproduzione, Quota 55%, RPM annunci",

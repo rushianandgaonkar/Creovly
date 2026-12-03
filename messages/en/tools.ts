@@ -34,7 +34,7 @@ export const tools = {
   },
   directory: {
     heading: 'Creator Pre-Publish Utilities',
-    subheading: 'Zero sign-ups. Zero server uploads. Client-side tools to inspect thumbnails, optimize video titles, ensure Shorts UI safe zones, and model YouTube channel economics.',
+    subheading: 'Free tools to check thumbnails, draft titles, frame Shorts and estimate YouTube earnings. No sign-up needed, and image tools work on your files in your browser.',
     completeCatalog: 'Complete Catalog',
     searchPlaceholder: 'Search tools...',
     filterAll: 'All',
@@ -72,7 +72,7 @@ export const tools = {
       },
       {
         question: 'How to reduce YouTube thumbnail size under 2MB?',
-        answer: 'Set your target file size slider to under 2 MB in the compressor. This ensures your thumbnail meets YouTube’s strict 2 MB mobile Studio upload limit (desktop allows up to 50 MB) and prevents upload rejection errors.',
+        answer: 'Set the target file size slider to under 2 MB in the compressor. YouTube accepts thumbnails up to 50 MB, but a smaller file uploads faster, especially on a phone connection.',
       },
       {
         question: 'How to make a YouTube thumbnail file smaller?',
@@ -80,17 +80,17 @@ export const tools = {
       },
       {
         question: 'What is the maximum file size for a YouTube thumbnail?',
-        answer: "Custom thumbnails can be up to 2 MB when uploaded from the YouTube Studio mobile app and up to 50 MB from a desktop browser. YouTube lists JPG and PNG as formats.",
+        answer: "Custom video thumbnails can be up to 50 MB, whether you upload from a computer or the YouTube Studio mobile app. YouTube lists JPG and PNG as formats.",
       },
       {
         question: 'How to compress a PNG thumbnail for YouTube?',
-        answer: 'Upload your PNG and apply client-side compression. If the file exceeds 2 MB and doesn’t require transparency, converting to high-quality JPEG will shrink file weight by up to 80% without losing sharpness.',
+        answer: 'Upload your PNG and apply client-side compression. If the file is large and doesn’t need transparency, converting to high-quality JPEG will shrink file weight by up to 80% without losing sharpness.',
       },
     ],
     resizer: [
       {
         question: 'What is the best YouTube thumbnail size in 2026?',
-        answer: "YouTube recommends 3840 × 2160 pixels at 16:9, with a minimum width of 640 pixels. 1280 × 720 is still a common size and meets both rules. Keep files under 2 MB for mobile uploads (50 MB on desktop) and save as JPG or PNG.",
+        answer: "YouTube recommends 3840 × 2160 pixels at 16:9, with a minimum width of 640 pixels. 1280 × 720 is still a common size and meets both rules. Keep files under 50 MB and save as JPG or PNG.",
       },
       {
         question: 'How to resize an image for a YouTube thumbnail?',
@@ -372,7 +372,7 @@ export const tools = {
     profilePicture: [
       {
         question: 'What size is a YouTube profile picture?',
-        answer: 'Upload a square 800 × 800 px image (1:1). YouTube accepts files from 98 × 98 px and up to 4 MB in JPG, PNG, BMP or non-animated GIF, then shows the picture as a circle.',
+        answer: 'YouTube shows profile pictures at 98 × 98 px and accepts square JPG, PNG, BMP or non-animated GIF files up to 15 MB, displayed as a circle. Creovly exports 800 × 800 px (1:1) so the picture stays sharp on high-resolution screens.',
       },
       {
         question: 'Why is my profile picture blurry?',
@@ -408,7 +408,7 @@ export const tools = {
     thumbnailTester: [
       {
         question: 'What size should a YouTube thumbnail be?',
-        answer: "Use 16:9 with a minimum width of 640 px. YouTube recommends 3840 × 2160, and 1280 × 720 also works. Save as JPG or PNG, under 2 MB if you upload from your phone (50 MB on desktop). YouTube shows the same image from about 168 px wide in suggested videos to full width on phones, so test it small before you publish.",
+        answer: "Use 16:9 with a minimum width of 640 px. YouTube recommends 3840 × 2160, and 1280 × 720 also works. Save as JPG or PNG, under 50 MB. YouTube shows the same image from about 168 px wide in suggested videos to full width on phones, so test it small before you publish.",
       },
       {
         question: 'Is my thumbnail uploaded anywhere?',
@@ -488,7 +488,7 @@ export const tools = {
       },
       {
         question: 'What is the maximum YouTube thumbnail file size?',
-        answer: '2 MB when you upload from the mobile app and 50 MB on desktop. If your file is over 2 MB, upload from a computer or compress it first.',
+        answer: '50 MB for video thumbnails, on desktop and in the mobile app. Podcast thumbnails uploaded from the mobile app are limited to 10 MB. If your file is bigger, compress it first.',
       },
       {
         question: 'Is 1280 × 720 still a good thumbnail size?',

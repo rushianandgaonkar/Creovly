@@ -59,7 +59,7 @@ test('thumbnail size: checks follow YouTube rules', () => {
   assert.equal(level(hd, 'minimum'), 'pass');
   assert.equal(level(hd, 'resolution'), 'info');
   assert.equal(level(hd, 'format'), 'warn');
-  assert.equal(level(hd, 'size'), 'warn');
+  assert.equal(level(hd, 'size'), 'pass'); // 3 MB is fine: YouTube allows 50 MB on desktop and mobile
   const tiny = thumb.checkThumbnail({ width: 600, height: 600, bytes: 60 * 1024 * 1024, type: 'image/png' }, 'video');
   assert.equal(level(tiny, 'minimum'), 'fail');
   assert.equal(level(tiny, 'ratio'), 'warn');

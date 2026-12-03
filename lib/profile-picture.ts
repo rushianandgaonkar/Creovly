@@ -2,7 +2,7 @@ import { MAX_INPUT_BYTES, MAX_PIXELS, validateImage } from './image-compression'
 import { resizeGeometry } from './image-resize';
 
 export const PROFILE_SIZE = 800;
-export const MAX_PROFILE_BYTES = 4_000_000;
+export const MAX_PROFILE_BYTES = 15_000_000; // YouTube Help 10456525, checked 2026-12-03
 export type ProfileFormat = 'image/png' | 'image/jpeg';
 export interface ProfileCrop { x: number; y: number; zoom: number }
 
@@ -81,7 +81,7 @@ export async function inspectProfileImage(file: File) {
   return { width, height, frames };
 }
 
-/** Draws the square crop onto an 800 × 800 canvas; JPEG quality steps down until the file fits 4 MB. */
+/** Draws the square crop onto an 800 × 800 canvas; JPEG quality steps down until the file fits 15 MB. */
 export async function exportProfilePicture(file: File, crop: ProfileCrop, format: ProfileFormat, fill: string | null) {
   const bitmap = await decode(file);
   const canvas = document.createElement('canvas');

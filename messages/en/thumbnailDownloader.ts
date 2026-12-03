@@ -28,7 +28,7 @@ export const thumbnailDownloader = {
   nextTesterHint: 'See your own thumbnail in the home feed, search and mobile layouts.',
   nextResizer: 'Resize to 1280 × 720',
   nextResizerHint: 'Crop or fit any image to YouTube’s 16:9 thumbnail size.',
-  nextCompressor: 'Compress under 2 MB',
+  nextCompressor: 'Compress the thumbnail',
   nextCompressorHint: 'Shrink a thumbnail file before you upload it to YouTube Studio.',
   emptyState: 'Paste a YouTube video link to see its thumbnails.',
 };

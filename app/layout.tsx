@@ -144,7 +144,6 @@ const jsonLdData = {
       name: siteConfig.name,
       url: siteConfig.url,
       logo: `${siteConfig.url}/favicon.svg`,
-      sameAs: [siteConfig.links.github].filter(Boolean),
     },
     {
       '@type': 'WebSite',

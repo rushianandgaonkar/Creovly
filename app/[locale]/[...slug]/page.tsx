@@ -13,6 +13,7 @@ import {
   guideArticleJsonLd,
   guideFaqJsonLd,
   breadcrumbJsonLd,
+  aboutPageJsonLd,
 } from '@/lib/structured-data';
 
 // Import reusable components
@@ -46,7 +47,7 @@ import HashtagGenerator from '@/components/tools/HashtagGenerator';
 import BannerMaker from '@/components/tools/BannerMaker';
 import GuidesContent from '@/components/guides/GuidesContent';
 import GuideArticle from '@/components/guides/GuideArticle';
-import AboutPage from '@/app/about/page';
+import AboutContent from '@/components/pages/AboutContent';
 import ContactPage from '@/app/contact/page';
 import PrivacyPage from '@/app/privacy/page';
 import TermsPage from '@/app/terms/page';
@@ -551,7 +552,12 @@ export default async function LocalizedPage({ params }: LocalizedCatchAllProps) 
         </>
       );
     case 'about':
-      return <AboutPage />;
+      return (
+        <>
+          <JsonLd data={[aboutPageJsonLd(loc), breadcrumbJsonLd([{ name: content.nav.about, href: '/about' }], loc)]} />
+          <AboutContent />
+        </>
+      );
     case 'contact':
       return <ContactPage />;
     case 'privacy':

@@ -34,8 +34,8 @@ const allPages = [
     tone: '#0070f3',
     glow: 'rgba(0, 112, 243, 0.25)',
     title: 'YouTube Thumbnail Compressor',
-    description: 'Compress JPG, PNG, and WebP thumbnails under the 2 MB YouTube limit locally with zero cloud uploads.',
-    pills: ['Under 2 MB Limit', 'Client-Side Canvas', 'Batch ZIP Export'],
+    description: 'Shrink JPG, PNG, and WebP thumbnails in your browser so they upload faster, with no cloud uploads.',
+    pills: ['Smaller Files', 'Client-Side Canvas', 'Batch ZIP Export'],
     visual: `
       <div style="background:#131b2e;border:1px solid rgba(0,112,243,0.3);border-radius:18px;padding:24px;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px rgba(0,0,0,0.5);">
         <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -224,8 +224,8 @@ const allPages = [
     tone: '#6366f1',
     glow: 'rgba(99, 102, 241, 0.25)',
     title: 'YouTube Channel Name Generator',
-    description: 'Generate catchy, memorable channel names tailored to your niche, archetype, and style with instant handle checks.',
-    pills: ['AI Formulas', 'Niche Archetypes', 'Zero Login & Free'],
+    description: 'Generate catchy, memorable channel names tailored to your niche, archetype, and style, with a suggested @handle for each.',
+    pills: ['Name Formulas', 'Niche Archetypes', 'Free, No Login'],
     visual: `
       <div style="background:#191836;border:1px solid rgba(99,102,241,0.3);border-radius:18px;padding:24px;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px rgba(0,0,0,0.5);">
         <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -244,7 +244,7 @@ const allPages = [
         </div>
         <div style="display:flex;gap:8px;font-size:11px;font-family:monospace;">
           <div style="flex:1;background:#0f172a;padding:8px;border-radius:8px;text-align:center;color:#94a3b8;border:1px solid rgba(255,255,255,0.06);">Niche Filter</div>
-          <div style="flex:1;background:#0f172a;padding:8px;border-radius:8px;text-align:center;color:#94a3b8;border:1px solid rgba(255,255,255,0.06);">Handle Check</div>
+          <div style="flex:1;background:#0f172a;padding:8px;border-radius:8px;text-align:center;color:#94a3b8;border:1px solid rgba(255,255,255,0.06);">@Handle Ideas</div>
         </div>
       </div>
     `,
@@ -635,7 +635,7 @@ const allPages = [
     glow: 'rgba(0, 112, 243, 0.25)',
     title: 'YouTube Thumbnail Size Checker',
     description: 'The current YouTube thumbnail size, ratio and file limits, with a checker that reads your image locally.',
-    pills: ['3840×2160 Recommended', '16:9 and 9:16', '2 MB Mobile, 50 MB Desktop'],
+    pills: ['3840×2160 Recommended', '16:9 and 9:16', 'Up to 50 MB'],
     visual: `
       <div style="background:#131b2e;border:1px solid rgba(0,112,243,0.3);border-radius:18px;padding:24px;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px rgba(0,0,0,0.5);">
         <div style="font-size:13px;font-family:monospace;color:#93c5fd;font-weight:700;">Video thumbnail</div>
@@ -698,8 +698,8 @@ const allPages = [
     tone: '#6366f1',
     glow: 'rgba(99, 102, 241, 0.25)',
     title: 'The YouTube Thumbnail Blueprint',
-    description: 'Verified platform guidelines for 1280×720 aspect ratios, 2 MB mobile upload caps, and mobile-first legibility.',
-    pills: ['1280×720 Resolution', '2 MB Upload Cap', 'Timestamp Dead Zone'],
+    description: 'Verified platform guidelines for 1280×720 aspect ratios, the 50 MB file limit, and mobile-first legibility.',
+    pills: ['1280×720 Resolution', '50 MB File Limit', 'Timestamp Dead Zone'],
     visual: `
       <div style="background:#191836;border:1px solid rgba(99,102,241,0.3);border-radius:18px;padding:24px;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px rgba(0,0,0,0.5);">
         <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -823,14 +823,14 @@ const allPages = [
     category: 'CREATOR DIRECTORY',
     tone: '#0070f3',
     glow: 'rgba(0, 112, 243, 0.25)',
-    title: 'Free In-Browser YouTube Creator Tools',
-    description: 'Compress and resize thumbnails, check title hooks, verify Shorts safe zones, and model revenue with zero server uploads.',
-    pills: ['100% In-Browser', 'No Accounts Required', 'Complete Privacy'],
+    title: 'Free YouTube Creator Tools',
+    description: 'Resize and compress thumbnails in your browser, check title hooks, preview Shorts safe zones, and estimate revenue.',
+    pills: ['Free to Use', 'No Account Required', 'Image Tools Run Locally'],
     visual: `
       <div style="background:#131b2e;border:1px solid rgba(0,112,243,0.3);border-radius:18px;padding:24px;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px rgba(0,0,0,0.5);">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:12px;font-family:monospace;color:#93c5fd;font-weight:700;letter-spacing:1px;">WORKSPACE UTILITIES</span>
-          <span style="background:rgba(0,112,243,0.2);color:#60a5fa;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;font-family:monospace;">9 NATIVE TOOLS</span>
+          <span style="background:rgba(0,112,243,0.2);color:#60a5fa;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;font-family:monospace;">FREE TOOLS</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
           <div style="background:#090d16;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);font-size:11px;font-family:monospace;color:#f8fafc;">
@@ -847,7 +847,7 @@ const allPages = [
           </div>
         </div>
         <div style="font-size:11px;font-family:monospace;color:#34d399;text-align:center;">
-          ✓ Client-side canvas processing &bull; Zero data leaks
+          ✓ Image tools run in your browser
         </div>
       </div>
     `,
@@ -868,7 +868,7 @@ const allPages = [
         </div>
         <div style="space-y:8px;">
           <div style="background:#090d16;padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);font-size:11px;font-family:monospace;color:#f8fafc;">
-            &bull; Thumbnail Blueprint: 1280×720 & 2MB Limits
+            &bull; Thumbnail Blueprint: 1280×720 & 50 MB Limit
           </div>
           <div style="background:#090d16;padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);font-size:11px;font-family:monospace;color:#f8fafc;margin-top:6px;">
             &bull; Decoding RPM: CPM vs Take-Home Math
@@ -888,9 +888,9 @@ const allPages = [
     category: 'ABOUT & PRESS',
     tone: '#8b5cf6',
     glow: 'rgba(139, 92, 246, 0.25)',
-    title: 'About Creovly — The Pre-Publish Workspace',
-    description: 'An independent, privacy-first command center providing 100% in-browser YouTube creator utilities.',
-    pills: ['Private & Independent', 'Zero Cloud Uploads', 'Client-Side Canvas'],
+    title: 'About Creovly — Free YouTube Creator Tools',
+    description: 'An independent set of free tools for YouTube creators. No subscriptions or mandatory accounts.',
+    pills: ['Independent', 'Free to Use', 'No Account Needed'],
     visual: `
       <div style="background:#1c172e;border:1px solid rgba(139,92,246,0.3);border-radius:18px;padding:24px;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px rgba(0,0,0,0.5);">
         <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -901,11 +901,11 @@ const allPages = [
           <div style="font-size:26px;font-weight:900;color:#f8fafc;letter-spacing:-0.02em;margin-bottom:6px;">
             Create smarter.<br />Publish better.
           </div>
-          <div style="font-size:11px;color:#a78bfa;font-family:monospace;">100% In-Browser Creator Tools</div>
+          <div style="font-size:11px;color:#a78bfa;font-family:monospace;">Free Tools for YouTube Creators</div>
         </div>
         <div style="display:flex;justify-content:space-between;font-size:11px;font-family:monospace;color:#94a3b8;">
           <span>&bull; No Account Needed</span>
-          <span>&bull; Zero Server Storage</span>
+          <span>&bull; Free to Use</span>
         </div>
       </div>
     `,
@@ -1124,7 +1124,7 @@ function generateHtml(page) {
     </div>
     <div class="badge">
       <span class="badge-dot"></span>
-      <span>100% IN-BROWSER</span>
+      <span>FREE &bull; NO ACCOUNT</span>
     </div>
   </div>
 
@@ -1153,7 +1153,7 @@ function generateHtml(page) {
         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
       </svg>
-      <span>Zero Cloud Storage &bull; Private Canvas Processing</span>
+      <span>Free to use &bull; No sign-up needed</span>
     </div>
   </div>
 </body>

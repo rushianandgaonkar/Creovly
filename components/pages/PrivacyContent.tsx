@@ -45,6 +45,7 @@ export default function PrivacyContent() {
             <li>{sections.clientSideItem1}</li>
             <li>{sections.clientSideItem2}</li>
             <li>{sections.clientSideItem3}</li>
+            <li>{sections.clientSideItem4}</li>
           </ul>
         </section>
 
@@ -98,6 +99,14 @@ export default function PrivacyContent() {
               </span>
               <p className="text-[var(--text-body)]">
                 {sections.storageKeys.analyticsConsentDesc}
+              </p>
+            </div>
+            <div className="border-t border-[var(--border-hairline)] pt-2.5 space-y-1">
+              <span className="font-mono font-semibold text-[var(--text-ink)]">
+                {sections.storageKeys.channelFavoritesKey}
+              </span>
+              <p className="text-[var(--text-body)]">
+                {sections.storageKeys.channelFavoritesDesc}
               </p>
             </div>
           </div>

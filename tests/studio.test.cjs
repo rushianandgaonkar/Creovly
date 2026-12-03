@@ -30,8 +30,8 @@ test('Studio title, description, file targets, and framing track actual input', 
   assert.deepEqual(failed({ ...draft, title: '<A title>' }), ['title']);
   assert.deepEqual(failed({ ...draft, description: 'x'.repeat(5001) }), ['description-length']);
   assert.deepEqual(failed({ ...draft, description: '' }), ['description-length']);
-  assert.deepEqual(failed(draft, { ...asset, bytes: 2000001 }), ['image-size']);
-  assert.deepEqual(failed({ ...draft, uploadDevice: 'desktop' }, { ...asset, bytes: 2000001 }), []);
+  assert.deepEqual(failed(draft, { ...asset, bytes: 50_000_001 }), ['image-size']);
+  assert.deepEqual(failed(draft, { ...asset, bytes: 2_000_001 }), []);
   assert.deepEqual(failed(draft, { ...asset, width: 600, height: 338 }), ['framing']);
   assert.deepEqual(failed(draft, { ...asset, format: 'image/webp' }), ['image-format']);
 });

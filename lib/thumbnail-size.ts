@@ -1,10 +1,9 @@
-// YouTube custom thumbnail rules, from support.google.com/youtube/answer/72431 (checked 2026-11-20).
+// YouTube custom thumbnail rules, from support.google.com/youtube/answer/72431 (checked 2026-12-03).
 export const THUMBNAIL_SPECS = {
   video: { width: 3840, height: 2160, ratio: '16:9', minSide: 'width' as const },
   shorts: { width: 2160, height: 3840, ratio: '9:16', minSide: 'height' as const },
   minPixels: 640,
-  mobileMaxBytes: 2 * 1024 * 1024,
-  desktopMaxBytes: 50 * 1024 * 1024,
+  maxBytes: 50 * 1024 * 1024, // same on desktop and mobile for video thumbnails
   formats: ['image/jpeg', 'image/png'],
 };
 
@@ -74,12 +73,7 @@ export function checkThumbnail(
 
   checks.push({
     id: 'size',
-    level:
-      bytes <= THUMBNAIL_SPECS.mobileMaxBytes
-        ? 'pass'
-        : bytes <= THUMBNAIL_SPECS.desktopMaxBytes
-          ? 'warn'
-          : 'fail',
+    level: bytes <= THUMBNAIL_SPECS.maxBytes ? 'pass' : 'fail',
     bytes,
   });
 

@@ -7,6 +7,7 @@ import CreatorHero from '@/components/home/CreatorHero';
 import { toolRegistry } from '@/config/site';
 import WorkflowShowcase from '@/components/home/WorkflowShowcase';
 import WorkflowDestinations from '@/components/home/WorkflowDestinations';
+import { HomeTasks, HomeTrust } from '@/components/home/HomeTasksAndTrust';
 import JsonLd from '@/components/seo/JsonLd';
 import { websiteJsonLd, organizationJsonLd } from '@/lib/structured-data';
 
@@ -79,9 +80,13 @@ export default async function LocalizedHomePage({ params }: LocalizedPageProps) 
         <PolaroidLineCarousel tools={localizedTools} />
       </div>
 
+      <HomeTasks locale={loc} />
+
       <WorkflowShowcase />
 
       <WorkflowDestinations />
+
+      <HomeTrust locale={loc} />
     </>
   );
 }

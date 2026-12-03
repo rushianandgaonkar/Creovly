@@ -50,7 +50,7 @@ export default function ThumbnailToolsContent() {
         </h1>
         <p className="mt-2.5 text-sm sm:text-base text-[var(--text-body)] max-w-2xl leading-relaxed">
           Frame, resize, remove logo backgrounds, and compress YouTube thumbnails locally to ensure
-          universal mobile upload compatibility (under 2 MB) and desktop support (up to 50 MB) without losing crisp visual clarity.
+          smaller files that upload faster and stay well within YouTube’s 50 MB limit, without losing crisp visual clarity.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <LocalizedLink href="/tools/youtube-thumbnail-compressor">
@@ -117,7 +117,7 @@ export default function ThumbnailToolsContent() {
                 Optimize File Size & Format
               </h3>
               <p className="text-xs text-[var(--text-body)] mt-1 leading-relaxed">
-                Run the image through the <LocalizedLink href="/tools/youtube-thumbnail-compressor" className="text-[var(--brand-accent-deep)] hover:underline">Thumbnail Compressor</LocalizedLink> to ensure it meets YouTube’s 2 MB mobile Studio limit (desktop supports up to 50 MB) and uses recommended JPG or PNG formats.
+                Run the image through the <LocalizedLink href="/tools/youtube-thumbnail-compressor" className="text-[var(--brand-accent-deep)] hover:underline">Thumbnail Compressor</LocalizedLink> to make the file smaller so it uploads faster (desktop supports up to 50 MB) and uses recommended JPG or PNG formats.
               </p>
             </div>
           </li>
