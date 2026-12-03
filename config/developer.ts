@@ -11,6 +11,6 @@ export const developer = {
   links: [
     { label: 'GitHub', href: 'https://github.com/madhurilonikar' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/madhuri-lonikar-79922589/' },
-    { label: 'X (Twitter)', href: 'https://x.com/madhurilonikar' },
+    { label: 'X', href: 'https://x.com/madhurilonikar' },
   ],
 } as const;
