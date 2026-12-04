@@ -106,3 +106,34 @@ test('every sitemap page has a valid lastmod date', () => {
     assert.match(pageLastModified[path] || '', /^\d{4}-\d{2}-\d{2}$/, `Missing lastmod for ${path} in config/page-dates.ts`);
   }
 });
+
+test('keyword priority ordering, seoTitles, and phase-3 FAQs match plan', () => {
+  const { toolRegistry, homeTaskGroups } = load('config/site.ts', { '@/types': {} });
+  assert.deepEqual(
+    toolRegistry.slice(0, 8).map((t) => t.slug),
+    [
+      'youtube-thumbnail-size',
+      'youtube-banner-size',
+      'youtube-revenue-calculator',
+      'youtube-profile-picture-resizer',
+      'youtube-channel-name-generator',
+      'best-time-to-post-on-youtube',
+      'youtube-tag-generator',
+      'youtube-title-checker',
+    ]
+  );
+  assert.ok(homeTaskGroups.find((g) => g.id === 'channel').tools.includes('youtube-banner-size'));
+  assert.ok(homeTaskGroups.find((g) => g.id === 'video').tools.includes('youtube-thumbnail-size'));
+
+  const compressor = toolRegistry.find((t) => t.slug === 'youtube-thumbnail-compressor');
+  assert.ok(!compressor.seoTitle.includes('2 MB'));
+  const thumbSize = toolRegistry.find((t) => t.slug === 'youtube-thumbnail-size');
+  assert.ok(thumbSize.seoTitle.includes('1280 × 720'));
+  const bannerSize = toolRegistry.find((t) => t.slug === 'youtube-banner-size');
+  assert.ok(bannerSize.seoTitle.includes('2560 × 1440'));
+
+  const { tools: enTools } = load('messages/en/tools.ts');
+  assert.ok(enTools.faqs.channelName.some((f) => f.question === 'How do I change my YouTube channel name?'));
+  assert.ok(enTools.faqs.channelName.some((f) => f.question === 'Can you change your YouTube channel name?'));
+  assert.ok(enTools.faqs.profilePicture.some((f) => f.question === 'How do I change my YouTube profile picture?'));
+});

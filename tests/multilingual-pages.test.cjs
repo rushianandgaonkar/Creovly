@@ -83,9 +83,15 @@ test('all canonical and alternate URLs use https://creovly.com and never www.cre
     assert.ok(!url.includes('www.creovly.com'));
   }
   const sitemapEntries = sitemapMod.default();
+  const nonDefaultPrefixes = ['es', 'ja', 'fr', 'de', 'pt', 'ko', 'it'].map((l) => `https://creovly.com/${l}`);
+  assert.equal(sitemapEntries.length, 42, `Expected 42 English canonical URLs in sitemap, got ${sitemapEntries.length}`);
   for (const entry of sitemapEntries) {
     assert.ok(entry.url.startsWith('https://creovly.com'), `Sitemap URL must not use www: ${entry.url}`);
     assert.ok(!entry.url.includes('www.creovly.com'));
+    assert.ok(
+      !nonDefaultPrefixes.some((p) => entry.url === p || entry.url.startsWith(`${p}/`)),
+      `Sitemap should omit localized URLs: ${entry.url}`
+    );
   }
 });
 

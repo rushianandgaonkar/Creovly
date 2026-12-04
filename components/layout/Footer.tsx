@@ -8,27 +8,35 @@ import { useI18n, LocalizedLink } from '@/lib/i18n';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   const categories = [
     {
       title: t.common.footer.categories.thumbnail,
       items: [
-        { name: t.compressor.title, href: '/tools/youtube-thumbnail-compressor' },
-        { name: t.resizer.title, href: '/tools/youtube-thumbnail-resizer' },
-        { name: t.logoRemover.title, href: '/tools/logo-background-remover' },
+        { name: t.thumbnailSize.title, href: '/tools/youtube-thumbnail-size' },
+        { name: locale === 'en' ? 'YouTube Banner Size' : (t.banner?.title || 'YouTube Banner Size'), href: '/tools/youtube-banner-size' },
         { name: t.profilePicture.title, href: '/tools/youtube-profile-picture-resizer' },
-        { name: t.thumbnailDownloader.title, href: '/tools/youtube-thumbnail-downloader' },
-        { name: t.thumbnailTester.title, href: '/tools/youtube-thumbnail-tester' },
+        { name: t.resizer.title, href: '/tools/youtube-thumbnail-resizer' },
         { name: t.shorts.title, href: '/tools/youtube-shorts-safe-zone' },
+        { name: t.logoRemover.title, href: '/tools/logo-background-remover' },
+        { name: t.thumbnailDownloader.title, href: '/tools/youtube-thumbnail-downloader' },
+        { name: t.bannerMaker.title, href: '/tools/youtube-banner-maker' },
+        { name: t.compressor.title, href: '/tools/youtube-thumbnail-compressor' },
+        { name: t.thumbnailTester.title, href: '/tools/youtube-thumbnail-tester' },
       ],
     },
     {
       title: t.common.footer.categories.title,
       items: [
+        { name: t.channelName.title, href: '/tools/youtube-channel-name-generator' },
+        { name: t.bestTimeToPost.title, href: '/tools/best-time-to-post-on-youtube' },
+        { name: t.tagGenerator.title, href: '/tools/youtube-tag-generator' },
         { name: t.titleChecker.title, href: '/tools/youtube-title-checker' },
-        { name: t.linkGenerator.title, href: '/tools/youtube-link-generator' },
         { name: t.chapterGenerator.title, href: '/tools/youtube-timestamp-generator' },
+        { name: t.hashtagGenerator.title, href: '/tools/youtube-hashtag-generator' },
+        { name: t.linkGenerator.title, href: '/tools/youtube-link-generator' },
+        { name: t.descriptionGenerator.title, href: '/tools/youtube-description-generator' },
         { name: t.common.nav.checklist, href: '/checklist' },
       ],
     },
@@ -36,10 +44,11 @@ export const Footer: React.FC = () => {
       title: t.common.footer.categories.moneyGrowth,
       items: [
         { name: t.calculator.revenue.title, href: '/tools/youtube-revenue-calculator' },
-        { name: t.calculator.rpm.title, href: '/tools/youtube-rpm-calculator' },
         { name: t.calculator.watchHours.title, href: '/tools/youtube-watch-hours-calculator' },
-        { name: t.calculator.monetization.title, href: '/tools/youtube-monetization-calculator' },
+        { name: t.calculator.rpm.title, href: '/tools/youtube-rpm-calculator' },
         { name: t.engagement.title, href: '/tools/engagement-rate-calculator' },
+        { name: t.calculator.monetization.title, href: '/tools/youtube-monetization-calculator' },
+        { name: t.calculator.cpm.title, href: '/tools/youtube-cpm-calculator' },
       ],
     },
     {

@@ -20,6 +20,7 @@ function load(path, mocks = {}) {
 const { guides, getGuideBySlug } = load('lib/guides.ts');
 
 const VALID_TOOL_IDS = new Set([
+  'youtube-thumbnail-size',
   'youtube-thumbnail-compressor',
   'youtube-thumbnail-resizer',
   'logo-background-remover',

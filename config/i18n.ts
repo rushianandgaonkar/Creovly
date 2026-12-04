@@ -279,7 +279,7 @@ export const translations: Record<Locale, I18nContent> = {
       },
       'youtube-thumbnail-compressor': {
         title: 'YouTube Thumbnail Compressor',
-        seoTitle: 'YouTube Thumbnail Compressor: Get Under 2 MB',
+        seoTitle: 'YouTube Thumbnail Compressor: Shrink File Size',
         description: 'Thumbnail file too big? Compress your YouTube thumbnail to under 2 MB in your browser for faster uploads, compare before and after, and download the smaller file.',
         categoryLabel: 'Thumbnail Tools',
         keywords: ['youtube thumbnail compressor', 'compress thumbnail under 2mb', 'reduce thumbnail file size', 'youtube image compressor', 'free thumbnail optimizer'],
@@ -293,7 +293,7 @@ export const translations: Record<Locale, I18nContent> = {
       },
       'youtube-banner-size': {
         title: 'YouTube Banner Size Checker & Resizer',
-        seoTitle: 'YouTube Banner Size Checker, Resizer & Template',
+        seoTitle: 'YouTube Banner Size (2560 × 1440): Checker & Template',
         description: 'YouTube banner size checker and resizer: 2560x1440 px, 1546x423 px safe area, 6 MB max. Preview TV, desktop and mobile crops and get a free overlay template.',
         categoryLabel: 'Thumbnail Tools',
         keywords: ['youtube banner size', 'youtube banner size for all devices', 'youtube banner size template', 'youtube banner size for mobile', 'youtube banner size converter'],
@@ -412,7 +412,7 @@ export const translations: Record<Locale, I18nContent> = {
       },
       'youtube-thumbnail-size': {
         title: "YouTube Thumbnail Size Checker",
-        seoTitle: "YouTube Thumbnail Size 2026: Specs & Checker",
+        seoTitle: "YouTube Thumbnail Size (1280 × 720): Specs & Checker",
         description: "The YouTube thumbnail size, ratio, file size and formats in one place. Drop in your image to check it against YouTube’s rules, right in your browser.",
         categoryLabel: "Thumbnail Tools",
         keywords: ["youtube thumbnail size","youtube thumbnail aspect ratio","youtube thumbnail dimensions","thumbnail size 1280x720","youtube shorts thumbnail size"],

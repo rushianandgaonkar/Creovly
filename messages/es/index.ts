@@ -417,6 +417,14 @@ export const messagesEs: Messages = {
       ],
       channelName: [
         {
+          question: '¿Cómo cambio el nombre de mi canal de YouTube?',
+          answer: 'En ordenador, inicia sesión en YouTube Studio, abre Personalización > Perfil, escribe tu nuevo nombre en Nombre y haz clic en Publicar. En móvil, abre la app de YouTube, toca tu foto de perfil > Ver canal > Editar (lápiz) junto al nombre, escribe el nuevo nombre y toca Guardar (o en la app YouTube Studio, toca tu foto de perfil > Editar > icono de editar junto a Nombre > Guardar). Puede tardar unos días en actualizarse en todo YouTube.',
+        },
+        {
+          question: '¿Se puede cambiar el nombre de un canal de YouTube?',
+          answer: 'Sí. Puedes cambiar el nombre de tu canal hasta dos veces cada 14 días sin perder suscriptores, vídeos ni horas de visualización. Ten en cuenta que cambiar el nombre elimina la insignia de verificación (tendrás que volver a solicitarla) y que, si tienes traducciones del nombre del canal, debes eliminarlas antes.',
+        },
+        {
           question: '¿Cómo funciona el generador de nombres para canales de YouTube?',
           answer: 'Introduce las palabras clave de tu temática, elige una categoría y selecciona un estilo. El generador combina fórmulas creativas, patrones lingüísticos y afijos atractivos localmente en tu navegador para sugerirte nombres al instante.',
         },
@@ -429,12 +437,8 @@ export const messagesEs: Messages = {
           answer: 'Un buen nombre de canal es fácil de recordar y pronunciar, suele tener 2 o 3 palabras (menos de 20 caracteres), comunica claramente la temática y tiene un @identificador libre.',
         },
         {
-          question: '¿Puedo cambiar el nombre de mi canal de YouTube más adelante sin perder suscriptores?',
-          answer: 'Sí. Puedes actualizar el nombre y el identificador de tu canal en cualquier momento desde YouTube Studio (Personalización > Información básica) sin perder suscriptores, visitas ni horas de visualización.',
-        },
-        {
           question: '¿Cómo comprobar si mi identificador de YouTube está disponible?',
-          answer: 'Accede a youtube.com/@tunombredeseado en tu navegador o consulta YouTube Studio > Personalización > Información básica para confirmar la disponibilidad antes de lanzar tu canal.',
+          answer: 'Accede a youtube.com/@tunombredeseado en tu navegador o consulta YouTube Studio > Personalización > Perfil para confirmar la disponibilidad antes de lanzar tu canal.',
         },
       ],
       tagGenerator: [
@@ -588,6 +592,10 @@ export const messagesEs: Messages = {
         },
       ],
       profilePicture: [
+        {
+          question: '¿Cómo cambio mi foto de perfil de YouTube?',
+          answer: 'En ordenador, entra en YouTube Studio, ve a Personalización > Perfil (o Branding), haz clic en Cambiar o Subir en Imagen, ajusta el recorte, pulsa Listo y haz clic en Publicar. En móvil, abre la app de YouTube, toca tu foto de perfil > Ver canal > Editar (lápiz), toca tu foto de perfil, elige o haz una foto y toca Guardar. Puede tardar unos minutos en mostrarse en todo YouTube.',
+        },
         {
           question: '¿Qué tamaño tiene la foto de perfil de YouTube?',
           answer: 'YouTube muestra la foto de perfil a 98 × 98 px y acepta archivos cuadrados JPG, PNG, BMP o GIF no animados de hasta 15 MB, mostrados en círculo. Creovly exporta a 800 × 800 px (1:1) para que se vea nítida en pantallas de alta resolución.',

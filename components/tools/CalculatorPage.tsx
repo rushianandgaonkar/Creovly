@@ -77,6 +77,14 @@ export default function CalculatorPage({ kind, slug }: { kind: CalculatorKind; s
                 <p>{rx.rpmBody}</p>
                 <h2 className="text-base font-bold text-[var(--text-ink)]">{rx.exampleHeading}</h2>
                 <p>{rx.exampleBody}</p>
+                <p>
+                  <strong className="font-semibold text-[var(--text-ink)]">{rx.example100kTitle}</strong>{' '}
+                  {rx.example100kLead}{' '}
+                  <LocalizedLink href="/guides/how-much-does-youtube-pay-per-1000-views" className="text-[var(--brand-accent-deep)] underline hover:no-underline font-medium">
+                    {rx.example100kLink}
+                  </LocalizedLink>
+                  {rx.example100kEnd}
+                </p>
                 <h2 className="text-base font-bold text-[var(--text-ink)]">{rx.relatedHeading}</h2>
                 <ul className="list-disc pl-5">
                   {(

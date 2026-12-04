@@ -34,7 +34,7 @@ export const guides = {
   },
   items: {
     'youtube-thumbnail-blueprint': {
-      title: 'YouTube Thumbnail Size: 1280×720 Dimensions, 50 MB Limit & CTR Tips',
+      title: 'YouTube Thumbnail Best Practices: Text, Faces & CTR',
       category: 'Visual Packaging',
       readTime: '6 min read',
       description:

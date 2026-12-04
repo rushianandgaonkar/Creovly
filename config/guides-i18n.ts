@@ -45,8 +45,8 @@ export interface LocalizedGuideData {
 export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>> = {
   en: {
     'youtube-thumbnail-blueprint': {
-      title: 'YouTube Thumbnail Size: 1280×720 Dimensions, 50 MB Limit & CTR Tips',
-      seoTitle: 'YouTube Thumbnail Size, Limits & CTR Guide',
+      title: 'YouTube Thumbnail Best Practices: Text, Faces & CTR',
+      seoTitle: 'YouTube Thumbnail Best Practices: Text, Faces & CTR',
       category: 'Visual Packaging',
       readTime: '6 min read',
       description: "YouTube recommends 3840×2160 thumbnails at 16:9, and 1280×720 still works. Files can be up to 50 MB, in JPG or PNG. See safe zones and how to resize or compress yours.",
@@ -267,8 +267,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       ],
     },
     'youtube-banner-size': {
-      title: 'YouTube Banner Size: Dimensions, Safe Area & Template',
-      seoTitle: 'YouTube Banner Size: Dimensions & Safe Area',
+      title: 'How to Design a YouTube Banner That Fits Every Device',
+      seoTitle: 'How to Design a YouTube Banner That Fits Every Device',
       category: 'Channel Branding',
       readTime: '5 min read',
       description: 'Verified YouTube banner size guidelines: 2560×1440 resolution, 1235×338 central safe area for mobile and desktop, 6 MB file limit, and templates.',
@@ -362,8 +362,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       ],
       contentSections: [
         {
-          heading: '1. YouTube monetization requirements: the two YPP eligibility tiers',
-          body: 'YouTube offers two tiers of the YouTube Partner Program (YPP). The introductory tier (expanded access for fan funding) unlocks Super Thanks, Super Chat, Super Stickers, channel memberships, and YouTube Shopping. The requirements are: 500 subscribers, 3 valid public uploads in the last 90 days, AND either 3,000 valid public watch hours in the past 12 months OR 3 million public Shorts views in the past 90 days. The full revenue sharing tier unlocks ad revenue on long-form watch pages and Shorts feed ads. The requirements are: 1,000 subscribers, AND either 4,000 valid public watch hours in the past 12 months OR 10 million public Shorts views in the past 90 days. Note that availability for the 500-subscriber tier varies by country and region.',
+          heading: '1. YouTube monetization requirements: how many watch hours and subscribers you need',
+          body: 'To monetize YouTube with full ad revenue sharing, you need 1,000 subscribers and either 4,000 valid public watch hours in the past 12 months or 10 million public Shorts views in the past 90 days. YouTube also offers an introductory fan-funding tier of the YouTube Partner Program (YPP) that unlocks Super Thanks, Super Chat, Super Stickers, channel memberships, and YouTube Shopping at 500 subscribers, 3 valid public uploads in the last 90 days, and either 3,000 valid public watch hours in the past 12 months or 3 million public Shorts views in the past 90 days. Availability for the 500-subscriber tier varies by country and region.',
           keyTakeaway: 'Fan-funding access requires 500 subscribers, 3 valid public uploads in 90 days, and either 3,000 watch hours (12 months) or 3M Shorts views (90 days). Full ad revenue sharing requires 1,000 subscribers and either 4,000 watch hours or 10M Shorts views (90 days).',
         },
         {
@@ -416,6 +416,10 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         },
       ],
       faqs: [
+        {
+          question: 'How many watch hours do you need to monetize YouTube?',
+          answer: 'You need 4,000 valid public watch hours in the past 12 months (along with 1,000 subscribers) for full YouTube ad revenue sharing, or 3,000 valid public watch hours in the past 12 months (with 500 subscribers and 3 valid public uploads in 90 days) for fan-funding features such as Super Thanks and channel memberships. Alternatively, you can qualify via Shorts views (10 million in 90 days for ads, or 3 million for fan funding).',
+        },
         {
           question: 'What are the YouTube monetization requirements?',
           answer: 'For full ad revenue sharing, you need 1,000 subscribers and either 4,000 valid public watch hours in the past 12 months or 10 million public Shorts views in the past 90 days. An introductory fan-funding tier is available at 500 subscribers, 3 public uploads in the last 90 days, and either 3,000 watch hours or 3 million Shorts views.',

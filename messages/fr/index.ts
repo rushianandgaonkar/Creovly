@@ -417,6 +417,14 @@ export const messagesFr: Messages = {
       ],
       channelName: [
         {
+          question: 'Comment modifier le nom de ma chaîne YouTube ?',
+          answer: 'Sur ordinateur, connectez-vous à YouTube Studio, ouvrez Personnalisation > Profil, saisissez votre nouveau nom sous Nom puis cliquez sur Publier. Sur mobile, ouvrez l’application YouTube, appuyez sur votre photo de profil > Afficher la chaîne > Modifier (crayon) à côté du nom, saisissez le nouveau nom et appuyez sur Enregistrer (ou dans l’app YouTube Studio, appuyez sur votre photo de profil > Modifier > icône de modification à côté du Nom > Enregistrer). La mise à jour peut prendre quelques jours sur YouTube.',
+        },
+        {
+          question: 'Peut-on changer le nom de sa chaîne YouTube ?',
+          answer: 'Oui. Vous pouvez modifier le nom de votre chaîne jusqu’à deux fois tous les 14 jours sans perdre vos abonnés, vos vidéos ni votre durée de visionnage. Changer de nom supprime toutefois le badge de validation (il faudra en refaire la demande), et les éventuelles traductions du nom de chaîne doivent être supprimées avant la modification.',
+        },
+        {
           question: 'Comment fonctionne le générateur de nom de chaîne YouTube ?',
           answer: 'Saisissez vos mots-clés, sélectionnez une thématique et un style. L’outil combine des formules créatives, des motifs linguistiques et des affixes percutants directement dans votre navigateur pour vous proposer des noms originaux instantanément.',
         },
@@ -429,12 +437,8 @@ export const messagesFr: Messages = {
           answer: 'Un excellent nom de chaîne est mémorable, simple à prononcer et à orthographier, concis (2 à 3 mots ou moins de 20 caractères), évocateur de votre contenu et dispose d’un identifiant @handle disponible.',
         },
         {
-          question: 'Puis-je modifier mon nom de chaîne plus tard sans perdre mes abonnés ?',
-          answer: 'Oui. Vous pouvez changer le nom et l’identifiant de votre chaîne à tout moment dans YouTube Studio (Personnalisation > Informations générales) sans perdre aucun abonné, aucune vue ni vos heures de visionnage.',
-        },
-        {
           question: 'Comment vérifier si mon identifiant YouTube est disponible ?',
-          answer: 'Consultez l’adresse youtube.com/@votrenom dans votre navigateur ou rendez-vous dans YouTube Studio > Personnalisation > Informations générales pour tester sa disponibilité.',
+          answer: 'Consultez l’adresse youtube.com/@votrenom dans votre navigateur ou rendez-vous dans YouTube Studio > Personnalisation > Profil pour tester sa disponibilité.',
         },
       ],
       tagGenerator: [
@@ -588,6 +592,10 @@ export const messagesFr: Messages = {
         },
       ],
       profilePicture: [
+        {
+          question: 'Comment changer ma photo de profil YouTube ?',
+          answer: 'Sur ordinateur, ouvrez YouTube Studio, allez dans Personnalisation > Profil (ou Branding), cliquez sur Modifier ou Importer sous Image, ajustez le cadrage, cliquez sur OK puis sur Publier. Sur mobile, ouvrez l’app YouTube, appuyez sur votre photo de profil > Afficher la chaîne > Modifier (crayon), touchez votre photo de profil, choisissez ou prenez une photo puis appuyez sur Enregistrer. L’actualisation peut prendre quelques minutes.',
+        },
         {
           question: 'Quelle est la taille d’une photo de profil YouTube ?',
           answer: 'YouTube affiche la photo de profil en 98 × 98 px et accepte des fichiers carrés JPG, PNG, BMP ou GIF non animés jusqu’à 15 Mo, affichés en cercle. Creovly exporte en 800 × 800 px (1:1) pour qu’elle reste nette sur les écrans haute résolution.',

@@ -16,9 +16,14 @@ import { guideLinks } from '@/config/guide-links';
 
 // Guides that have a companion tool: slug -> CTA key and tool slugs.
 const companionTools: Record<string, { cta: 'thumbnail' | 'banner' | 'shorts'; tools: string[] }> = {
-  'youtube-thumbnail-blueprint': { cta: 'thumbnail', tools: ['youtube-thumbnail-resizer', 'youtube-thumbnail-compressor'] },
+  'youtube-thumbnail-blueprint': { cta: 'thumbnail', tools: ['youtube-thumbnail-size', 'youtube-thumbnail-resizer', 'youtube-thumbnail-compressor'] },
   'youtube-banner-size': { cta: 'banner', tools: ['youtube-banner-size'] },
   'youtube-shorts-safe-zone': { cta: 'shorts', tools: ['youtube-shorts-safe-zone'] },
+};
+
+const englishExactAnchors: Record<string, string> = {
+  'youtube-thumbnail-size': 'YouTube Thumbnail Size',
+  'youtube-banner-size': 'YouTube Banner Size',
 };
 
 interface GuideArticleProps {
@@ -99,7 +104,7 @@ export default function GuideArticle({ guide }: GuideArticleProps) {
               <React.Fragment key={slug}>
                 {i > 0 && ', '}
                 <LocalizedLink href={entry.href} className="font-medium text-[var(--brand-accent-deep)] underline hover:no-underline">
-                  {translations[locale]?.tools?.[slug]?.title || entry.title}
+                  {(locale === 'en' && englishExactAnchors[slug]) || translations[locale]?.tools?.[slug]?.title || entry.title}
                 </LocalizedLink>
               </React.Fragment>
             );

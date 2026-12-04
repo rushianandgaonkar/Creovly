@@ -199,6 +199,14 @@ export const tools = {
     ],
     channelName: [
       {
+        question: 'How do I change my YouTube channel name?',
+        answer: 'On desktop, sign in to YouTube Studio, open Customization > Profile, enter your new name under Name, and click Publish. On mobile, open the YouTube app, tap your profile picture > View channel > Edit (pencil icon) next to your name, enter the new name, and tap Save (or in the YouTube Studio app, tap your profile picture > Edit > Edit icon next to Name > Save). Updates can take a few days to appear across YouTube.',
+      },
+      {
+        question: 'Can you change your YouTube channel name?',
+        answer: 'Yes. You can change your YouTube channel name up to twice within a 14-day period without losing subscribers, videos, or watch time. Changing your channel name removes a verification badge (you will need to reapply), and if your channel has channel name translations, delete them before updating.',
+      },
+      {
         question: 'How does the YouTube channel name generator work?',
         answer: 'Enter your niche keywords, pick a content category, and choose a style archetype. The generator combines creative formulas, linguistic patterns, and brandable affixes locally in your browser to produce instant name suggestions.',
       },
@@ -211,12 +219,8 @@ export const tools = {
         answer: 'A strong YouTube channel name is easy to spell, memorable, 2–3 words or under 20 characters, clearly communicates your niche, and has an available matching @handle.',
       },
       {
-        question: 'Can I change my YouTube channel name later without losing subscribers?',
-        answer: 'Yes. You can update your channel name and handle anytime in YouTube Studio under Customization > Basic Info without losing any subscribers, views, watch time, or monetization status.',
-      },
-      {
         question: 'How do I check if my YouTube handle is available?',
-        answer: 'Visit youtube.com/@yourdesiredhandle or navigate to YouTube Studio > Customization > Basic Info to confirm handle availability before finalizing your channel brand.',
+        answer: 'Visit youtube.com/@yourdesiredhandle or navigate to YouTube Studio > Customization > Profile to confirm handle availability before finalizing your channel brand.',
       },
     ],
     tagGenerator: [
@@ -370,6 +374,10 @@ export const tools = {
       },
     ],
     profilePicture: [
+      {
+        question: 'How do I change my YouTube profile picture?',
+        answer: 'On desktop, sign in to YouTube Studio, open Customization > Profile (or Branding), click Change or Upload under Picture, adjust the crop, click Done, and click Publish. On mobile, open the YouTube app, tap your profile picture > View channel > Edit (pencil icon), tap your profile picture, choose or take a photo, and tap Save. Changes can take a few minutes to appear across YouTube.',
+      },
       {
         question: 'What size is a YouTube profile picture?',
         answer: 'YouTube shows profile pictures at 98 × 98 px and accepts square JPG, PNG, BMP or non-animated GIF files up to 15 MB, displayed as a circle. Creovly exports 800 × 800 px (1:1) so the picture stays sharp on high-resolution screens.',
