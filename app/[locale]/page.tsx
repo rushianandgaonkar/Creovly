@@ -9,7 +9,7 @@ import WorkflowShowcase from '@/components/home/WorkflowShowcase';
 import WorkflowDestinations from '@/components/home/WorkflowDestinations';
 import { HomeTasks, HomeTrust } from '@/components/home/HomeTasksAndTrust';
 import JsonLd from '@/components/seo/JsonLd';
-import { websiteJsonLd, organizationJsonLd } from '@/lib/structured-data';
+import { homeWebApplicationJsonLd } from '@/lib/structured-data';
 
 export function generateStaticParams() {
   return nonDefaultLocales.map((locale) => ({ locale }));
@@ -63,7 +63,7 @@ export default async function LocalizedHomePage({ params }: LocalizedPageProps) 
 
   return (
     <>
-      <JsonLd data={[websiteJsonLd(), organizationJsonLd()]} />
+      <JsonLd data={homeWebApplicationJsonLd(loc)} />
       <CreatorHero
         title={content.home.title}
         subtitle={content.home.subtitle}

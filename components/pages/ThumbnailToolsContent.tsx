@@ -117,7 +117,7 @@ export default function ThumbnailToolsContent() {
                 Optimize File Size & Format
               </h3>
               <p className="text-xs text-[var(--text-body)] mt-1 leading-relaxed">
-                Run the image through the <LocalizedLink href="/tools/youtube-thumbnail-compressor" className="text-[var(--brand-accent-deep)] hover:underline">Thumbnail Compressor</LocalizedLink> to make the file smaller so it uploads faster (desktop supports up to 50 MB) and uses recommended JPG or PNG formats.
+                Run the image through the <LocalizedLink href="/tools/youtube-thumbnail-compressor" className="text-[var(--brand-accent-deep)] hover:underline">Thumbnail Compressor</LocalizedLink> to make the file smaller so it uploads faster (YouTube supports up to 50 MB) and uses recommended JPG or PNG formats.
               </p>
             </div>
           </li>

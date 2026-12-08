@@ -20,6 +20,20 @@ export default function ToolDiscovery({
   const [category, setCategory] = useState('all');
 
   useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q');
+      const cat = params.get('category');
+      if (q) setQuery(q);
+      if (cat && ['all', 'thumbnail', 'title', 'money-growth'].includes(cat)) {
+        setCategory(cat);
+      }
+    } catch {
+      // Ignore malformed search query strings
+    }
+  }, []);
+
+  useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const activeEl = document.activeElement as HTMLElement | null;
       const isInput =
@@ -220,15 +234,15 @@ export default function ToolDiscovery({
                 aria-labelledby={`${group.id}-heading`}
                 className="scroll-mt-20"
               >
-                <h3 id={`${group.id}-heading`} className="text-sm font-semibold mb-3">
+                <h2 id={`${group.id}-heading`} className="text-sm font-semibold mb-3">
                   {group.label}
-                </h3>
+                </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {entries.map((tool) => (
                     <ToolCard
                       key={tool.id}
                       illustration={visualCards ? tool.id : undefined}
-                      headingAs="h4"
+                      headingAs="h3"
                       title={getToolLocalizedTitle(tool.id, tool.title)}
                       description={getToolDescription(locale, tool.id, tool.description)}
                       href={tool.href}
@@ -244,7 +258,7 @@ export default function ToolDiscovery({
         </div>
       ) : (
         <div className="rounded-xl border border-[var(--border-hairline)] p-8 text-center space-y-2">
-          <h3 className="font-semibold">{t.tools.directory.emptyTitle}</h3>
+          <h2 className="font-semibold">{t.tools.directory.emptyTitle}</h2>
           <p className="text-sm text-[var(--text-body)]">
             {t.tools.directory.emptyText.replace('{query}', query)}
           </p>

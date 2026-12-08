@@ -1135,7 +1135,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             {
                 "heading": "5. Preparación técnica: dimensiones y compresión",
                 "body": "Para una visualización nítida, prepara tu imagen a 1280 × 720 (16:9) usando el Redimensionador de Miniaturas de Creovly. Si el archivo es grande, redúcelo con nuestro Compresor de Miniaturas para subirlo más rápido (el límite de YouTube es 50 MB).",
-                "keyTakeaway": "Configura las miniaturas en 1280 × 720 y comprímelas por debajo de 2 MB antes de subirlas."
+                "keyTakeaway": "Configura las miniaturas en 1280 × 720, mantén el archivo por debajo de 50 MB y comprime archivos grandes para subirlos más rápido."
             }
         ],
         "workedExample": {
@@ -1678,9 +1678,9 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "keyTakeaway": "ショート動画のサムネイルは初回アップロード時にアプリ内で指定します（公開後のPC差し替えは現在非対応）。"
             },
             {
-                "heading": "5. 技術仕様：解像度1280×720とファイル容量2MBの事前準備",
+                "heading": "5. 技術仕様：解像度1280×720と圧縮による軽量化",
                 "body": "高画質な表示のために、Creovlyのサムネイルリサイズツールで1280 × 720（16:9）に整え、ファイルが大きい場合はCreovlyのサムネイル圧縮ツールで軽くしてからアップロードすると速く終わります（YouTubeの上限は50MB）。",
-                "keyTakeaway": "1280 × 720ピクセルにリサイズし、2MB以下に圧縮してからアップロードするのが鉄則です。"
+                "keyTakeaway": "1280 × 720ピクセルに整え、50MB以下に保ちつつ、大きなファイルは圧縮して素早くアップロードしましょう。"
             }
         ],
         "workedExample": {
@@ -2228,7 +2228,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             {
                 "heading": "5. Caractéristiques techniques : 1280×720 et poids du fichier",
                 "body": "Pour un rendu parfait, formatez votre visuel en 1280 × 720 pixels (ratio 16:9) avec le Redimensionneur de Miniatures Creovly. Si le fichier est lourd, allégez-le avec le Compresseur de Miniatures Creovly pour l’importer plus vite (la limite de YouTube est de 50 Mo).",
-                "keyTakeaway": "Respectez le format 1280 × 720 et compressez le fichier sous 2 Mo avant importation."
+                "keyTakeaway": "Formatez en 1280 × 720, restez sous 50 Mo et compressez les fichiers lourds pour un import plus rapide."
             }
         ],
         "workedExample": {
@@ -2774,9 +2774,9 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "keyTakeaway": "Wählen Sie das Shorts-Vorschaubild beim Upload in der App; am PC ist ein nachträglicher Tausch derzeit nicht möglich."
             },
             {
-                "heading": "5. Technische Vorbereitung: 1280×720 und unter 2 MB komprimieren",
+                "heading": "5. Technische Vorbereitung: 1280×720 und Dateigröße optimieren",
                 "body": "Bringen Sie Ihr Bild mit dem Creovly YouTube Thumbnail Resizer auf 1280 × 720 Pixel (16:9). Ist die Datei groß, verkleinern Sie sie mit dem Creovly Thumbnail Compressor, damit der Upload schneller geht (YouTubes Limit liegt bei 50 MB).",
-                "keyTakeaway": "Auf 1280 × 720 formatieren und bei großen Dateien komprimieren, damit der Upload schneller geht."
+                "keyTakeaway": "Auf 1280 × 720 formatieren, unter 50 MB bleiben und große Dateien komprimieren, damit der Upload schneller geht."
             }
         ],
         "workedExample": {
@@ -3322,9 +3322,9 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "keyTakeaway": "Escolha a imagem de capa do Short durante o envio pelo celular; o YouTube não permite alteração via computador após a publicação."
             },
             {
-                "heading": "5. Especificações técnicas: 1280×720 e compressão abaixo de 2 MB",
+                "heading": "5. Especificações técnicas: 1280×720 e compressão de arquivos",
                 "body": "Para máxima nitidez, crie sua arte em 1280 × 720 pixels (16:9) usando o Redimensionador de Miniaturas Creovly. Se o arquivo for grande, reduza-o com o Compressor de Miniaturas Creovly para enviar mais rápido (o limite do YouTube é 50 MB).",
-                "keyTakeaway": "Formate em 1280 × 720 e comprima abaixo de 2 MB antes do envio."
+                "keyTakeaway": "Formate em 1280 × 720, mantenha abaixo de 50 MB e comprima arquivos grandes para enviar mais rápido."
             }
         ],
         "workedExample": {
@@ -3867,9 +3867,9 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "keyTakeaway": "쇼츠 썸네일은 모바일 앱 업로드 시점에 지정해야 합니다(게시 후 PC 교체 불가)."
             },
             {
-                "heading": "5. 기술 사양: 1280×720 규격 및 2MB 이하 압축",
+                "heading": "5. 기술 사양: 1280×720 규격 및 파일 용량 최적화",
                 "body": "선명한 노출을 위해 Creovly 썸네일 리사이즈 도구로 1280 × 720(16:9) 비율을 맞추고, 파일이 크다면 Creovly 썸네일 압축 도구로 용량을 줄여 더 빨리 업로드하세요(유튜브 한도는 50MB).",
-                "keyTakeaway": "1280 × 720 픽셀로 맞추고 2MB 이하로 용량을 압축한 뒤 업로드하세요."
+                "keyTakeaway": "1280 × 720 픽셀로 맞추고 50MB 미만으로 유지하며, 큰 파일은 압축해 빠르게 업로드하세요."
             }
         ],
         "workedExample": {
@@ -4415,9 +4415,9 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "keyTakeaway": "Scegli il fotograma di copertina del tuo Short durante il caricamento mobile; la sostituzione successiva da PC non è supportata."
             },
             {
-                "heading": "5. Specifiche tecniche: 1280×720 e compressione sotto i 2 MB",
+                "heading": "5. Specifiche tecniche: 1280×720 e compressione dei file",
                 "body": "Per una visualizzazione impeccabile, formatta la tua grafica a 1280 × 720 pixel (16:9) con il Ridimensionatore di Miniature di Creovly. Se il file è pesante, alleggeriscilo con il Compressore di Miniature di Creovly per caricarlo più in fretta (il limite di YouTube è 50 MB).",
-                "keyTakeaway": "Imposta le miniature a 1280 × 720 e comprimile sotto i 2 MB prima di effettuare il caricamento."
+                "keyTakeaway": "Imposta le miniature a 1280 × 720, resta sotto i 50 MB e comprimi i file pesanti per caricarli più velocemente."
             }
         ],
         "workedExample": {

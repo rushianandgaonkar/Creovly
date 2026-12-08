@@ -14,11 +14,12 @@ import {
   guideFaqJsonLd,
   breadcrumbJsonLd,
   aboutPageJsonLd,
+  studioWebApplicationJsonLd,
 } from '@/lib/structured-data';
 
 // Import reusable components
-import StudioPage from '@/app/studio/page';
-import ChecklistPage from '@/app/checklist/page';
+import PublishStudio from '@/components/studio/PublishStudio';
+import ChecklistClient from '@/app/checklist/ChecklistClient';
 import ToolsDirectoryContent from '@/components/tools/ToolsDirectoryContent';
 import ThumbnailToolsContent from '@/components/pages/ThumbnailToolsContent';
 import ToolPageShell from '@/components/tools/ToolPageShell';
@@ -48,9 +49,9 @@ import BannerMaker from '@/components/tools/BannerMaker';
 import GuidesContent from '@/components/guides/GuidesContent';
 import GuideArticle from '@/components/guides/GuideArticle';
 import AboutContent from '@/components/pages/AboutContent';
-import ContactPage from '@/app/contact/page';
-import PrivacyPage from '@/app/privacy/page';
-import TermsPage from '@/app/terms/page';
+import ContactContent from '@/components/contact/ContactContent';
+import PrivacyContent from '@/components/pages/PrivacyContent';
+import TermsContent from '@/components/pages/TermsContent';
 
 const staticSlugs = [
   ['studio'],
@@ -522,9 +523,21 @@ export default async function LocalizedPage({ params }: LocalizedCatchAllProps) 
 
   switch (slugPath) {
     case 'studio':
-      return <StudioPage />;
+      return (
+        <>
+          <JsonLd data={[studioWebApplicationJsonLd(loc), breadcrumbJsonLd([{ name: content.nav.studio, href: '/studio' }], loc)]} />
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+            <PublishStudio />
+          </div>
+        </>
+      );
     case 'checklist':
-      return <ChecklistPage />;
+      return (
+        <>
+          <JsonLd data={breadcrumbJsonLd([{ name: content.nav.checklist, href: '/checklist' }], loc)} />
+          <ChecklistClient />
+        </>
+      );
     case 'tools':
       return (
         <>
@@ -559,11 +572,26 @@ export default async function LocalizedPage({ params }: LocalizedCatchAllProps) 
         </>
       );
     case 'contact':
-      return <ContactPage />;
+      return (
+        <>
+          <JsonLd data={breadcrumbJsonLd([{ name: content.nav.contact, href: '/contact' }], loc)} />
+          <ContactContent />
+        </>
+      );
     case 'privacy':
-      return <PrivacyPage />;
+      return (
+        <>
+          <JsonLd data={breadcrumbJsonLd([{ name: content.nav.privacy, href: '/privacy' }], loc)} />
+          <PrivacyContent />
+        </>
+      );
     case 'terms':
-      return <TermsPage />;
+      return (
+        <>
+          <JsonLd data={breadcrumbJsonLd([{ name: content.nav.terms, href: '/terms' }], loc)} />
+          <TermsContent />
+        </>
+      );
     default:
       if (slug[0] === 'guides' && slug[1]) {
         const guide = getGuideBySlug(slug[1]);

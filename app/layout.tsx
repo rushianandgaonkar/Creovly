@@ -114,31 +114,6 @@ const jsonLdData = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'WebApplication',
-      '@id': `${siteConfig.url}/#app`,
-      name: siteConfig.name,
-      url: siteConfig.url,
-      description: siteConfig.description,
-      image: `${siteConfig.url}/og-image.png`,
-      applicationCategory: 'MultimediaApplication',
-      operatingSystem: 'Any (Modern Web Browser)',
-      browserRequirements: 'Requires JavaScript. Requires HTML5.',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-      },
-      featureList: [
-        'YouTube Thumbnail Compressor with local client-side processing',
-        'YouTube Thumbnail Resizer with 16:9 1280x720 framing guides',
-        'Logo Background Remover with local transparent PNG export',
-        'YouTube Shorts Safe Zone Checker with vertical UI overlays',
-        'YouTube Title Checker & Analyzer with mobile wrapping preview',
-        'Creator Monetization, RPM, and Watch Hours scenario calculators',
-        'Pre-Publish Creator Checklist and Publish Studio project packager',
-      ],
-    },
-    {
       '@type': 'Organization',
       '@id': `${siteConfig.url}/#organization`,
       name: siteConfig.name,
@@ -153,14 +128,6 @@ const jsonLdData = {
       description: siteConfig.description,
       publisher: {
         '@id': `${siteConfig.url}/#organization`,
-      },
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: `${siteConfig.url}/tools?q={search_term_string}`,
-        },
-        'query-input': 'required name=search_term_string',
       },
     },
   ],

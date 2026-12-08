@@ -11,7 +11,7 @@ import { toolGuidance } from '@/config/tool-guidance';
 import ToolDemonstration from './ToolDemonstration';
 import ToolSteps from './ToolSteps';
 import { useI18n, LocalizedLink } from '@/lib/i18n';
-import { translations } from '@/config/i18n';
+import { translations, getToolDescription } from '@/config/i18n';
 import { toolSeoContent } from '@/config/tool-guidance-i18n';
 import { guideLinks } from '@/config/guide-links';
 
@@ -604,9 +604,9 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({
               key={relTool.id}
               illustration={relTool.id}
               title={getToolLocalizedTitle(relTool.id, relTool.title)}
-              description={relTool.description}
+              description={getToolDescription(locale, relTool.id, relTool.description)}
               href={relTool.href}
-              categoryLabel={relTool.categoryLabel}
+              categoryLabel={translations[locale]?.tools?.[relTool.id]?.categoryLabel || relTool.categoryLabel}
               badge={relTool.badge}
               status={relTool.status}
             />

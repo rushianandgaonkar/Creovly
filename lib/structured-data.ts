@@ -43,7 +43,7 @@ export function breadcrumbJsonLd(
 }
 
 /**
- * Generate WebSite JSON-LD with SearchAction for the homepage.
+ * Generate WebSite JSON-LD for reference/testing. Organization and WebSite are declared once in RootLayout.
  */
 export function websiteJsonLd() {
   return {
@@ -56,13 +56,66 @@ export function websiteJsonLd() {
     publisher: {
       '@id': `${siteConfig.url}/#organization`,
     },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${siteConfig.url}/tools?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
+  };
+}
+
+/**
+ * Generate homepage WebApplication JSON-LD (rendered only on / and /{locale}).
+ */
+export function homeWebApplicationJsonLd(locale: Locale = defaultLocale) {
+  const path = locale === defaultLocale ? '/' : `/${locale}`;
+  const url = new URL(path, siteConfig.url).toString();
+  const content = translations[locale] || translations.en;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    '@id': `${url}#app`,
+    name: siteConfig.name,
+    url,
+    description: content.home.description || siteConfig.description,
+    image: `${siteConfig.url}/og-image.png`,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any (Modern Web Browser)',
+    browserRequirements: 'Requires JavaScript. Requires HTML5.',
+    inLanguage: locale === defaultLocale ? 'en' : locale,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    publisher: {
+      '@id': `${siteConfig.url}/#organization`,
+    },
+  };
+}
+
+/**
+ * Generate WebApplication JSON-LD for Creovly Publish Studio.
+ */
+export function studioWebApplicationJsonLd(locale: Locale = defaultLocale) {
+  const path = translatePath('/studio', locale);
+  const url = new URL(path, siteConfig.url).toString();
+  const content = translations[locale] || translations.en;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    '@id': `${url}#app`,
+    name: siteConfig.flagship.name,
+    url,
+    description: content.studio.description,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any (Modern Web Browser)',
+    browserRequirements: 'Requires JavaScript. Requires HTML5.',
+    inLanguage: locale === defaultLocale ? 'en' : locale,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    publisher: {
+      '@id': `${siteConfig.url}/#organization`,
     },
   };
 }

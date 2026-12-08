@@ -1,5 +1,7 @@
 import { createPageMetadata } from '@/lib/metadata';
 import TermsContent from '@/components/pages/TermsContent';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
 
 export const metadata = createPageMetadata({
   title: 'Terms of Service',
@@ -9,5 +11,10 @@ export const metadata = createPageMetadata({
 });
 
 export default function TermsPage() {
-  return <TermsContent />;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Terms of Service', href: '/terms' }])} />
+      <TermsContent />
+    </>
+  );
 }

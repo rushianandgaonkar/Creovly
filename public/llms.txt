@@ -2,48 +2,61 @@
 
 > Create smarter. Publish better.
 
-Creovly is a private, in-browser workspace for YouTube creators. Compress thumbnails, check title hooks, verify Shorts safe zones, and model revenue locally. All media processing runs 100% locally in the creator's browser with zero cloud storage, zero file uploads, and complete user privacy. Optional, privacy-conscious usage metrics require explicit consent via Google Consent Mode v2.
+Creovly is a private, in-browser workspace for YouTube creators. Check thumbnail specs, compress and resize images, test title hooks, verify Shorts safe zones, and model creator revenue locally. Image tools process files 100% locally in the creator's browser with zero server uploads. Optional usage analytics require explicit consent via Google Consent Mode v2.
 
-## Core Features
+## Core Workspaces & Directory
 
-- [Creovly Publish Studio](https://creovly.com/studio): Unified pre-publish packaging command center for YouTube titles, thumbnails, Shorts safe zones, and file export packages.
-- [Pre-Publish Checklist](https://creovly.com/checklist): Interactive pre-flight checklist covering YouTube title, thumbnail, monetization, tags, and copyright requirements.
+- [Creator Tools Directory](https://creovly.com/tools): Complete searchable directory of all 25 free browser-based creator utilities.
+- [Creovly Publish Studio](https://creovly.com/studio): Unified pre-publish packaging workspace for YouTube titles, descriptions, thumbnails, Shorts safe zones, and ZIP export packages.
+- [Pre-Publish Checklist](https://creovly.com/checklist): Interactive pre-flight checklist covering thumbnails, titles, descriptions, licensing, and upload settings.
 
-## Creative & Packaging Tools
+## Thumbnail, Banner & Visual Tools
 
-- [YouTube Thumbnail Compressor](https://creovly.com/tools/youtube-thumbnail-compressor): Client-side image compression supporting JPG, PNG, and WebP targeting YouTube's 2 MB limit with side-by-side quality inspection.
-- [YouTube Thumbnail Resizer](https://creovly.com/tools/youtube-thumbnail-resizer): Fast client-side resizing for 1280x720 16:9 thumbnails, banners (2048x1152), and channel icons.
-- [Remove Background from Logo](https://creovly.com/tools/logo-background-remover): Local flood-fill edge detection algorithm removing solid backgrounds from channel avatars and logos into transparent PNGs.
-- [YouTube Shorts Safe Zone Checker](https://creovly.com/tools/youtube-shorts-safe-zone): Overlay inspector simulating YouTube UI elements (subscribe button, sound icon, title overlay) over 9:16 vertical video frames.
-- [YouTube Title Checker & Analyzer](https://creovly.com/tools/youtube-title-checker): Real-time title length, character count, mobile truncation warning, and power word analysis.
-- [YouTube Link Generator](https://creovly.com/tools/youtube-link-generator): Builds timestamp links (youtu.be/ID?t=90, watch?v=ID&t=90s, embed ?start=) from any video URL form, plus subscribe links with ?sub_confirmation=1 and a downloadable QR code.
-- [YouTube Thumbnail Downloader](https://creovly.com/tools/youtube-thumbnail-downloader): Reads the video ID from any YouTube link and shows every published thumbnail size (max resolution 1280 × 720, SD, HQ, medium, small) with JPG download and image URL copy.
-- [YouTube Thumbnail Tester & Preview](https://creovly.com/tools/youtube-thumbnail-tester): Places a local thumbnail in home feed, search, suggested and mobile layouts in light and dark mode, with an optional second version for side-by-side comparison.
-- [YouTube Chapters & Timestamp Generator](https://creovly.com/tools/youtube-timestamp-generator): Reads a chapter list with times before or after each title, checks YouTube's chapter rules (first at 0:00, at least 3, ascending, 10 s minimum), shows each chapter's length and outputs a clean description-ready list.
-- [Words to Minutes Calculator](https://creovly.com/tools/words-to-minutes-calculator): Estimates speaking time for a script from words (or characters for Japanese and Korean) at slow, average, fast or custom paces, with paragraph pauses and words needed for a target video length.
-- [YouTube Profile Picture Resizer](https://creovly.com/tools/youtube-profile-picture-resizer): Crops any image to an 800 × 800 channel icon with a circle overlay, light and dark previews at real display sizes, and PNG or JPG export under 4 MB.
+- [YouTube Thumbnail Size Checker](https://creovly.com/tools/youtube-thumbnail-size): Inspects dimensions, 16:9 / 9:16 aspect ratio, file format (JPG/PNG), and YouTube's 50 MB limit against 3840 × 2160 recommended (1280 × 720 supported, 640 px minimum).
+- [YouTube Banner Size Checker & Resizer](https://creovly.com/tools/youtube-banner-size): Checks and resizes channel banners to 2560 × 1440 px with a 1546 × 423 px all-device safe area, 6 MB max check, and downloadable transparent PNG template.
+- [YouTube Profile Picture Resizer](https://creovly.com/tools/youtube-profile-picture-resizer): Crops any image to an 800 × 800 channel icon with a circle overlay, light and dark previews at real display sizes, and PNG or JPG export under YouTube's 15 MB limit.
+- [YouTube Thumbnail Resizer](https://creovly.com/tools/youtube-thumbnail-resizer): Client-side resizing for 16:9 thumbnails (1280 × 720, 1920 × 1080, 3840 × 2160), channel banners (2560 × 1440), profile pictures (800 × 800), and watermarks (150 × 150).
+- [YouTube Shorts Safe Zone Checker](https://creovly.com/tools/youtube-shorts-safe-zone): Overlay inspector simulating YouTube UI elements over 9:16 vertical video frames with a downloadable 1080 × 1920 transparent PNG template.
+- [Remove Background from Logo](https://creovly.com/tools/logo-background-remover): Local flood-fill edge detection removing solid border-connected backgrounds from channel avatars and logos into transparent PNGs.
+- [YouTube Thumbnail Downloader](https://creovly.com/tools/youtube-thumbnail-downloader): Reads the video ID from any YouTube link and shows published thumbnail sizes from YouTube's image servers (i.ytimg.com) with JPG download and URL copy.
+- [YouTube Banner Maker](https://creovly.com/tools/youtube-banner-maker): Browser-based 2560 × 1440 channel banner creator with channel name, tagline, custom photos, and TV/desktop/phone crop previews.
+- [YouTube Thumbnail Compressor](https://creovly.com/tools/youtube-thumbnail-compressor): Batch client-side image compression targeting faster uploads (e.g., under 2 MB within YouTube's 50 MB upload limit) with side-by-side quality inspection and ZIP export.
+- [YouTube Thumbnail Tester & Preview](https://creovly.com/tools/youtube-thumbnail-tester): Places a local thumbnail in home feed, search, suggested, and mobile layouts in light and dark mode with side-by-side comparison.
 
-## Creator Monetization & Mathematics Calculators
+## Title, Copy & Publishing Tools
 
-- [YouTube Money Calculator](https://creovly.com/tools/youtube-revenue-calculator): Estimate monthly and annual ad revenue based on creator-provided RPM and expected view volume.
-- [YouTube RPM Calculator](https://creovly.com/tools/youtube-rpm-calculator): Calculate precise revenue per mille (1,000 views) from existing YouTube Studio revenue and view data.
-- [YouTube Watch Hours Calculator](https://creovly.com/tools/youtube-watch-hours-calculator): Milestone projection calculator for reaching 4,000 public watch hours needed for YouTube Partner Program (YPP).
-- [YouTube Monetization Calculator](https://creovly.com/tools/youtube-monetization-calculator): Comprehensive scenario builder incorporating ad revenue, channel memberships, sponsorship deals, and operating expenses.
-- [Engagement Rate Calculator](https://creovly.com/tools/engagement-rate-calculator): Engagement rate for YouTube, Instagram and TikTok by views, followers or reach, with the formula shown, interaction shares, comment-to-like ratio and a multi-post average.
+- [YouTube Channel Name Generator](https://creovly.com/tools/youtube-channel-name-generator): Rule-based YouTube channel name generator across niches and brand archetypes with local favorites bookmarking.
+- [Best Time to Post on YouTube](https://creovly.com/tools/best-time-to-post-on-youtube): Weekly publish-time planner converting your audience's peak hour across your time zone and theirs.
+- [YouTube Tag Generator](https://creovly.com/tools/youtube-tag-generator): Generates structured YouTube tag clusters within the 500-character limit with comma-separated copy.
+- [YouTube Title Checker & Analyzer](https://creovly.com/tools/youtube-title-checker): Counts UTF-16 character units against YouTube's 100-character limit, previews mobile truncation, and checks keyword placement.
+- [YouTube Chapters & Timestamp Generator](https://creovly.com/tools/youtube-timestamp-generator): Validates chapter lists against YouTube rules (0:00 start, 3+ chapters, ascending, 10 s minimum) and calculates chapter durations.
+- [YouTube Hashtag Generator](https://creovly.com/tools/youtube-hashtag-generator): Formats topic keywords into deduplicated, space-free YouTube hashtags with optional `#Shorts` toggle.
+- [YouTube Link Generator](https://creovly.com/tools/youtube-link-generator): Builds timestamp links (`youtu.be/ID?t=90`, `watch?v=ID&t=90s`, embed `?start=`) and subscribe links (`?sub_confirmation=1`) with QR code download.
+- [YouTube Description Generator](https://creovly.com/tools/youtube-description-generator): Generates structured YouTube video descriptions with above-the-fold hooks, timestamps, and a 5,000-character counter.
+- [Words to Minutes Calculator](https://creovly.com/tools/words-to-minutes-calculator): Estimates script speaking duration from words (or characters for Japanese and Korean) with configurable pacing and paragraph pauses.
+
+## Creator Monetization & Growth Calculators
+
+- [YouTube Money & Revenue Calculator](https://creovly.com/tools/youtube-revenue-calculator): Estimates monthly and annual creator revenue from monthly views and an RPM range.
+- [YouTube Watch Hours Calculator](https://creovly.com/tools/youtube-watch-hours-calculator): Calculates views and months needed to reach the 4,000-hour YouTube Partner Program goal.
+- [YouTube RPM Calculator](https://creovly.com/tools/youtube-rpm-calculator): Calculates net revenue per 1,000 views from creator-entered revenue and views.
+- [Engagement Rate Calculator](https://creovly.com/tools/engagement-rate-calculator): Calculates engagement rate by views, followers, or reach for YouTube, Instagram, and TikTok, including multi-post averages.
+- [YouTube Monetization Calculator](https://creovly.com/tools/youtube-monetization-calculator): Models net monthly creator income across ads, sponsorships, memberships, affiliates, and operating costs.
+- [YouTube CPM Calculator](https://creovly.com/tools/youtube-cpm-calculator): Estimates gross ad revenue, creator share (e.g., 55% for long-form), and implied ad RPM from views, monetized playback rate, and playback-based CPM.
 
 ## Verified Creator Guides
 
-- [The YouTube Thumbnail Blueprint](https://creovly.com/guides/youtube-thumbnail-blueprint): Official YouTube platform specs for 1280x720 resolution, 2 MB mobile caps, sRGB color spaces, and mobile CTR optimization.
-- [Decoding YouTube RPM](https://creovly.com/guides/decoding-youtube-rpm): Platform mathematics explaining RPM vs CPM, YouTube's 55/45 creator revenue share, Shorts ad pool mechanics, and seasonal revenue swings.
-- [YouTube Shorts Safe Zone Reference](https://creovly.com/guides/youtube-shorts-safe-zone): Engineering breakdown of 9:16 vertical video UI boundaries, title safe zones, and comment button collision areas.
-- [YouTube Banner Size: Dimensions, Safe Area & Template](https://creovly.com/guides/youtube-banner-size): Verified 2560x1440 resolution, 1235x338 central safe area for mobile and desktop, and 6 MB upload limit.
-- [YouTube Monetization Requirements Explained](https://creovly.com/guides/youtube-monetization-requirements): Clear breakdown of YPP eligibility tiers: 500 & 1,000 subscriber tiers, 4,000 watch hours, and 10M Shorts views.
-- [How to Change a YouTube Thumbnail, Step by Step](https://creovly.com/guides/how-to-change-youtube-thumbnail): Step-by-step tutorial for desktop Studio, mobile app, phone verification, and Shorts thumbnail selection.
-
+- [YouTube Thumbnail Best Practices: Text, Faces & CTR](https://creovly.com/guides/youtube-thumbnail-blueprint): Official YouTube specs (3840 × 2160 recommended, 1280 × 720 supported, 50 MB limit, JPG/PNG), dead zones, and mobile legibility.
+- [What Is RPM on YouTube? RPM vs CPM Explained](https://creovly.com/guides/decoding-youtube-rpm): Explains RPM vs CPM, YouTube's 55/45 long-form split, Shorts Creator Pool mechanics, and seasonal swings.
+- [Shorts Safe Zones: Keeping Subtitles & Faces Unobscured](https://creovly.com/guides/youtube-shorts-safe-zone): Breakdown of 9:16 vertical UI overlays, central subtitle corridor, and device aspect-ratio differences.
+- [How to Design a YouTube Banner That Fits Every Device](https://creovly.com/guides/youtube-banner-size): Channel art dimensions (2560 × 1440 px), safe area (1546 × 423 / 1235 × 338), and 6 MB limit.
+- [YouTube Monetization Requirements Explained](https://creovly.com/guides/youtube-monetization-requirements): YPP eligibility tiers (500 and 1,000 subscriber tiers, 3,000/4,000 watch hours, 3M/10M Shorts views) and policy rules.
+- [How to Change a YouTube Thumbnail, Step by Step](https://creovly.com/guides/how-to-change-youtube-thumbnail): Step-by-step instructions for desktop Studio, mobile app, phone verification, and Shorts thumbnail frames.
+- [How Much Does YouTube Pay Per 1,000 Views?](https://creovly.com/guides/how-much-does-youtube-pay-per-1000-views): Long-form vs Shorts pay rates, CPM vs RPM, niche differences, and monetization drivers.
 
 ## Company & Support
 
-- [About Creovly](https://creovly.com/about): Mission, philosophy, and privacy engineering principles.
-- [Contact Support](https://creovly.com/contact): Creator feedback, feature requests, and support inquiries.
-- [Privacy Policy](https://creovly.com/privacy): Details on our 100% client-side, local processing architecture.
-- [Terms of Service](https://creovly.com/terms): Creator IP ownership and acceptable use policies.
+- [About Creovly](https://creovly.com/about): Product purpose, developer Madhuri Lonikar, principles, and independence notice.
+- [Contact Support](https://creovly.com/contact): Creator feedback, bug reports, and feature requests via `support@creovly.com`.
+- [Privacy Policy](https://creovly.com/privacy): Client-side file processing, localStorage inventory, and consent-gated analytics disclosures.
+- [Terms of Service](https://creovly.com/terms): Creator IP ownership, calculator disclaimers, and acceptable use terms.

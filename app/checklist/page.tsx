@@ -1,5 +1,7 @@
 import { createPageMetadata } from '@/lib/metadata';
 import ChecklistClient from './ChecklistClient';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
 
 export const metadata = createPageMetadata({
   title: 'Pre-Publish Creator Checklist',
@@ -9,5 +11,10 @@ export const metadata = createPageMetadata({
 });
 
 export default function ChecklistPage() {
-  return <ChecklistClient />;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Checklist', href: '/checklist' }])} />
+      <ChecklistClient />
+    </>
+  );
 }

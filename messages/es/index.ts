@@ -302,7 +302,7 @@ export const messagesEs: Messages = {
         },
         {
           question: '¿Cómo comprimir una miniatura PNG para YouTube?',
-          answer: 'Sube tu PNG y aplica compresión local. Si el archivo supera los 2 MB y no requiere transparencia, convertirlo a JPEG de alta calidad reducirá el peso hasta un 80% manteniendo gran nitidez.',
+          answer: 'Sube tu PNG y aplica compresión local. Si el archivo es pesado y no requiere transparencia, convertirlo a JPEG de alta calidad reducirá el peso hasta un 80% manteniendo gran nitidez.',
         },
       ],
       resizer: [

@@ -2,6 +2,7 @@
 
 # Trailing-slash normalization (301) — keep one canonical URL per page
 /tools/    /tools    301
+/tools/thumbnail/    /tools/thumbnail    301
 /guides/   /guides   301
 /studio/   /studio   301
 /checklist/ /checklist 301
@@ -13,6 +14,51 @@
 /contact/  /contact  301
 /privacy/  /privacy  301
 /terms/    /terms    301
+
+# Tool pages trailing-slash normalization (301)
+/tools/youtube-thumbnail-size/ /tools/youtube-thumbnail-size 301
+/tools/youtube-banner-size/ /tools/youtube-banner-size 301
+/tools/youtube-revenue-calculator/ /tools/youtube-revenue-calculator 301
+/tools/youtube-profile-picture-resizer/ /tools/youtube-profile-picture-resizer 301
+/tools/youtube-channel-name-generator/ /tools/youtube-channel-name-generator 301
+/tools/best-time-to-post-on-youtube/ /tools/best-time-to-post-on-youtube 301
+/tools/youtube-tag-generator/ /tools/youtube-tag-generator 301
+/tools/youtube-title-checker/ /tools/youtube-title-checker 301
+/tools/youtube-thumbnail-resizer/ /tools/youtube-thumbnail-resizer 301
+/tools/youtube-shorts-safe-zone/ /tools/youtube-shorts-safe-zone 301
+/tools/youtube-watch-hours-calculator/ /tools/youtube-watch-hours-calculator 301
+/tools/youtube-rpm-calculator/ /tools/youtube-rpm-calculator 301
+/tools/engagement-rate-calculator/ /tools/engagement-rate-calculator 301
+/tools/youtube-timestamp-generator/ /tools/youtube-timestamp-generator 301
+/tools/youtube-hashtag-generator/ /tools/youtube-hashtag-generator 301
+/tools/logo-background-remover/ /tools/logo-background-remover 301
+/tools/youtube-thumbnail-downloader/ /tools/youtube-thumbnail-downloader 301
+/tools/youtube-monetization-calculator/ /tools/youtube-monetization-calculator 301
+/tools/youtube-banner-maker/ /tools/youtube-banner-maker 301
+/tools/youtube-thumbnail-compressor/ /tools/youtube-thumbnail-compressor 301
+/tools/youtube-cpm-calculator/ /tools/youtube-cpm-calculator 301
+/tools/youtube-thumbnail-tester/ /tools/youtube-thumbnail-tester 301
+/tools/youtube-link-generator/ /tools/youtube-link-generator 301
+/tools/youtube-description-generator/ /tools/youtube-description-generator 301
+/tools/words-to-minutes-calculator/ /tools/words-to-minutes-calculator 301
+
+# Guide pages trailing-slash normalization (301)
+/guides/youtube-thumbnail-blueprint/ /guides/youtube-thumbnail-blueprint 301
+/guides/decoding-youtube-rpm/ /guides/decoding-youtube-rpm 301
+/guides/youtube-shorts-safe-zone/ /guides/youtube-shorts-safe-zone 301
+/guides/youtube-banner-size/ /guides/youtube-banner-size 301
+/guides/youtube-monetization-requirements/ /guides/youtube-monetization-requirements 301
+/guides/how-to-change-youtube-thumbnail/ /guides/how-to-change-youtube-thumbnail 301
+/guides/how-much-does-youtube-pay-per-1000-views/ /guides/how-much-does-youtube-pay-per-1000-views 301
+
+# Locale roots trailing-slash normalization (301)
+/es/ /es 301
+/ja/ /ja 301
+/fr/ /fr 301
+/de/ /de 301
+/pt/ /pt 301
+/ko/ /ko 301
+/it/ /it 301
 
 # Aliases for sitemap (redirect to single canonical sitemap.xml)
 /sitemap.index /sitemap.xml 301

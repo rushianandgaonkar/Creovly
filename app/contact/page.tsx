@@ -1,5 +1,7 @@
 import { createPageMetadata } from '@/lib/metadata';
 import ContactContent from '@/components/contact/ContactContent';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
 
 export const metadata = createPageMetadata({
   title: 'Contact Us',
@@ -9,5 +11,10 @@ export const metadata = createPageMetadata({
 });
 
 export default function ContactPage() {
-  return <ContactContent />;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Contact', href: '/contact' }])} />
+      <ContactContent />
+    </>
+  );
 }

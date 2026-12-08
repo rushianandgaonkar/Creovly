@@ -1,5 +1,7 @@
 import { createPageMetadata } from '@/lib/metadata';
 import PrivacyContent from '@/components/pages/PrivacyContent';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
 
 export const metadata = createPageMetadata({
   title: 'Privacy Policy',
@@ -9,5 +11,10 @@ export const metadata = createPageMetadata({
 });
 
 export default function PrivacyPage() {
-  return <PrivacyContent />;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Privacy Policy', href: '/privacy' }])} />
+      <PrivacyContent />
+    </>
+  );
 }

@@ -7,7 +7,7 @@ import WorkflowDestinations from '@/components/home/WorkflowDestinations';
 import { HomeTasks, HomeTrust } from '@/components/home/HomeTasksAndTrust';
 import HomeGuide from '@/components/home/HomeGuide';
 import JsonLd from '@/components/seo/JsonLd';
-import { websiteJsonLd, organizationJsonLd } from '@/lib/structured-data';
+import { homeWebApplicationJsonLd } from '@/lib/structured-data';
 
 export const metadata = createPageMetadata({
   title: 'Free YouTube Creator Tools for Thumbnails & Titles | Creovly',
@@ -19,7 +19,7 @@ export const metadata = createPageMetadata({
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={[websiteJsonLd(), organizationJsonLd()]} />
+      <JsonLd data={homeWebApplicationJsonLd()} />
       <CreatorHero />
 
       {/* Primary tool discovery */}
