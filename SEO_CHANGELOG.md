@@ -2,7 +2,7 @@
 
 **Date:** December 7, 2026  
 **Scope:** P0/P1 technical SEO, structured data, search-handling, accessibility, redirect, and specification consistency fixes per `WEBSITE_PORTFOLIO_SEO_MASTER_PLAN.md` (Section 4 + Section 5 `B — Creovly`).  
-**Deployment Status:** `FIXED_LOCAL` (built and verified locally in `out/`; **not deployed** to production).
+**Deployment Status:** `VERIFIED_LIVE` — committed (`7e53830`), pushed to `origin/master`, deployed via `npm run deploy` to Cloudflare Workers (`creovly.com`, Version ID `b1dce62a-44a9-4893-b464-2614b445e925`), and smoke-tested live on December 7, 2026 (`2026-12-08T01:44Z`).
 
 ---
 
