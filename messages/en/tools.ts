@@ -72,7 +72,7 @@ export const tools = {
       },
       {
         question: 'How to reduce YouTube thumbnail size under 2MB?',
-        answer: 'Set the target file size slider to under 2 MB in the compressor. YouTube accepts thumbnails up to 50 MB, but a smaller file uploads faster, especially on a phone connection.',
+        answer: 'Creovly targets 2 MB for faster uploads on mobile connections, and YouTube accepts custom video thumbnails up to 50 MB on mobile and desktop.',
       },
       {
         question: 'How to make a YouTube thumbnail file smaller?',

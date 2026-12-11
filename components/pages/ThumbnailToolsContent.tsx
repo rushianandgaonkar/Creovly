@@ -49,8 +49,8 @@ export default function ThumbnailToolsContent() {
           Thumbnail & Packaging Toolkit
         </h1>
         <p className="mt-2.5 text-sm sm:text-base text-[var(--text-body)] max-w-2xl leading-relaxed">
-          Frame, resize, remove logo backgrounds, and compress YouTube thumbnails locally to ensure
-          smaller files that upload faster and stay well within YouTube’s 50 MB limit, without losing crisp visual clarity.
+          Check readability, create variants, resize artwork, and compress thumbnails in your browser.
+          Creovly targets 2 MB for faster uploads on mobile connections, and YouTube accepts custom video thumbnails up to 50 MB on mobile and desktop.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <LocalizedLink href="/tools/youtube-thumbnail-compressor">

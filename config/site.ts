@@ -446,6 +446,30 @@ export const toolRegistry: ToolDefinition[] = [
     status: 'available',
     seoTarget: 'Words to Minutes Calculator',
   },
+  {
+    id: 'youtube-thumbnail-readability-checker',
+    title: 'YouTube Thumbnail Readability Checker',
+    slug: 'youtube-thumbnail-readability-checker',
+    href: '/tools/youtube-thumbnail-readability-checker',
+    category: 'thumbnail',
+    categoryLabel: 'Thumbnail Tools',
+    description: 'Upload or paste a thumbnail to check mobile text legibility, sample text contrast, and review face prominence and text hierarchy.',
+    status: 'available',
+    seoTarget: 'YouTube thumbnail readability checker',
+    applicationCategory: 'MultimediaApplication',
+  },
+  {
+    id: 'youtube-thumbnail-variant-maker',
+    title: 'A/B Thumbnail Variant Maker',
+    slug: 'youtube-thumbnail-variant-maker',
+    href: '/tools/youtube-thumbnail-variant-maker',
+    category: 'thumbnail',
+    categoryLabel: 'Thumbnail Tools',
+    description: 'Turn one idea into three thumbnail layouts with different text placement and crops. Export JPEGs for YouTube videos, Shorts, or TikTok.',
+    status: 'available',
+    seoTarget: 'A/B thumbnail variant maker',
+    applicationCategory: 'MultimediaApplication',
+  },
 ];
 
 // Alias for backwards compatibility if needed

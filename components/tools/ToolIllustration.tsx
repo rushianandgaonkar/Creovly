@@ -595,6 +595,32 @@ export default function ToolIllustration({ toolId, className = '' }: ToolIllustr
         </div>
       );
 
+    case 'thumbnail-readability-checker':
+      return (
+        <div className={`tool-preview grid h-full w-full place-items-center bg-zinc-900 p-4 text-white ${className}`} data-ui>
+          <div className="w-full max-w-48 overflow-hidden rounded-lg border border-white/20 bg-zinc-950">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/examples/thumbnail-resized.jpg" alt="" width={192} height={108} className="aspect-video w-full object-cover" loading="lazy" />
+            <div className="flex justify-between gap-2 px-2.5 py-2 text-[10px]"><span>Mobile preview</span><span>Text contrast</span></div>
+          </div>
+        </div>
+      );
+
+    case 'thumbnail-variant-maker':
+      return (
+        <div className={`tool-preview grid h-full w-full place-items-center bg-zinc-900 p-4 text-white ${className}`} data-ui>
+          <div className="grid w-full max-w-64 grid-cols-3 gap-1.5">
+            {['object-left', 'object-right', 'object-center'].map((position, index) => (
+              <div key={position} className="overflow-hidden rounded-md border border-white/20 bg-zinc-950">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/examples/thumbnail-resized.jpg" alt="" width={72} height={104} className={`aspect-[3/4] w-full object-cover ${position}`} loading="lazy" />
+                <p className="py-1 text-center text-[10px]">Variant {['A', 'B', 'C'][index]}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+
     case 'thumbnail-size':
       return (
         <div className={`tool-preview preview-thumbnail-size w-full h-full p-3.5 bg-zinc-900 text-zinc-100 flex flex-col justify-between select-none ${className}`} data-ui>

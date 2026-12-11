@@ -43,7 +43,7 @@ export const thumbnailSize = {
   checkFormatWarn: 'YouTube’s help page lists JPG and PNG. Convert the file before uploading.',
   checkSizeLabel: 'File size',
   checkSizePass: '{size} is under YouTube’s 50 MB limit.',
-  checkSizeFail: '{size} is over the 50 MB desktop limit.',
+  checkSizeFail: '{size} is over YouTube’s 50 MB thumbnail limit.',
   actionResize: 'Resize to {ratio}',
   actionCompress: 'Compress this thumbnail',
   emptyState: 'Add an image to check it against YouTube’s rules.',

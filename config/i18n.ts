@@ -83,9 +83,14 @@ export function stripLocale(pathname: string): string {
  * - If target is defaultLocale ('en'), strips prefix: '/tools'
  * - If target is non-default, prefixes: '/es/tools'
  */
+const englishOnlyToolPaths = new Set([
+  '/tools/youtube-thumbnail-readability-checker',
+  '/tools/youtube-thumbnail-variant-maker',
+]);
+
 export function translatePath(pathname: string, targetLocale: Locale): string {
   const base = stripLocale(pathname);
-  if (targetLocale === defaultLocale) {
+  if (targetLocale === defaultLocale || englishOnlyToolPaths.has(base)) {
     return base;
   }
   return base === '/' ? `/${targetLocale}` : `/${targetLocale}${base}`;
@@ -114,7 +119,7 @@ export function getLanguageAlternates(pathname: string, baseUrl: string = 'https
   const isEnglishOnlyGuide = isGuide && guideSlug && !translatedGuideSlugs.includes(guideSlug);
 
   const alts: Record<string, string> = {};
-  if (isEnglishOnlyGuide) {
+  if (isEnglishOnlyGuide || englishOnlyToolPaths.has(base)) {
     alts['en'] = `${normalizedBaseUrl}${cleanBase}`;
     alts['x-default'] = `${normalizedBaseUrl}${cleanBase}`;
     return alts;

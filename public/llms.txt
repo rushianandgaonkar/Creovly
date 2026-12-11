@@ -6,12 +6,14 @@ Creovly is a private, in-browser workspace for YouTube creators. Check thumbnail
 
 ## Core Workspaces & Directory
 
-- [Creator Tools Directory](https://creovly.com/tools): Complete searchable directory of all 25 free browser-based creator utilities.
+- [Creator Tools Directory](https://creovly.com/tools): Complete searchable directory of free browser-based creator utilities.
 - [Creovly Publish Studio](https://creovly.com/studio): Unified pre-publish packaging workspace for YouTube titles, descriptions, thumbnails, Shorts safe zones, and ZIP export packages.
 - [Pre-Publish Checklist](https://creovly.com/checklist): Interactive pre-flight checklist covering thumbnails, titles, descriptions, licensing, and upload settings.
 
 ## Thumbnail, Banner & Visual Tools
 
+- [YouTube Thumbnail Readability Checker](https://creovly.com/tools/youtube-thumbnail-readability-checker): Small-screen preview, sampled text contrast, and a visual checklist for legibility, face or subject prominence, and text hierarchy.
+- [A/B Thumbnail Variant Maker](https://creovly.com/tools/youtube-thumbnail-variant-maker): Generates three JPEG layouts from one headline and optional photo, with four niche template packs and export sizes for YouTube, Shorts, and TikTok.
 - [YouTube Thumbnail Size Checker](https://creovly.com/tools/youtube-thumbnail-size): Inspects dimensions, 16:9 / 9:16 aspect ratio, file format (JPG/PNG), and YouTube's 50 MB limit against 3840 × 2160 recommended (1280 × 720 supported, 640 px minimum).
 - [YouTube Banner Size Checker & Resizer](https://creovly.com/tools/youtube-banner-size): Checks and resizes channel banners to 2560 × 1440 px with a 1546 × 423 px all-device safe area, 6 MB max check, and downloadable transparent PNG template.
 - [YouTube Profile Picture Resizer](https://creovly.com/tools/youtube-profile-picture-resizer): Crops any image to an 800 × 800 channel icon with a circle overlay, light and dark previews at real display sizes, and PNG or JPG export under YouTube's 15 MB limit.

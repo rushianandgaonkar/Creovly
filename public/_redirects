@@ -16,6 +16,8 @@
 /terms/    /terms    301
 
 # Tool pages trailing-slash normalization (301)
+/tools/youtube-thumbnail-readability-checker/ /tools/youtube-thumbnail-readability-checker 301
+/tools/youtube-thumbnail-variant-maker/ /tools/youtube-thumbnail-variant-maker 301
 /tools/youtube-thumbnail-size/ /tools/youtube-thumbnail-size 301
 /tools/youtube-banner-size/ /tools/youtube-banner-size 301
 /tools/youtube-revenue-calculator/ /tools/youtube-revenue-calculator 301

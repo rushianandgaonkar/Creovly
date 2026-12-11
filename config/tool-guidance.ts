@@ -22,6 +22,22 @@ const description = 'youtube-description-generator';
 const tags = 'youtube-tag-generator';
 
 export const toolGuidance: Record<string, ToolGuidance> = {
+  'youtube-thumbnail-readability-checker': {
+    steps: [
+      { title: 'Add a thumbnail', body: 'Choose a JPEG, PNG, or WebP file, or paste a copied image.' },
+      { title: 'Sample the contrast', body: 'In the mobile preview, choose one pixel in the lettering and one on the adjacent background.' },
+      { title: 'Review the checklist', body: 'Mark each visual check before deciding what to revise.' },
+    ],
+    related: ['youtube-thumbnail-variant-maker', 'youtube-thumbnail-tester', resizer],
+  },
+  'youtube-thumbnail-variant-maker': {
+    steps: [
+      { title: 'Write a headline', body: 'Choose a template pack and add your headline and optional supporting text.' },
+      { title: 'Set a crop and export size', body: 'Add a source image if you have one and align the crop around its subject.' },
+      { title: 'Generate three variants', body: 'Compare the layouts and download individual JPEGs or all three in a ZIP.' },
+    ],
+    related: ['youtube-thumbnail-readability-checker', 'youtube-thumbnail-tester', shorts],
+  },
   [logo]: {
     steps: [
       { title: 'Choose your logo', body: 'Select a still JPEG, PNG, or WebP with a flat background. The starting color comes from its top-left pixel.' },

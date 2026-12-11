@@ -84,7 +84,15 @@ test('all canonical and alternate URLs use https://creovly.com and never www.cre
   }
   const sitemapEntries = sitemapMod.default();
   const nonDefaultPrefixes = ['es', 'ja', 'fr', 'de', 'pt', 'ko', 'it'].map((l) => `https://creovly.com/${l}`);
-  assert.equal(sitemapEntries.length, 42, `Expected 42 English canonical URLs in sitemap, got ${sitemapEntries.length}`);
+  assert.equal(sitemapEntries.length, 44, `Expected 44 English canonical URLs in sitemap, got ${sitemapEntries.length}`);
+  for (const slug of ['youtube-thumbnail-readability-checker', 'youtube-thumbnail-variant-maker']) {
+    const path = `/tools/${slug}`;
+    const canonical = `https://creovly.com${path}`;
+    const entry = sitemapEntries.find(({ url }) => url === canonical);
+    assert.ok(entry, `Sitemap is missing ${path}`);
+    assert.deepEqual(entry.alternates.languages, { en: canonical, 'x-default': canonical });
+    assert.equal(i18nConfig.translatePath(path, 'es'), path);
+  }
   for (const entry of sitemapEntries) {
     assert.ok(entry.url.startsWith('https://creovly.com'), `Sitemap URL must not use www: ${entry.url}`);
     assert.ok(!entry.url.includes('www.creovly.com'));

@@ -37,7 +37,7 @@ test('ToolDiscovery preserves h1 -> h2 -> h3 heading hierarchy and supports ?q= 
   assert.ok(discovery.includes("params.get('q')"), 'ToolDiscovery must read ?q= client-side');
 });
 
-test('public/llms.txt covers all 25 tools, 7 guides, and current 50 MB / 3840x2160 specs', () => {
+test('public/llms.txt covers all tools and guides and documents current 50 MB / 3840x2160 specs', () => {
   const llms = fs.readFileSync('public/llms.txt', 'utf8');
   const { toolRegistry } = loadTs('config/site.ts', { '@/types': {} });
   const { guides } = loadTs('lib/guides.ts');
@@ -93,6 +93,8 @@ test('built HTML pages have valid non-duplicated JSON-LD, no SearchAction, and s
     'out/privacy.html',
     'out/terms.html',
     'out/tools/youtube-thumbnail-size.html',
+    'out/tools/youtube-thumbnail-readability-checker.html',
+    'out/tools/youtube-thumbnail-variant-maker.html',
     'out/tools/youtube-thumbnail-compressor.html',
     'out/guides/youtube-thumbnail-blueprint.html',
   ];

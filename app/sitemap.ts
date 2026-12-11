@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const allBaseRoutes = basePaths.map((path) => ({ path, lastModified: pageLastModified[path] }));
 
-  // Keep only English canonical URLs in sitemap.xml so crawl budget focuses on the 42 primary pages.
+  // Keep only English canonical URLs in sitemap.xml for the primary crawl targets.
   // Localized pages stay live and remain discoverable via hreflang alternates.
   const englishEntries: MetadataRoute.Sitemap = allBaseRoutes.map((route) => ({
     url: `${baseUrl}${route.path}`,
