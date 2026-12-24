@@ -1,9 +1,19 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
+  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "creovly",
   "compatibility_date": "2024-11-01",
+  "observability": {
+    "enabled": true
+  },
   "assets": {
     "directory": "./out"
-  }
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "creovly.com",
+      "custom_domain": true
+    }
+  ]
 }
-
