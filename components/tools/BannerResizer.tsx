@@ -216,7 +216,7 @@ export default function BannerResizer({ locale: propLocale }: { locale?: string 
           </div>
 
           {selected && (
-            <div className="flex items-center justify-between p-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] text-xs font-mono">
+            <div className="flex items-center justify-between p-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] text-sm tabular-nums">
               <span className="truncate max-w-[200px] text-[var(--text-ink)] font-medium">
                 {selected.file.name}
               </span>
@@ -235,7 +235,7 @@ export default function BannerResizer({ locale: propLocale }: { locale?: string 
                 <span className="text-xs font-medium text-[var(--text-ink)]">
                   {b.deviceViewHeading}
                 </span>
-                <span className="text-[10px] font-mono text-[var(--text-muted)]">
+                <span className="text-sm tabular-nums text-[var(--text-muted)]">
                   DISPLAYS
                 </span>
               </div>
@@ -247,12 +247,12 @@ export default function BannerResizer({ locale: propLocale }: { locale?: string 
                     onClick={() => setDeviceView(btn.id)}
                     className={`px-2.5 py-2 rounded-lg text-left border text-xs transition cursor-pointer ${
                       deviceView === btn.id
-                        ? 'border-[var(--brand-accent)] bg-[var(--brand-accent)]/10 text-[var(--text-ink)] font-semibold shadow-sm'
+                        ? 'border-[var(--brand-accent)] bg-[var(--brand-accent)]/10 text-[var(--text-ink)] font-semibold'
                         : 'border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] text-[var(--text-body)] hover:border-[var(--border-strong)]'
                     }`}
                   >
                     <div className="font-medium truncate">{btn.label}</div>
-                    <div className="text-[10px] font-mono text-[var(--text-muted)] mt-0.5">{btn.tag}</div>
+                    <div className="text-sm tabular-nums text-[var(--text-muted)] mt-0.5">{btn.tag}</div>
                   </button>
                 ))}
               </div>
@@ -333,11 +333,11 @@ export default function BannerResizer({ locale: propLocale }: { locale?: string 
 
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 text-xs">
-                  <span className="text-[var(--text-muted)] font-mono text-[11px]">FORMAT:</span>
+                  <span className="text-[var(--text-muted)] text-sm tabular-nums">FORMAT:</span>
                   <button
                     type="button"
                     onClick={() => setOutputFormat('image/jpeg')}
-                    className={`px-2.5 py-1 rounded text-xs font-mono border cursor-pointer ${
+                    className={`px-2.5 py-1 rounded text-sm tabular-nums border cursor-pointer ${
                       outputFormat === 'image/jpeg'
                         ? 'border-[var(--brand-accent)] bg-[var(--brand-accent)]/15 text-[var(--text-ink)] font-bold'
                         : 'border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] text-[var(--text-muted)]'
@@ -348,7 +348,7 @@ export default function BannerResizer({ locale: propLocale }: { locale?: string 
                   <button
                     type="button"
                     onClick={() => setOutputFormat('image/png')}
-                    className={`px-2.5 py-1 rounded text-xs font-mono border cursor-pointer ${
+                    className={`px-2.5 py-1 rounded text-sm tabular-nums border cursor-pointer ${
                       outputFormat === 'image/png'
                         ? 'border-[var(--brand-accent)] bg-[var(--brand-accent)]/15 text-[var(--text-ink)] font-bold'
                         : 'border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] text-[var(--text-muted)]'
@@ -374,11 +374,11 @@ export default function BannerResizer({ locale: propLocale }: { locale?: string 
             <div className="p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] space-y-2">
               <div className="text-xs font-semibold text-[var(--text-ink)] flex items-center justify-between">
                 <span>{seo.bannerSpecs.cardTitle}</span>
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-canvas-elevated)] border border-[var(--border-hairline)] text-[var(--text-muted)]">
+                <span className="text-sm tabular-nums px-1.5 py-0.5 rounded bg-[var(--bg-canvas-elevated)] border border-[var(--border-hairline)] text-[var(--text-muted)]">
                   {seo.bannerSpecs.cardBadge}
                 </span>
               </div>
-              <p className="text-[11px] text-[var(--text-body)] leading-relaxed">
+              <p className="text-xs text-[var(--text-body)] leading-relaxed">
                 {seo.bannerSpecs.cardDesc}
               </p>
               <a
@@ -400,7 +400,7 @@ export default function BannerResizer({ locale: propLocale }: { locale?: string 
           {sourceUrl ? (
             <div className="space-y-4">
               <figure className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-mono">
+                <div className="flex items-center justify-between text-sm tabular-nums">
                   <span className="font-semibold text-[var(--text-ink)]">
                     16:9 Canvas Viewport
                   </span>
@@ -477,17 +477,17 @@ export default function BannerResizer({ locale: propLocale }: { locale?: string 
                           className="absolute inset-y-0 border-2 border-emerald-400 bg-emerald-500/10 pointer-events-none shadow-[0_0_15px_rgba(16,185,129,0.3)] flex items-center justify-center"
                           style={{ left: '19.805%', width: '60.39%' }}
                         >
-                          <span className="text-[10px] font-mono font-bold text-emerald-300 bg-black/75 px-1.5 py-0.5 rounded border border-emerald-400/40">
+                          <span className="text-sm tabular-nums font-bold text-emerald-300 bg-black/75 px-1.5 py-0.5 rounded border border-emerald-400/40">
                             MOBILE SAFE ZONE (1546 × 423)
                           </span>
                         </div>
                       </div>
 
                       {/* Corner Tags */}
-                      <span className="absolute top-2 left-2 text-[9px] font-mono bg-black/80 text-zinc-300 px-1.5 py-0.5 rounded border border-zinc-700/60 z-20">
+                      <span className="absolute top-2 left-2 text-xs tabular-nums bg-black/80 text-zinc-300 px-1.5 py-0.5 rounded border border-zinc-700/60 z-20">
                         TV: 2560 × 1440
                       </span>
-                      <span className="absolute top-2 right-2 text-[9px] font-mono bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded border border-amber-400/40 z-20">
+                      <span className="absolute top-2 right-2 text-xs tabular-nums bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded border border-amber-400/40 z-20">
                         DESKTOP: 2560 × 423
                       </span>
                     </>

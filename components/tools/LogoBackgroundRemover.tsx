@@ -141,7 +141,7 @@ export default function LogoBackgroundRemover() {
           </div>
 
           {selected && (
-            <div className="flex items-center justify-between p-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] text-xs font-mono">
+            <div className="flex items-center justify-between p-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] text-sm tabular-nums">
               <span className="truncate max-w-[200px] text-[var(--text-ink)] font-medium">
                 {selected.file.name}
               </span>
@@ -194,7 +194,7 @@ export default function LogoBackgroundRemover() {
                       key={item.hex}
                       type="button"
                       onClick={() => handleColorChange(item.hex)}
-                      className={`px-2 py-1.5 rounded-md text-[10px] font-mono border transition cursor-pointer ${
+                      className={`px-2 py-1.5 rounded-md text-sm tabular-nums border transition cursor-pointer ${
                         color.toLowerCase() === item.hex.toLowerCase()
                           ? 'border-[var(--brand-accent)] bg-[var(--brand-accent-soft)] text-[var(--brand-accent-deep)] font-semibold'
                           : 'border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] text-[var(--text-body)] hover:border-[var(--brand-accent)]'
@@ -276,7 +276,7 @@ export default function LogoBackgroundRemover() {
                   id="logo-preview-background"
                   value={background}
                   onChange={(e) => setBackground(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas-elevated)] p-2.5 text-xs font-mono focus-ring"
+                  className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas-elevated)] p-2.5 text-sm tabular-nums focus-ring"
                 >
                   <option value="checkerboard">{t.logoRemover.backdropChecker}</option>
                   <option value="white">{t.logoRemover.backdropWhite}</option>
@@ -304,7 +304,7 @@ export default function LogoBackgroundRemover() {
                 }
               />
 
-              <div className="flex items-center justify-between p-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] text-xs font-mono">
+              <div className="flex items-center justify-between p-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] text-sm tabular-nums">
                 <span className="text-[var(--text-ink)]">PNG Alpha</span>
                 <span className="text-[var(--text-muted)]">
                   {result.width} × {result.height} px · {formatBytes(result.blob.size)}

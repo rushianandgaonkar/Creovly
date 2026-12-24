@@ -108,7 +108,7 @@ export default function HashtagGenerator() {
               <h2 className="text-sm font-semibold text-[var(--text-ink)]">
                 {t.hashtagGenerator.resultsHeading}
               </h2>
-              <span className="font-mono text-xs text-[var(--text-muted)]">
+              <span className="text-sm tabular-nums text-[var(--text-muted)]">
                 {selected.length} / {DEFAULT_MAX_HASHTAGS}
               </span>
             </div>
@@ -142,7 +142,7 @@ export default function HashtagGenerator() {
               </p>
             )}
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-inset)] p-3">
-              <p className="font-mono text-xs text-[var(--text-ink)] break-words">
+              <p className="text-sm tabular-nums text-[var(--text-ink)] break-words">
                 {output || t.hashtagGenerator.emptySelection}
               </p>
             </div>

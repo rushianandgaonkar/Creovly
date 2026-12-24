@@ -27,76 +27,29 @@ export default function ActionChecklist({ items }: ActionChecklistProps) {
     .replace('{total}', String(items.length));
 
   return (
-    <section
-      aria-labelledby="action-checklist-heading"
-      className="my-10 rounded-2xl border border-[var(--border-hairline-strong)] bg-[var(--bg-canvas-elevated)] p-6 sm:p-8"
-    >
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 border-b border-[var(--border-hairline)]">
-        <div>
-          <h3
-            id="action-checklist-heading"
-            className="text-xl font-bold tracking-tight text-[var(--text-ink)]"
-          >
-            {article.checklistTitle}
-          </h3>
-        </div>
-        <div className="text-xs font-mono text-[var(--text-muted)] self-start sm:self-center bg-[var(--bg-canvas-subtle)] px-3 py-1.5 rounded-lg border border-[var(--border-hairline)]">
-          {counterText}
-        </div>
+    <section aria-labelledby="action-checklist-heading">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 id="action-checklist-heading" className="t-title text-2xl text-[var(--text-ink)]">{article.checklistTitle}</h2>
+        <p className="text-base tabular-nums" role="status">{counterText}</p>
       </div>
-
-      <p className="mt-4 text-xs text-[var(--text-muted)]">
-        {article.checklistNote}
-      </p>
-
-      <ul className="mt-6 space-y-3.5">
-        {items.map((item, index) => {
-          const isChecked = !!checkedState[index];
-          return (
-            <li
-              key={index}
-              onClick={() => toggleItem(index)}
-              className={`group flex items-start gap-3.5 p-3.5 rounded-xl border transition cursor-pointer ${
-                isChecked
-                  ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-300 dark:border-emerald-800/60'
-                  : 'bg-[var(--bg-canvas)] border-[var(--border-hairline)] hover:border-[var(--border-hairline-strong)]'
-              }`}
-            >
-              <div
-                className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center transition-colors flex-shrink-0 ${
-                  isChecked
-                    ? 'bg-emerald-600 border-emerald-600 text-white'
-                    : 'border-[var(--border-hairline-strong)] bg-[var(--bg-canvas-subtle)] group-hover:border-[var(--brand-accent)]'
-                }`}
-                aria-hidden="true"
-              >
-                {isChecked && (
-                  <svg className="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
-                    <path
-                      fillRule="evenodd"
-                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                )}
-              </div>
-              <div className="flex-1 min-w-0">
-                <span
-                  className={`text-sm font-semibold transition block ${
-                    isChecked
-                      ? 'text-[var(--text-muted)] line-through opacity-80'
-                      : 'text-[var(--text-ink)]'
-                  }`}
-                >
-                  {item.title}
-                </span>
-                <p className="mt-1 text-xs text-[var(--text-body)] leading-relaxed">
-                  {item.detail}
-                </p>
-              </div>
-            </li>
-          );
-        })}
+      <p className="mt-2 text-base">{article.checklistNote}</p>
+      <ul className="mt-5 border-b border-[var(--border-hairline)]">
+        {items.map((item, index) => (
+          <li key={item.title} className="border-t border-[var(--border-hairline)]">
+            <label className="group flex cursor-pointer items-start gap-3.5 py-4">
+              <input
+                type="checkbox"
+                checked={!!checkedState[index]}
+                onChange={() => toggleItem(index)}
+                className="focus-ring mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[var(--brand-primary)]"
+              />
+              <span className="min-w-0">
+                <span className="block text-base font-semibold text-[var(--text-ink)] group-has-checked:text-[var(--text-muted)] group-has-checked:line-through">{item.title}</span>
+                <span className="mt-0.5 block text-base">{item.detail}</span>
+              </span>
+            </label>
+          </li>
+        ))}
       </ul>
     </section>
   );

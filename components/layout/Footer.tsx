@@ -1,143 +1,92 @@
 'use client';
 
-import React from 'react';
 import Wordmark from '../ui/Wordmark';
+import ColorBars from '../ui/ColorBars';
 import LanguageSelector from './LanguageSelector';
-import { siteConfig } from '@/config/site';
+import { siteConfig, toolCategories, toolRegistry } from '@/config/site';
 import { useI18n, LocalizedLink } from '@/lib/i18n';
+import { getToolTitle } from '@/lib/tool-titles';
 
-export const Footer: React.FC = () => {
-  const currentYear = new Date().getFullYear();
-  const { t, locale } = useI18n();
+export default function Footer() {
+  const { t } = useI18n();
+  const labels = t.common.footer.categories;
 
-  const categories = [
+  const columns = [
+    ...toolCategories.map((category) => ({
+      id: category.id as string,
+      title: labels[category.message],
+      items: toolRegistry.filter((tool) => tool.category === category.id).map((tool) => ({ name: getToolTitle(t, tool.id, tool.title), href: tool.href })),
+    })),
     {
-      title: t.common.footer.categories.thumbnail,
-      items: [
-        { name: t.thumbnailSize.title, href: '/tools/youtube-thumbnail-size' },
-        { name: locale === 'en' ? 'YouTube Banner Size' : (t.banner?.title || 'YouTube Banner Size'), href: '/tools/youtube-banner-size' },
-        { name: t.profilePicture.title, href: '/tools/youtube-profile-picture-resizer' },
-        { name: t.resizer.title, href: '/tools/youtube-thumbnail-resizer' },
-        { name: t.shorts.title, href: '/tools/youtube-shorts-safe-zone' },
-        { name: t.logoRemover.title, href: '/tools/logo-background-remover' },
-        { name: t.thumbnailDownloader.title, href: '/tools/youtube-thumbnail-downloader' },
-        { name: t.bannerMaker.title, href: '/tools/youtube-banner-maker' },
-        { name: t.compressor.title, href: '/tools/youtube-thumbnail-compressor' },
-        { name: t.thumbnailTester.title, href: '/tools/youtube-thumbnail-tester' },
-      ],
-    },
-    {
-      title: t.common.footer.categories.title,
-      items: [
-        { name: t.channelName.title, href: '/tools/youtube-channel-name-generator' },
-        { name: t.bestTimeToPost.title, href: '/tools/best-time-to-post-on-youtube' },
-        { name: t.tagGenerator.title, href: '/tools/youtube-tag-generator' },
-        { name: t.titleChecker.title, href: '/tools/youtube-title-checker' },
-        { name: t.chapterGenerator.title, href: '/tools/youtube-timestamp-generator' },
-        { name: t.hashtagGenerator.title, href: '/tools/youtube-hashtag-generator' },
-        { name: t.linkGenerator.title, href: '/tools/youtube-link-generator' },
-        { name: t.descriptionGenerator.title, href: '/tools/youtube-description-generator' },
-        { name: t.common.nav.checklist, href: '/checklist' },
-      ],
-    },
-    {
-      title: t.common.footer.categories.moneyGrowth,
-      items: [
-        { name: t.calculator.revenue.title, href: '/tools/youtube-revenue-calculator' },
-        { name: t.calculator.watchHours.title, href: '/tools/youtube-watch-hours-calculator' },
-        { name: t.calculator.rpm.title, href: '/tools/youtube-rpm-calculator' },
-        { name: t.engagement.title, href: '/tools/engagement-rate-calculator' },
-        { name: t.calculator.monetization.title, href: '/tools/youtube-monetization-calculator' },
-        { name: t.calculator.cpm.title, href: '/tools/youtube-cpm-calculator' },
-      ],
-    },
-    {
-      title: t.common.footer.categories.publishing,
+      id: 'publishing',
+      title: labels.publishing,
       items: [
         { name: t.common.nav.studio, href: '/studio' },
         { name: t.common.nav.checklist, href: '/checklist' },
-        { name: t.scriptLength.title, href: '/tools/words-to-minutes-calculator' },
         { name: t.common.nav.guides, href: '/guides' },
       ],
     },
+    {
+      id: 'company',
+      title: labels.company,
+      items: [
+        { name: t.common.nav.about, href: '/about' },
+        { name: t.common.nav.contact, href: '/contact' },
+        { name: t.common.nav.privacy, href: '/privacy' },
+        { name: t.common.nav.terms, href: '/terms' },
+      ],
+    },
   ];
+  const [thumbnail, title, money, publishing, company] = columns;
 
-  const companyLinks = [
-    { name: t.common.nav.about, href: '/about' },
-    { name: t.common.nav.contact, href: '/contact' },
-    { name: t.common.nav.privacy, href: '/privacy' },
-    { name: t.common.nav.terms, href: '/terms' },
-  ];
+  const list = (column: (typeof columns)[number], twoUp = false) => (
+    <div key={column.id}>
+      <h2 className="text-base font-bold tracking-normal text-[var(--mast-ink)]">{column.title}</h2>
+      <ul className={`mt-3 text-sm ${twoUp ? 'gap-x-8 sm:columns-2' : ''}`}>
+        {column.items.map((item) => (
+          <li key={item.href} className="break-inside-avoid">
+            <LocalizedLink href={item.href} className="focus-ring inline-block rounded py-1.5 leading-snug text-[var(--mast-muted)] transition-colors hover:text-[var(--mast-ink)]">
+              {item.name}
+            </LocalizedLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 
   return (
-    <footer className="mt-auto border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-8 lg:gap-12">
-          {/* Brand & Mission Column */}
-          <div className="md:col-span-2 space-y-4">
-            <LocalizedLink href="/" className="inline-flex focus-ring rounded-md" aria-label="Creovly Homepage">
-              <Wordmark size="md" />
-            </LocalizedLink>
-            <p className="text-xs text-[var(--text-body)] max-w-sm leading-relaxed">
-              {t.home.hero.description}
-            </p>
+    <footer className="mt-auto">
+      <ColorBars className="bars-grow h-14 sm:h-24" />
+      <div className="bg-[var(--mast-bg)] text-[var(--mast-ink)] [--text-ink:var(--mast-ink)]">
+        <div className="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6 lg:pt-20">
+          <div className="grid gap-x-8 gap-y-6 lg:grid-cols-12 lg:items-end">
+            <p className="t-section lg:col-span-7">{t.home.hero.subtitle}</p>
+            <p className="max-w-[52ch] text-base text-[var(--mast-muted)] lg:col-span-5">{t.home.hero.description}</p>
           </div>
 
-          {/* Category Columns */}
-          {categories.map((col) => (
-            <div key={col.title} className="flex flex-col gap-3">
-              <h2 className="text-xs text-[var(--text-ink)] font-semibold">
-                {col.title}
-              </h2>
-              <ul className="space-y-2 text-xs">
-                {col.items.map((item) => (
-                  <li key={item.href}>
-                    <LocalizedLink
-                      href={item.href}
-                      className="text-[var(--text-body)] hover:text-[var(--text-ink)] transition-colors focus-ring rounded"
-                    >
-                      {item.name}
-                    </LocalizedLink>
-                  </li>
-                ))}
-              </ul>
+          <nav aria-label="Footer" className="mt-14 grid gap-x-8 gap-y-10 border-t border-[var(--mast-rule)] pt-10 sm:grid-cols-2 lg:grid-cols-12">
+            <div className="sm:col-span-2 lg:col-span-5">{list(thumbnail, true)}</div>
+            <div className="lg:col-span-3">{list(title)}</div>
+            <div className="lg:col-span-2">{list(money)}</div>
+            <div className="space-y-10 lg:col-span-2">
+              {list(publishing)}
+              {list(company)}
             </div>
-          ))}
-        </div>
-
-        {/* Language Selector Bar */}
-        <div className="mt-10 pt-6 border-t border-[var(--border-hairline-subtle)]">
-          <LanguageSelector variant="footer" />
-        </div>
-
-        {/* Company & Legal Navigation */}
-        <div className="mt-10 pt-6 border-t border-[var(--border-hairline-subtle)] flex flex-wrap items-center justify-between gap-4 text-xs">
-          <nav aria-label="Company and Legal links" className="flex flex-wrap gap-x-6 gap-y-2 text-[var(--text-body)]">
-            {companyLinks.map((item) => (
-              <LocalizedLink
-                key={item.href}
-                href={item.href}
-                className="hover:text-[var(--text-ink)] transition-colors focus-ring rounded"
-              >
-                {item.name}
-              </LocalizedLink>
-            ))}
           </nav>
-        </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-6 pt-4 border-t border-[var(--border-hairline-subtle)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
-          <p>
-            &copy; {currentYear} {siteConfig.name}. {t.common.footer.copyright}
-          </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>{t.common.footer.sampleMedia}</span>
-            <span>{t.common.footer.disclaimer}</span>
+          <div className="mt-12 flex flex-col gap-6 border-t border-[var(--mast-rule)] pt-8 lg:flex-row lg:items-center lg:justify-between">
+            <LocalizedLink href="/" className="focus-ring inline-flex rounded-md" aria-label="Creovly Homepage">
+              <Wordmark size="lg" />
+            </LocalizedLink>
+            <LanguageSelector variant="footer" />
+          </div>
+
+          <div className="mt-8 grid gap-x-8 gap-y-2 text-xs text-[var(--mast-muted)] lg:grid-cols-12">
+            <p className="max-w-[72ch] lg:col-span-7">&copy; {new Date().getFullYear()} {siteConfig.name}. {t.common.footer.copyright}</p>
+            <p className="lg:col-span-5 lg:text-right">{t.common.footer.disclaimer} {t.common.footer.sampleMedia}.</p>
           </div>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

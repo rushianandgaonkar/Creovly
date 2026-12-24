@@ -20,34 +20,21 @@ export default function ToolDemonstration({ slug }: { slug: string }) {
   const calculation = guidance.calculator && definition ? calculateCreator(guidance.calculator, definition.example) : undefined;
 
   return (
-    <section
-      id="tool-example"
-      className="mt-14 pt-10 border-t border-[var(--border-hairline)] scroll-mt-20"
-      aria-labelledby="example-heading"
-    >
-      <div
-        id="example-heading"
-        className="text-xl font-bold tracking-tight text-[var(--text-ink)]"
-      >
-        {example
-          ? demoText.inspectionHeading
-          : guidance.titleExample
-          ? demoText.titleHeading
-          : demoText.calcHeading}
+    <section id="tool-example" className="doc-section scroll-mt-20" aria-labelledby="example-heading">
+      <div className="doc-head">
+        <h2 id="example-heading" className="t-section text-[var(--text-ink)]">
+          {example ? demoText.inspectionHeading : guidance.titleExample ? demoText.titleHeading : demoText.calcHeading}
+        </h2>
+        <p className="mt-3 max-w-[40ch] text-base text-[var(--text-body)]">
+          {example ? demoText.inspectionSubheading : guidance.titleExample ? demoText.titleSubheading : demoText.calcSubheading}
+        </p>
       </div>
-      <p className="mt-1 text-xs sm:text-sm text-[var(--text-body)]">
-        {example
-          ? demoText.inspectionSubheading
-          : guidance.titleExample
-          ? demoText.titleSubheading
-          : demoText.calcSubheading}
-      </p>
-
+      <div className="doc-body">
       {example && (() => {
         const beforeAsset = assets[example.before as keyof typeof assets];
         const afterAsset = assets[example.after as keyof typeof assets];
         return (
-          <div className="mt-6 space-y-4">
+          <div className="space-y-4">
             <ComparisonSlider
               beforeSrc={`/examples/${example.before}`}
               afterSrc={`/examples/${example.after}`}
@@ -58,40 +45,40 @@ export default function ToolDemonstration({ slug }: { slug: string }) {
               transparentAfter={example.transparent}
               portrait={example.portrait}
             />
-            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-body)] p-3.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] shadow-[var(--shadow-whisper)]">
-              <span className="font-mono">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm text-[var(--text-body)]">
+              <span className="tabular-nums">
                 {beforeAsset?.width} × {beforeAsset?.height} px
               </span>
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
                 <a
                   href={`/examples/${example.before}`}
                   download
-                  className="text-xs text-[var(--brand-accent-deep)] hover:underline focus-ring"
+                  className="text-link focus-ring rounded"
                 >
                   {demoText.downloadOriginal} {example.before.endsWith('.png') ? 'PNG' : 'JPEG'}
                 </a>
                 <a
                   href={`/examples/${example.after}`}
                   download
-                  className="text-xs text-[var(--brand-accent-deep)] hover:underline focus-ring"
+                  className="text-link focus-ring rounded"
                 >
                   {demoText.downloadProcessed} {example.after.endsWith('.png') ? 'PNG' : 'JPEG'}
                 </a>
               </div>
             </div>
-            <p className="text-xs leading-relaxed text-[var(--text-body)]">{example.note}</p>
+            <p className="max-w-[68ch] text-base text-[var(--text-body)]">{example.note}</p>
           </div>
         );
       })()}
 
       {guidance.titleExample && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
           {[titleDemonstration.before, titleDemonstration.after].map((text, index) => {
             const analysis = analyzeTitle(text, titleDemonstration.phrase);
             return (
               <article
                 key={text}
-                className="min-w-0 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] p-5 sm:p-6 shadow-[var(--shadow-whisper)] flex flex-col justify-between"
+                className="min-w-0 border-t-2 border-[var(--text-ink)] pt-4"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -99,7 +86,7 @@ export default function ToolDemonstration({ slug }: { slug: string }) {
                       {index === 0 ? demoText.beforeDraft : demoText.afterDraft}
                     </span>
                     <span
-                      className={`text-xs font-mono px-2 py-0.5 rounded border ${
+                      className={`text-sm tabular-nums px-2 py-0.5 rounded border ${
                         index === 0
                           ? 'bg-[var(--state-warning-bg)] text-[var(--state-warning-text)] border-[var(--state-warning-border)]'
                           : 'bg-[var(--state-success-bg)] text-[var(--state-success-text)] border-[var(--state-success-border)]'
@@ -108,10 +95,10 @@ export default function ToolDemonstration({ slug }: { slug: string }) {
                       {analysis.characters} units
                     </span>
                   </div>
-                  <p className="mt-3 text-sm font-semibold text-[var(--text-ink)] break-words">
+                  <p className="mt-3 text-xl leading-snug font-bold break-words text-[var(--text-ink)]">
                     &ldquo;{text}&rdquo;
                   </p>
-                  <ul className="mt-3 space-y-1.5 text-xs text-[var(--text-body)] border-t border-[var(--border-hairline-subtle)] pt-3">
+                  <ul className="mt-3 space-y-1.5 text-base text-[var(--text-body)]">
                     {analysis.notes.map((note) => (
                       <li key={note}>{note}</li>
                     ))}
@@ -125,16 +112,16 @@ export default function ToolDemonstration({ slug }: { slug: string }) {
 
       {definition && calculation && (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-6">
-            <div className="min-w-0 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] p-5 sm:p-6 shadow-[var(--shadow-whisper)]">
-              <h3 className="mb-4 pb-2 border-b border-[var(--border-hairline-subtle)] text-sm font-semibold text-[var(--text-ink)]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+            <div className="min-w-0 border-t-2 border-[var(--text-ink)] pt-4">
+              <h3 className="t-title mb-2 text-[var(--text-ink)]">
                 Sample Inputs
               </h3>
-              <dl className="space-y-3 text-sm">
+              <dl className="text-base">
                 {definition.fields.map((field) => (
-                  <div key={field.key} className="flex flex-wrap justify-between gap-2">
-                    <dt className="text-[var(--text-body)] text-xs">{field.label}</dt>
-                    <dd className="font-mono text-xs font-semibold text-[var(--text-ink)]">
+                  <div key={field.key} className="flex flex-wrap justify-between gap-x-4 border-b border-[var(--border-hairline)] py-2.5">
+                    <dt className="text-[var(--text-body)]">{field.label}</dt>
+                    <dd className="font-semibold text-[var(--text-ink)] tabular-nums">
                       {Number(definition.example[field.key]).toLocaleString('en-US')}{' '}
                       {field.suffix ?? ''}
                     </dd>
@@ -142,15 +129,15 @@ export default function ToolDemonstration({ slug }: { slug: string }) {
                 ))}
               </dl>
             </div>
-            <div className="min-w-0 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] p-5 sm:p-6 shadow-[var(--shadow-whisper)]">
-              <h3 className="mb-4 pb-2 border-b border-[var(--border-hairline-subtle)] text-sm font-semibold text-[var(--text-ink)]">
+            <div className="min-w-0 border-t-2 border-[var(--text-ink)] pt-4">
+              <h3 className="t-title mb-2 text-[var(--text-ink)]">
                 Calculated Output
               </h3>
-              <dl className="space-y-3 text-sm">
+              <dl className="text-base">
                 {calculation.metrics.map((metric) => (
-                  <div key={metric.label} className="flex flex-wrap justify-between gap-2">
-                    <dt className="text-[var(--text-body)] text-xs">{metric.label}</dt>
-                    <dd className="font-mono text-xs font-semibold text-[var(--text-ink)]">
+                  <div key={metric.label} className="flex flex-wrap justify-between gap-x-4 border-b border-[var(--border-hairline)] py-2.5">
+                    <dt className="text-[var(--text-body)]">{metric.label}</dt>
+                    <dd className="font-semibold text-[var(--text-ink)] tabular-nums">
                       {formatCalculatorMetric(metric)}
                     </dd>
                   </div>
@@ -158,12 +145,13 @@ export default function ToolDemonstration({ slug }: { slug: string }) {
               </dl>
             </div>
           </div>
-          <p className="mt-4 text-xs font-mono text-[var(--text-muted)] break-words">
+          <p className="mt-6 max-w-[68ch] text-base break-words text-[var(--text-body)]">
             Formula: {calculation.formula}
           </p>
-          <p className="mt-1 text-xs leading-relaxed text-[var(--text-body)]">{definition.note}</p>
+          <p className="mt-2 max-w-[68ch] text-base text-[var(--text-body)]">{definition.note}</p>
         </>
       )}
+      </div>
     </section>
   );
 }

@@ -131,7 +131,7 @@ export default function BestTimeToPost() {
               <h2 className="text-sm font-semibold text-[var(--text-ink)]">
                 {t.bestTimeToPost.nextPublishTime}
               </h2>
-              <p className="mt-2 font-mono text-3xl font-semibold text-[var(--text-ink)]">
+              <p className="mt-2 tabular-nums text-3xl font-semibold text-[var(--text-ink)]">
                 {time(yourZone).format(first.publish)}
               </p>
               <p className="mt-1 text-sm text-[var(--text-body)]">
@@ -165,10 +165,10 @@ export default function BestTimeToPost() {
                       >
                         {day(yourZone).format(slot.publish)}
                       </th>
-                      <td className="px-3 py-2 font-mono text-[var(--text-ink)]">
+                      <td className="px-3 py-2 tabular-nums text-[var(--text-ink)]">
                         {time(yourZone).format(slot.publish)}
                       </td>
-                      <td className="px-3 py-2 font-mono text-[var(--text-body)]">
+                      <td className="px-3 py-2 tabular-nums text-[var(--text-body)]">
                         {time(peakZone).format(slot.peak)}
                       </td>
                     </tr>

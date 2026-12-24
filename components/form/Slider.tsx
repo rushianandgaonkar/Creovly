@@ -51,7 +51,7 @@ export const Slider: React.FC<SliderProps> = ({
         <label htmlFor={id} className="font-medium text-[var(--text-ink)] select-none">
           {label}
         </label>
-        <span className="font-mono tabular-nums text-[var(--text-body)]" id={`${id}-display`}>
+        <span className="tabular-nums text-[var(--text-body)]" id={`${id}-display`}>
           {currentValue}{unit}
         </span>
       </div>
@@ -66,7 +66,7 @@ export const Slider: React.FC<SliderProps> = ({
         className="w-full cursor-pointer py-1"
       />
 
-      <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)] select-none">
+      <div className="flex items-center justify-between text-sm tabular-nums text-[var(--text-muted)] select-none">
         <span>{min}{unit}</span>
         <span>{max}{unit}</span>
       </div>

@@ -27,11 +27,11 @@ export const Input: React.FC<InputProps> = ({
   return (
     <div className={`flex flex-col gap-1.5 w-full ${className}`}>
       <div className="flex items-center justify-between">
-        <label htmlFor={id} className="text-xs font-medium text-[var(--text-ink)] select-none">
+        <label htmlFor={id} className="text-sm font-semibold text-[var(--text-ink)] select-none">
           {label}
           {required && <span className="text-red-500 ml-0.5">*</span>}
         </label>
-        {hint && <span className="text-[11px] text-[var(--text-muted)]">{hint}</span>}
+        {hint && <span className="text-xs text-[var(--text-muted)]">{hint}</span>}
       </div>
 
       <input
@@ -46,14 +46,14 @@ export const Input: React.FC<InputProps> = ({
         aria-invalid={error ? 'true' : 'false'}
         aria-describedby={error ? `${id}-error` : undefined}
         onChange={onChange}
-        className={`h-9 px-3 rounded-md text-sm bg-[var(--bg-canvas-elevated)] text-[var(--text-ink)] border ${
+        className={`h-11 px-3 rounded-lg text-base bg-[var(--bg-canvas-elevated)] text-[var(--text-ink)] border ${
           error ? 'border-[var(--state-error)]' : 'border-[var(--border-control)]'
         } placeholder:text-[var(--text-faint)] focus-ring transition-colors disabled:opacity-50 disabled:bg-[var(--bg-canvas-subtle)]`}
         {...rest}
       />
 
       {error && (
-        <p id={`${id}-error`} className="text-[11px] text-red-500 font-medium">
+        <p id={`${id}-error`} className="text-xs text-red-500 font-medium">
           {error}
         </p>
       )}

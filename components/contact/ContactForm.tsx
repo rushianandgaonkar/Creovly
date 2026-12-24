@@ -74,31 +74,24 @@ export default function ContactForm() {
 
   if (status === 'submitted') {
     return (
-      <div className="p-8 sm:p-10 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 text-center space-y-5 animate-fade-in">
-        <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center">
-          <Mail className="w-5 h-5" aria-hidden="true" />
-        </div>
-        <div className="space-y-2">
-          <h3 className="text-xl font-bold text-[var(--text-ink)]">
-            {contact.form.submittedHeading}
-          </h3>
-          <p className="text-sm text-[var(--text-body)] max-w-lg mx-auto leading-relaxed">
-            {contact.form.submittedBody}{' '}
-            <strong className="text-[var(--text-ink)]">support@creovly.com</strong>.
-          </p>
-        </div>
+      <div role="status" className="rounded-xl bg-[var(--bg-canvas-subtle)] p-6 sm:p-8">
+        <Mail className="h-6 w-6" aria-hidden="true" />
+        <h3 className="t-title mt-4">{contact.form.submittedHeading}</h3>
+        <p className="mt-2 max-w-[52ch] text-base text-[var(--text-body)]">
+          {contact.form.submittedBody} <strong className="text-[var(--text-ink)]">support@creovly.com</strong>.
+        </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <a
             href={mailtoUrl}
-            className="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-[var(--brand-accent)] text-white text-xs font-semibold hover:opacity-90 transition-opacity"
+            className="focus-ring inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--brand-primary)] text-[var(--brand-on-primary)] px-4 py-2.5 text-sm font-semibold hover:bg-[var(--brand-primary-hover)]"
           >
             {contact.form.launchEmailApp}
           </a>
           <button
             type="button"
             onClick={handleCopy}
-            className="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] text-xs font-semibold text-[var(--text-ink)] hover:bg-[var(--bg-canvas-subtle)] transition-colors"
+            className="focus-ring inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-control)] px-4 py-2.5 text-sm font-semibold text-[var(--text-ink)] hover:bg-[var(--bg-canvas-inset)]"
           >
             {copied ? contact.form.copiedNotification : contact.form.buttonCopy}
           </button>
@@ -110,15 +103,15 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       {errorMsg && (
-        <div className="p-3.5 rounded-xl border border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-medium">
+        <div role="alert" className="rounded-lg border border-[var(--state-error-border)] bg-[var(--state-error-bg)] p-3.5 text-base font-medium text-[var(--state-error-text)]">
           {errorMsg}
         </div>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label htmlFor="name" className="block text-xs font-semibold text-[var(--text-ink)]">
-            {contact.form.nameLabel} <span className="text-red-500">*</span>
+          <label htmlFor="name" className="block text-sm font-semibold text-[var(--text-ink)]">
+            {contact.form.nameLabel} <span className="text-[var(--state-error-text)]">*</span>
           </label>
           <input
             type="text"
@@ -127,13 +120,13 @@ export default function ContactForm() {
             value={formData.name}
             onChange={handleChange}
             placeholder={contact.form.namePlaceholder}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-canvas)] text-xs text-[var(--text-ink)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]/20 focus:border-[var(--brand-accent)] transition"
+            className="focus-ring min-h-11 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas-elevated)] px-3.5 py-2.5 text-base text-[var(--text-ink)] placeholder:text-[var(--text-muted)]"
           />
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="email" className="block text-xs font-semibold text-[var(--text-ink)]">
-            {contact.form.emailLabel} <span className="text-red-500">*</span>
+          <label htmlFor="email" className="block text-sm font-semibold text-[var(--text-ink)]">
+            {contact.form.emailLabel} <span className="text-[var(--state-error-text)]">*</span>
           </label>
           <input
             type="email"
@@ -142,14 +135,14 @@ export default function ContactForm() {
             value={formData.email}
             onChange={handleChange}
             placeholder={contact.form.emailPlaceholder}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-canvas)] text-xs text-[var(--text-ink)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]/20 focus:border-[var(--brand-accent)] transition"
+            className="focus-ring min-h-11 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas-elevated)] px-3.5 py-2.5 text-base text-[var(--text-ink)] placeholder:text-[var(--text-muted)]"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label htmlFor="channel" className="block text-xs font-semibold text-[var(--text-ink)]">
+          <label htmlFor="channel" className="block text-sm font-semibold text-[var(--text-ink)]">
             {contact.form.channelLabel}
           </label>
           <input
@@ -159,12 +152,12 @@ export default function ContactForm() {
             value={formData.channel}
             onChange={handleChange}
             placeholder={contact.form.channelPlaceholder}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-canvas)] text-xs text-[var(--text-ink)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]/20 focus:border-[var(--brand-accent)] transition"
+            className="focus-ring min-h-11 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas-elevated)] px-3.5 py-2.5 text-base text-[var(--text-ink)] placeholder:text-[var(--text-muted)]"
           />
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="subject" className="block text-xs font-semibold text-[var(--text-ink)]">
+          <label htmlFor="subject" className="block text-sm font-semibold text-[var(--text-ink)]">
             {contact.form.topicLabel}
           </label>
           <select
@@ -172,7 +165,7 @@ export default function ContactForm() {
             name="subject"
             value={formData.subject}
             onChange={handleChange}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-canvas)] text-xs text-[var(--text-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]/20 focus:border-[var(--brand-accent)] transition cursor-pointer"
+            className="focus-ring min-h-11 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas-elevated)] px-3.5 py-2.5 text-base text-[var(--text-ink)] placeholder:text-[var(--text-muted)]"
           >
             <option value="Feedback">{contact.form.topics.feedback}</option>
             <option value="Bug">{contact.form.topics.bug}</option>
@@ -183,8 +176,8 @@ export default function ContactForm() {
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="message" className="block text-xs font-semibold text-[var(--text-ink)]">
-          {contact.form.messageLabel} <span className="text-red-500">*</span>
+        <label htmlFor="message" className="block text-sm font-semibold text-[var(--text-ink)]">
+          {contact.form.messageLabel} <span className="text-[var(--state-error-text)]">*</span>
         </label>
         <textarea
           id="message"
@@ -193,7 +186,7 @@ export default function ContactForm() {
           value={formData.message}
           onChange={handleChange}
           placeholder={contact.form.messagePlaceholder}
-          className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-canvas)] text-xs text-[var(--text-ink)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]/20 focus:border-[var(--brand-accent)] transition leading-relaxed"
+          className="focus-ring min-h-11 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas-elevated)] px-3.5 py-2.5 text-base text-[var(--text-ink)] placeholder:text-[var(--text-muted)]"
         />
       </div>
 
@@ -201,7 +194,7 @@ export default function ContactForm() {
         <Button type="submit" variant="primary" size="md" className="shrink-0">
           {contact.form.buttonSubmit}
         </Button>
-        <span className="text-[11px] text-[var(--text-muted)]">
+        <span className="text-sm text-[var(--text-muted)]">
           {contact.form.privacyNote}
         </span>
       </div>

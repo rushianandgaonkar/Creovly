@@ -53,7 +53,7 @@ A zero-friction, local-first pre-publish command center:
 - Brand Name: **Creovly**
 - Brand Promise: **Create smarter. Publish better.**
 - Voice: Concise, capable, practical, creator-focused. No buzzword stacks, no developer jargon in customer copy, and no exaggerated AI claims.
-- Visual Language: Near-white/light-neutral canvas with elevated crisp surfaces, restrained blue accent (`#0070f3`), Geist typography, and generous whitespace. Dark mode supported with equivalent contrast.
+- Visual Language: White canvas, ink actions, one flat colour per tool category, Archivo type, tally-orange focus and links. Dark mode supported with equivalent contrast. Details in `DESIGN.md`.
 
 ## Evidence on Hand
 

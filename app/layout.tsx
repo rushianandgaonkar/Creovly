@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
-import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google';
+import { Archivo, Geist_Mono } from 'next/font/google';
 import Header from '@/components/layout/Header';
 import ConsentBanner from '@/components/feedback/ConsentBanner';
 import Footer from '@/components/layout/Footer';
@@ -8,19 +8,16 @@ import SkipLink from '@/components/layout/SkipLink';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import '@/app/globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
 });
 
-const displayFont = Bricolage_Grotesque({
-  variable: '--font-display',
+// One variable family: normal width for text, narrowed for headings (see globals.css).
+const archivo = Archivo({
+  variable: '--font-archivo',
   subsets: ['latin'],
+  axes: ['wdth'],
 });
 
 export const metadata: Metadata = {
@@ -175,7 +172,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${displayFont.variable} font-sans min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-ink)] antialiased selection:bg-[var(--brand-accent)] selection:text-[var(--brand-on-accent)]`}
+        className={`${archivo.variable} ${geistMono.variable} font-sans min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-ink)] antialiased selection:bg-[var(--brand-accent)] selection:text-[var(--brand-on-accent)]`}
       >
         {/* Google Tag Manager (noscript) */}
         <noscript>

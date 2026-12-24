@@ -250,7 +250,7 @@ export default function ThumbnailTester() {
                 onFileSelect={select('b')}
                 onError={setError}
               />
-              {!thumbs.b && <p className="text-[11px] text-[var(--text-muted)]">{p.compareHint}</p>}
+              {!thumbs.b && <p className="text-xs text-[var(--text-muted)]">{p.compareHint}</p>}
               {thumbs.b && (
                 <Button variant="outline" size="sm" onClick={removeB}>
                   {p.removeB}
@@ -339,7 +339,7 @@ export default function ThumbnailTester() {
                     {versions.map(({ slot, thumb }) => (
                       <figure key={slot} className="space-y-2">
                         {versions.length > 1 && (
-                          <figcaption className={`text-xs font-mono font-semibold ${c.muted}`}>
+                          <figcaption className={`text-xs font-semibold ${c.muted}`}>
                             {fillTemplate(p.versionLabel, { version: slot.toUpperCase() })}
                           </figcaption>
                         )}
@@ -350,7 +350,7 @@ export default function ThumbnailTester() {
                 </TabsContent>
               );
             })}
-            <p className="text-[11px] text-[var(--text-muted)]">{p.approxNote}</p>
+            <p className="text-xs text-[var(--text-muted)]">{p.approxNote}</p>
           </Tabs>
         ) : (
           <p className="text-sm text-[var(--text-body)]">{p.emptyState}</p>

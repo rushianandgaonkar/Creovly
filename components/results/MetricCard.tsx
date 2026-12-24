@@ -25,12 +25,12 @@ export const MetricCard: React.FC<MetricCardProps> = ({
       className={`min-w-0 p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] flex flex-col justify-between ${className}`}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-mono text-[var(--text-muted)] select-none">
+        <span className="text-sm tabular-nums text-[var(--text-muted)] select-none">
           {label}
         </span>
         {trendValue && (
           <span
-            className={`inline-flex items-center gap-0.5 text-[11px] font-mono tabular-nums font-medium ${
+            className={`inline-flex items-center gap-0.5 text-sm tabular-nums font-medium ${
               trend === 'up'
                 ? 'text-emerald-600 dark:text-emerald-400'
                 : trend === 'down'
@@ -46,7 +46,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
       </div>
 
       <div className="mt-2">
-        <div style={tone ? { color: `var(--state-${tone}-text)` } : undefined} className="text-2xl font-bold tracking-tight text-[var(--text-ink)] tabular-nums font-mono [overflow-wrap:anywhere]">
+        <div style={tone ? { color: `var(--state-${tone}-text)` } : undefined} className="text-2xl font-bold tracking-tight text-[var(--text-ink)] tabular-nums [overflow-wrap:anywhere]">
           {value}
         </div>
         {subtext && (

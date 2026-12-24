@@ -50,8 +50,8 @@ export function CopyField({ id, label, value, hint, multiline, openable, labels 
       ) : (
         <input id={id} readOnly value={value} onFocus={(event) => event.currentTarget.select()} className={`${fieldClass} h-9`} />
       )}
-      {hint && <p className="text-[11px] text-[var(--text-muted)]">{hint}</p>}
-      {state === 'failed' && <p className="text-[11px] text-[var(--state-error)]">{labels.copyFailed}</p>}
+      {hint && <p className="text-xs text-[var(--text-muted)]">{hint}</p>}
+      {state === 'failed' && <p className="text-xs text-[var(--state-error)]">{labels.copyFailed}</p>}
       <p role="status" aria-live="polite" className="sr-only">{state === 'copied' ? labels.copied : ''}</p>
     </div>
   );
@@ -116,7 +116,7 @@ export default function YouTubeLinkGenerator() {
                 error={video.trim() && !videoId ? l.videoError : undefined}
                 hint={videoId ? fillTemplate(l.videoFound, { id: videoId }) : undefined}
               />
-              {!video.trim() && <p className="-mt-4 text-[11px] text-[var(--text-muted)]">{l.videoHint}</p>}
+              {!video.trim() && <p className="-mt-4 text-xs text-[var(--text-muted)]">{l.videoHint}</p>}
 
               <div className="space-y-3">
                 {parsed.map((time, index) => {
@@ -181,7 +181,7 @@ export default function YouTubeLinkGenerator() {
                 onChange={(event) => setChannel(event.target.value)}
                 error={channel.trim() && !channelRef ? l.channelError : undefined}
               />
-              <p className="-mt-4 text-[11px] text-[var(--text-muted)]">{l.channelHint}</p>
+              <p className="-mt-4 text-xs text-[var(--text-muted)]">{l.channelHint}</p>
               {(channelRef?.kind === 'c' || channelRef?.kind === 'user') && <Alert variant="info">{l.legacyNote}</Alert>}
             </>
           }
@@ -194,7 +194,7 @@ export default function YouTubeLinkGenerator() {
                     <figcaption className="text-xs font-medium text-[var(--text-ink)]">{l.qrHeading}</figcaption>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={qr} alt={l.qrAlt} width={200} height={200} className="rounded-lg border border-[var(--border-hairline)] bg-white" />
-                    <p className="text-[11px] text-[var(--text-muted)]">{l.qrHint}</p>
+                    <p className="text-xs text-[var(--text-muted)]">{l.qrHint}</p>
                     <a
                       href={qr}
                       download="youtube-subscribe-qr.png"

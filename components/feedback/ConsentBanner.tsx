@@ -26,9 +26,9 @@ export default function ConsentBanner() {
   return (
     <aside
       aria-label={t.common.consentBanner.title}
-      className="fixed bottom-3 left-3 right-3 z-50 mx-auto max-w-3xl flex flex-col sm:flex-row sm:items-center gap-3 px-4 py-3 rounded-xl border border-[var(--border-hairline-strong)] bg-[var(--bg-canvas-elevated)]/95 backdrop-blur-md shadow-[var(--shadow-floating)] animate-fade-in"
+      className="fixed bottom-3 left-3 right-3 z-50 mx-auto max-w-3xl flex flex-col sm:flex-row sm:items-center gap-3 px-4 py-3 rounded-xl border border-[var(--border-hairline-strong)] bg-[var(--bg-canvas-elevated)] shadow-[var(--shadow-floating)] menu-drop"
     >
-      <p className="flex-1 text-xs text-[var(--text-body)] leading-snug">
+      <p className="flex-1 text-sm text-[var(--text-body)] leading-snug">
         <span className="sr-only">{t.common.consentBanner.title}. </span>
         {t.common.consentBanner.description}{' '}
         <LocalizedLink href="/privacy" className="text-[var(--brand-accent-deep)] underline hover:no-underline font-medium">
@@ -40,14 +40,14 @@ export default function ConsentBanner() {
         <button
           type="button"
           onClick={() => handleConsent('denied')}
-          className="flex-1 sm:flex-none py-1.5 px-3 text-xs font-semibold rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] hover:bg-[var(--bg-canvas)] text-[var(--text-ink)] transition-colors text-center cursor-pointer focus-ring"
+          className="flex-1 sm:flex-none min-h-10 px-4 text-sm font-semibold rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] hover:bg-[var(--bg-canvas)] text-[var(--text-ink)] transition-colors text-center cursor-pointer focus-ring"
         >
           {t.common.consentBanner.decline}
         </button>
         <button
           type="button"
           onClick={() => handleConsent('granted')}
-          className="flex-1 sm:flex-none py-1.5 px-3 text-xs font-semibold rounded-lg bg-[var(--brand-accent)] hover:opacity-90 text-white transition-opacity text-center cursor-pointer focus-ring"
+          className="flex-1 sm:flex-none min-h-10 px-4 text-sm font-semibold rounded-lg bg-[var(--brand-primary)] hover:opacity-90 text-[var(--brand-on-primary)] transition-opacity text-center cursor-pointer focus-ring"
         >
           {t.common.consentBanner.accept}
         </button>

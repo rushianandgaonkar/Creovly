@@ -2,9 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { nonDefaultLocales, translations, type Locale } from '@/config/i18n';
 import { createPageMetadata } from '@/lib/metadata';
-import PolaroidLineCarousel from '@/components/ui/polaroid-line-carousel';
+import HomeToolBoards from '@/components/home/HomeToolBoards';
 import CreatorHero from '@/components/home/CreatorHero';
-import { toolRegistry } from '@/config/site';
 import WorkflowShowcase from '@/components/home/WorkflowShowcase';
 import WorkflowDestinations from '@/components/home/WorkflowDestinations';
 import { HomeTasks, HomeTrust } from '@/components/home/HomeTasksAndTrust';
@@ -47,20 +46,6 @@ export default async function LocalizedHomePage({ params }: LocalizedPageProps) 
   const loc = locale as Locale;
   const content = translations[loc];
 
-  // Map tool registry with localized titles and descriptions
-  const localizedTools = toolRegistry
-    .filter((t) => t.status === 'available')
-    .map((tool) => {
-      const toolTrans = content.tools[tool.slug];
-      return {
-        ...tool,
-        title: toolTrans?.title || tool.title,
-        description: toolTrans?.description || tool.description,
-        categoryLabel: toolTrans?.categoryLabel || tool.categoryLabel,
-        href: `/${loc}${tool.href}`,
-      };
-    });
-
   return (
     <>
       <JsonLd data={homeWebApplicationJsonLd(loc)} />
@@ -75,14 +60,11 @@ export default async function LocalizedHomePage({ params }: LocalizedPageProps) 
         locale={loc}
       />
 
-      {/* Primary tool discovery */}
-      <div id="tools" className="home-tools max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 scroll-mt-6">
-        <PolaroidLineCarousel tools={localizedTools} />
-      </div>
+      <HomeToolBoards locale={loc} />
 
       <HomeTasks locale={loc} />
 
-      <WorkflowShowcase />
+      <WorkflowShowcase locale={loc} />
 
       <WorkflowDestinations />
 

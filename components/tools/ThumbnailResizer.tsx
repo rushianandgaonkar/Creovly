@@ -235,7 +235,7 @@ export default function ThumbnailResizer() {
           </div>
 
           {selected && (
-            <div className="flex items-center justify-between p-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] text-xs font-mono">
+            <div className="flex items-center justify-between p-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] text-sm tabular-nums">
               <span className="truncate max-w-[200px] text-[var(--text-ink)] font-medium">
                 {selected.file.name}
               </span>
@@ -307,7 +307,7 @@ export default function ThumbnailResizer() {
 
             {options.fit === 'cover' ? (
               <div className="space-y-3 p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)]">
-                <span className="text-xs font-mono font-medium text-[var(--text-ink)]">
+                <span className="text-sm tabular-nums font-medium text-[var(--text-ink)]">
                   {t.resizer.framingHeading}
                 </span>
                 <Slider
@@ -510,7 +510,7 @@ export default function ThumbnailResizer() {
                     '-compressed.',
                     `-${result.width}x${result.height}.`
                   )}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)] px-4 py-3 text-sm font-semibold hover:opacity-90 transition-opacity focus-ring shadow-[var(--shadow-whisper)]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] text-[var(--brand-on-primary)] px-4 py-3 text-sm font-semibold hover:opacity-90 transition-opacity focus-ring"
                 >
                   <svg
                     className="w-4 h-4"

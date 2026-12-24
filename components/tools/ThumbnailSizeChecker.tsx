@@ -157,7 +157,7 @@ export default function ThumbnailSizeChecker() {
                 onClick={() => setMode(value)}
                 className={`rounded-full px-4 py-1.5 text-sm font-medium transition duration-150 active:scale-[0.97] focus-ring ${
                   mode === value
-                    ? 'bg-[var(--bg-canvas-elevated)] text-[var(--text-ink)] shadow-[var(--shadow-whisper)]'
+                    ? 'bg-[var(--bg-canvas-elevated)] text-[var(--text-ink)]'
                     : 'text-[var(--text-body)] hover:text-[var(--text-ink)]'
                 }`}
               >
@@ -274,7 +274,7 @@ function SpecList({ rows }: { rows: [string, string][] }) {
       {rows.map(([term, value]) => (
         <div key={term} className="flex items-baseline justify-between gap-4 py-2">
           <dt className="text-sm text-[var(--text-muted)]">{term}</dt>
-          <dd className="font-mono text-sm text-[var(--text-ink)] text-right">{value}</dd>
+          <dd className="tabular-nums text-sm text-[var(--text-ink)] text-right">{value}</dd>
         </div>
       ))}
     </dl>

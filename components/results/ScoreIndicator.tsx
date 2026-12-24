@@ -31,21 +31,21 @@ export const ScoreIndicator: React.FC<ScoreIndicatorProps> = ({
       className={`p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] flex items-center justify-between gap-4 ${className}`}
     >
       <div>
-        <span className="text-xs font-mono text-[var(--text-muted)] select-none">
+        <span className="text-sm tabular-nums text-[var(--text-muted)] select-none">
           {label}
         </span>
         <div className="mt-1 flex items-baseline gap-2">
           <span className="text-xs font-semibold text-[var(--text-ink)]">
             {statusText}
           </span>
-          <span className="text-[11px] text-[var(--text-muted)]">
+          <span className="text-xs text-[var(--text-muted)]">
             ({clamped}/100)
           </span>
         </div>
       </div>
 
       <div
-        className={`w-12 h-12 rounded-full border-2 flex items-center justify-center font-mono font-bold text-base tabular-nums ${colorClass}`}
+        className={`w-12 h-12 rounded-full border-2 flex items-center justify-center tabular-nums font-bold text-base tabular-nums ${colorClass}`}
       >
         {clamped}
       </div>

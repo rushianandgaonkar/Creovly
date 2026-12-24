@@ -44,7 +44,7 @@ export const ResultSummaryPanel: React.FC<ResultSummaryPanelProps> = ({
 
   return (
     <div
-      className={`${embedded ? 'min-w-0' : 'rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] p-5 md:p-6 shadow-[var(--shadow-whisper)]'} ${className}`}
+      className={`${embedded ? 'min-w-0' : 'rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] p-5 md:p-6'} ${className}`}
     >
       {/* Panel Header */}
       <div className="flex flex-wrap items-center justify-between pb-4 border-b border-[var(--border-hairline-subtle)] gap-2">
@@ -53,7 +53,7 @@ export const ResultSummaryPanel: React.FC<ResultSummaryPanelProps> = ({
             {title}
           </h3>
           {badge && (
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--bg-canvas-subtle)] text-[var(--text-muted)] border border-[var(--border-hairline)]">
+            <span className="text-sm tabular-nums px-2 py-0.5 rounded bg-[var(--bg-canvas-subtle)] text-[var(--text-muted)] border border-[var(--border-hairline)]">
               {badge}
             </span>
           )}

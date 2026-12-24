@@ -196,7 +196,7 @@ export default function ChannelNameGenerator({}: ChannelNameGeneratorProps) {
                 {cn.aiBadge}
               </span>
             </div>
-            <span className="text-[10px] font-mono text-[var(--text-muted)]">
+            <span className="text-sm tabular-nums text-[var(--text-muted)]">
               Zero Login
             </span>
           </div>
@@ -219,7 +219,7 @@ export default function ChannelNameGenerator({}: ChannelNameGeneratorProps) {
             />
             {/* Quick Inspiration Chips */}
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="text-[11px] font-mono text-[var(--text-muted)] mr-1">
+              <span className="text-sm tabular-nums text-[var(--text-muted)] mr-1">
                 Quick ideas:
               </span>
               {sampleKeywords.map((sample) => (
@@ -240,7 +240,7 @@ export default function ChannelNameGenerator({}: ChannelNameGeneratorProps) {
 
           {/* Niche Categories */}
           <div className="space-y-2.5">
-            <label className="block text-xs font-semibold text-[var(--text-muted)] font-mono">
+            <label className="block text-xs font-semibold text-[var(--text-muted)] tabular-nums">
               {cn.nicheHeading}
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -256,7 +256,7 @@ export default function ChannelNameGenerator({}: ChannelNameGeneratorProps) {
                     }}
                     className={`text-left px-3 py-2 rounded-xl text-xs font-medium border transition ${
                       isSelected
-                        ? 'border-indigo-500 bg-indigo-500/15 text-[var(--text-ink)] shadow-sm'
+                        ? 'border-indigo-500 bg-indigo-500/15 text-[var(--text-ink)]'
                         : 'border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] text-[var(--text-muted)] hover:text-[var(--text-ink)] hover:border-[var(--border-subtle)]'
                     }`}
                   >
@@ -269,7 +269,7 @@ export default function ChannelNameGenerator({}: ChannelNameGeneratorProps) {
 
           {/* Style Archetypes */}
           <div className="space-y-2.5">
-            <label className="block text-xs font-semibold text-[var(--text-muted)] font-mono">
+            <label className="block text-xs font-semibold text-[var(--text-muted)] tabular-nums">
               {cn.styleHeading}
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -282,14 +282,14 @@ export default function ChannelNameGenerator({}: ChannelNameGeneratorProps) {
                     onClick={() => setStyle(s.id)}
                     className={`text-left p-3 rounded-xl border transition ${
                       isSelected
-                        ? 'border-indigo-500 bg-indigo-500/15 text-[var(--text-ink)] shadow-sm'
+                        ? 'border-indigo-500 bg-indigo-500/15 text-[var(--text-ink)]'
                         : 'border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] text-[var(--text-muted)] hover:text-[var(--text-ink)] hover:border-[var(--border-subtle)]'
                     }`}
                   >
                     <div className="text-xs font-semibold text-[var(--text-ink)]">
                       {s.label}
                     </div>
-                    <div className="text-[11px] font-mono text-[var(--text-muted)] mt-0.5">
+                    <div className="text-sm tabular-nums text-[var(--text-muted)] mt-0.5">
                       {s.sub}
                     </div>
                   </button>
@@ -300,7 +300,7 @@ export default function ChannelNameGenerator({}: ChannelNameGeneratorProps) {
 
           {/* Length Filter */}
           <div className="space-y-2">
-            <label className="block text-xs font-semibold text-[var(--text-muted)] font-mono">
+            <label className="block text-xs font-semibold text-[var(--text-muted)] tabular-nums">
               {cn.lengthHeading}
             </label>
             <div className="flex flex-wrap gap-2">
@@ -398,7 +398,7 @@ export default function ChannelNameGenerator({}: ChannelNameGeneratorProps) {
               >
                 <span>★ {cn.favoritesHeading}</span>
                 {favorites.length > 0 && (
-                  <span className="w-4 h-4 rounded-full bg-indigo-500 text-white text-[10px] flex items-center justify-center font-mono">
+                  <span className="w-4 h-4 rounded-full bg-indigo-500 text-white text-xs flex items-center justify-center tabular-nums">
                     {favorites.length}
                   </span>
                 )}
@@ -417,7 +417,7 @@ export default function ChannelNameGenerator({}: ChannelNameGeneratorProps) {
           </div>
 
           {/* Subheading & Handle Tip */}
-          <div className="p-3 rounded-xl bg-zinc-950/40 border border-zinc-800/80 text-[11px] text-[var(--text-muted)] leading-relaxed flex items-start gap-2">
+          <div className="p-3 rounded-xl bg-zinc-950/40 border border-zinc-800/80 text-xs text-[var(--text-muted)] leading-relaxed flex items-start gap-2">
             <svg
               className="w-4 h-4 text-orange-400 shrink-0 mt-0.5"
               fill="none"
@@ -433,7 +433,7 @@ export default function ChannelNameGenerator({}: ChannelNameGeneratorProps) {
             </svg>
             <div>
               <p className="font-medium text-zinc-300">{cn.resultsSubheading}</p>
-              <p className="text-[10px] text-zinc-400 font-mono mt-0.5">{cn.handleCheckTip}</p>
+              <p className="text-xs text-zinc-400 tabular-nums mt-0.5">{cn.handleCheckTip}</p>
             </div>
           </div>
 
@@ -460,7 +460,7 @@ export default function ChannelNameGenerator({}: ChannelNameGeneratorProps) {
                           <span className="font-bold text-sm text-[var(--text-ink)] truncate tracking-tight">
                             {item.name}
                           </span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 shrink-0">
+                          <span className="text-sm tabular-nums px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 shrink-0">
                             {item.charCount} chars
                           </span>
                         </div>
@@ -470,10 +470,10 @@ export default function ChannelNameGenerator({}: ChannelNameGeneratorProps) {
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Check handle on YouTube"
-                            className="text-xs font-mono text-zinc-400 hover:text-orange-400 flex items-center gap-1 transition-colors"
+                            className="text-sm tabular-nums text-zinc-400 hover:text-orange-400 flex items-center gap-1 transition-colors"
                           >
                             <span>{item.handle}</span>
-                            <span className="text-[10px] opacity-60">↗</span>
+                            <span className="text-xs opacity-60">↗</span>
                           </a>
                         </div>
                       </div>
@@ -539,7 +539,7 @@ export default function ChannelNameGenerator({}: ChannelNameGeneratorProps) {
                             <span className="font-bold text-sm text-[var(--text-ink)] truncate tracking-tight">
                               {item.name}
                             </span>
-                            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 shrink-0">
+                            <span className="text-sm tabular-nums px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 shrink-0">
                               {item.charCount} chars
                             </span>
                           </div>
@@ -548,10 +548,10 @@ export default function ChannelNameGenerator({}: ChannelNameGeneratorProps) {
                               href={handleUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-xs font-mono text-zinc-400 hover:text-orange-400 flex items-center gap-1 transition-colors"
+                              className="text-sm tabular-nums text-zinc-400 hover:text-orange-400 flex items-center gap-1 transition-colors"
                             >
                               <span>{item.handle}</span>
-                              <span className="text-[10px] opacity-60">↗</span>
+                              <span className="text-xs opacity-60">↗</span>
                             </a>
                           </div>
                         </div>

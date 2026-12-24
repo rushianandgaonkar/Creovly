@@ -1,7 +1,6 @@
 import { createPageMetadata } from '@/lib/metadata';
-import PolaroidLineCarousel from '@/components/ui/polaroid-line-carousel';
+import HomeToolBoards from '@/components/home/HomeToolBoards';
 import CreatorHero from '@/components/home/CreatorHero';
-import { toolRegistry } from '@/config/site';
 import WorkflowShowcase from '@/components/home/WorkflowShowcase';
 import WorkflowDestinations from '@/components/home/WorkflowDestinations';
 import { HomeTasks, HomeTrust } from '@/components/home/HomeTasksAndTrust';
@@ -22,10 +21,7 @@ export default function HomePage() {
       <JsonLd data={homeWebApplicationJsonLd()} />
       <CreatorHero />
 
-      {/* Primary tool discovery */}
-      <div id="tools" className="home-tools max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 scroll-mt-6">
-        <PolaroidLineCarousel tools={toolRegistry.filter(tool => tool.status === 'available')} />
-      </div>
+      <HomeToolBoards />
 
       <HomeTasks />
 

@@ -169,25 +169,25 @@ export default function PublishStudio() {
   }
 
   return <div className="space-y-6">
-    <PageHero className="mb-8">
-      <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">{t.studio.hero.heading}</h1>
-      <p className="mt-3 text-sm sm:text-base text-[var(--text-body)] leading-relaxed">{t.studio.hero.subheading}</p>
-      <p className="mt-3 text-xs text-[var(--text-body)]">{t.studio.hero.footnote}</p>
+    <PageHero>
+      <h1 className="t-page">{t.studio.hero.heading}</h1>
+      <p className="mt-3 max-w-[66ch] text-base text-[var(--text-body)] sm:text-lg">{t.studio.hero.subheading}</p>
+      <p className="mt-3 max-w-[66ch] text-base text-[var(--text-body)]">{t.studio.hero.footnote}</p>
     </PageHero>
 
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <p className="text-xs text-[var(--text-body)]">{t.studio.toolbar.oneLocalProject}<span className="mx-2 inline-block h-3 w-px align-middle bg-[var(--border-hairline-strong)]" aria-hidden="true" />{dirty ? t.studio.toolbar.unsavedChanges : t.studio.toolbar.saveExplicitly}</p>
+      <p className="text-sm text-[var(--text-body)]">{t.studio.toolbar.oneLocalProject}<span className="mx-2 inline-block h-3 w-px align-middle bg-[var(--border-hairline-strong)]" aria-hidden="true" />{dirty ? t.studio.toolbar.unsavedChanges : t.studio.toolbar.saveExplicitly}</p>
       <div className="flex flex-wrap items-center gap-2">
         <Button variant="ghost" size="sm" onClick={newProject}>{t.studio.toolbar.buttonNew}</Button>
         <Button variant="outline" size="sm" disabled={!hasSaved || !!busy} onClick={loadDraft}>{t.studio.toolbar.buttonLoadDraft}</Button>
         <Button variant="outline" size="sm" disabled={!!busy} onClick={saveDraft}>
           <span>{t.studio.exportSection.buttonSaveDraft}</span>
-          <kbd className="ml-1 text-[10px] font-mono opacity-60">Ctrl+S</kbd>
+          <kbd className="ml-1 text-sm font-mono opacity-60">Ctrl+S</kbd>
         </Button>
       </div>
     </div>
     <div ref={errorRef} tabIndex={-1} className="focus-ring rounded">{error && <Alert variant="error" title={t.studio.toolbar.reviewProject}>{error}</Alert>}</div>
-    <p role="status" aria-live="polite" className="text-xs text-[var(--text-body)]">{busy || message}</p>
+    <p role="status" aria-live="polite" className="text-sm text-[var(--text-body)]">{busy || message}</p>
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
       <div className="space-y-6 min-w-0">
         <StudioSection title={t.studio.sections.titleDesc}>
@@ -199,34 +199,34 @@ export default function PublishStudio() {
             </div>
             <Input id="studio-channel" label={t.studio.metadata.channelLabel} maxLength={100} value={draft.channel} onChange={event => change({ channel: event.target.value })} placeholder={t.studio.metadata.channelPlaceholder} />
             <Textarea id="studio-title" label={t.studio.titleSection.titleLabel} rows={2} maxLength={2000} value={draft.title} onChange={event => change({ title: event.target.value })} placeholder={t.studio.titleSection.titlePlaceholder} />
-            <p className="text-xs font-medium" style={{ color: draft.title.length ? `var(--state-${titleTone}-text)` : 'var(--text-body)' }}>{draft.title.length} / 100 · {titleRemaining < 0 ? t.studio.metadata.titleOverLimit.replace('{count}', String(-titleRemaining)) : titleRemaining === 0 ? t.studio.metadata.titleAtLimit : t.studio.metadata.titleRemaining.replace('{count}', String(titleRemaining))}</p>
+            <p className="text-sm font-medium" style={{ color: draft.title.length ? `var(--state-${titleTone}-text)` : 'var(--text-body)' }}>{draft.title.length} / 100 · {titleRemaining < 0 ? t.studio.metadata.titleOverLimit.replace('{count}', String(-titleRemaining)) : titleRemaining === 0 ? t.studio.metadata.titleAtLimit : t.studio.metadata.titleRemaining.replace('{count}', String(titleRemaining))}</p>
             <Input id="studio-keyword" label={t.studio.titleSection.keywordLabel} maxLength={100} value={draft.keyword} onChange={event => change({ keyword: event.target.value })} placeholder={t.studio.titleSection.keywordPlaceholder} />
             <Textarea id="studio-description" label={t.studio.titleSection.descLabel} rows={5} maxLength={10000} value={draft.description} onChange={event => change({ description: event.target.value })} placeholder={t.studio.titleSection.descPlaceholder} />
-            <p className="text-xs" style={{ color: draft.description.length > 5000 ? 'var(--state-error-text)' : 'var(--text-body)' }}>{draft.description.length} / 5,000{draft.description.length > 5000 ? ` · ${t.studio.metadata.descOverLimit.replace('{count}', String(draft.description.length - 5000))}` : ''}. {t.studio.metadata.descSpacesNote}</p>
+            <p className="text-sm" style={{ color: draft.description.length > 5000 ? 'var(--state-error-text)' : 'var(--text-body)' }}>{draft.description.length} / 5,000{draft.description.length > 5000 ? ` · ${t.studio.metadata.descOverLimit.replace('{count}', String(draft.description.length - 5000))}` : ''}. {t.studio.metadata.descSpacesNote}</p>
           </fieldset>
-          {titleAnalysis && <details className="rounded-lg border border-[var(--border-hairline)] p-3"><summary className="text-xs font-medium cursor-pointer focus-ring">{t.studio.metadata.titleFeedbackSummary}</summary><ul className="mt-3 list-disc pl-4 text-xs text-[var(--text-body)] space-y-2">{titleAnalysis.notes.map(note => <li key={note}>{note}</li>)}</ul></details>}
+          {titleAnalysis && <details className="rounded-lg border border-[var(--border-hairline)] p-3"><summary className="text-sm font-medium cursor-pointer focus-ring">{t.studio.metadata.titleFeedbackSummary}</summary><ul className="mt-3 list-disc pl-4 text-sm text-[var(--text-body)] space-y-2">{titleAnalysis.notes.map(note => <li key={note}>{note}</li>)}</ul></details>}
         </StudioSection>
         <StudioSection title={draft.kind === 'video' ? t.studio.sections.packaging : t.studio.sections.packagingShorts}>
           <DropZone key={fileKey} id="studio-image" label={draft.kind === 'video' ? t.studio.packagingSection.dropzoneLabel : t.studio.packagingSection.dropzoneShortsLabel} maxSizeMB={20} privacyNote={t.studio.packagingSection.privacyBadge} disabled={!!busy} onFileSelect={selectFile} onError={setError} />
-          {source && <p className="text-xs text-[var(--text-body)] break-all">Source: {source.file.name} · {source.width} × {source.height} · {formatBytes(source.file.size)}</p>}
+          {source && <p className="text-sm text-[var(--text-body)] break-all">Source: {source.file.name} · {source.width} × {source.height} · {formatBytes(source.file.size)}</p>}
           <fieldset disabled={!!busy} className="grid sm:grid-cols-2 gap-4 min-w-0">
             <legend className="sr-only">Image preparation settings</legend>
             <Select id="studio-fit" label={t.studio.packagingSection.framingLabel} value={draft.fit} onChange={event => change({ fit: event.target.value as StudioDraft['fit'] }, true)} options={[{ value: 'contain', label: t.studio.packagingSection.fitContain }, { value: 'cover', label: t.studio.packagingSection.fitCover }]} />
           </fieldset>
-          <p className="text-xs text-[var(--text-body)]">{t.studio.packagingSection.prepareHelp.replace('{dimensions}', draft.kind === 'video' ? '1280 × 720' : '1080 × 1920')} <LocalizedLink href="/tools/youtube-thumbnail-resizer" className="underline focus-ring text-[var(--brand-accent-deep)]">resizer</LocalizedLink>.</p>
+          <p className="text-sm text-[var(--text-body)]">{t.studio.packagingSection.prepareHelp.replace('{dimensions}', draft.kind === 'video' ? '1280 × 720' : '1080 × 1920')} <LocalizedLink href="/tools/youtube-thumbnail-resizer" className="underline focus-ring text-[var(--brand-accent-deep)]">resizer</LocalizedLink>.</p>
           <div className="flex flex-wrap gap-2">
             <Button disabled={!source || !!busy} onClick={prepare}>{t.studio.packagingSection.buttonCompress}</Button>
             {asset && <Button variant="outline" disabled={!!busy} onClick={() => { clearAsset(); setDraft(prev => ({ ...prev, confirmations: {} })); setDirty(true); setMessage('Project image removed.'); }}>{t.studio.packagingSection.buttonRemoveImage}</Button>}
             {prepared && <Button variant="ghost" disabled={!!busy} onClick={() => { setPrepared(undefined); setDraft(prev => ({ ...prev, confirmations: {} })); setDirty(true); setMessage('Using the original image again.'); }}>{t.studio.packagingSection.buttonUseOriginal}</Button>}
           </div>
           {draft.kind === 'shorts' && <>
-            <details className="rounded-lg border border-[var(--border-hairline)] p-3"><summary className="text-xs font-medium cursor-pointer focus-ring">{t.studio.packagingSection.presetShorts}</summary>
+            <details className="rounded-lg border border-[var(--border-hairline)] p-3"><summary className="text-sm font-medium cursor-pointer focus-ring">{t.studio.packagingSection.presetShorts}</summary>
               <fieldset disabled={!!busy} className="space-y-4 mt-4 min-w-0"><legend className="sr-only">Manual Shorts guide settings</legend>
                 {(['top', 'bottom', 'left', 'right'] as const).map(side => <Slider key={side} id={`studio-margin-${side}`} label={`${side[0].toUpperCase() + side.slice(1)} margin`} min={0} max={45} value={draft.margins[side]} unit="%" onChange={value => change({ margins: { ...draft.margins, [side]: value } })} />)}
                 {(['x', 'y', 'width', 'height'] as const).map(axis => <Slider key={axis} id={`studio-box-${axis}`} label={`Content box ${axis}`} min={axis === 'width' || axis === 'height' ? 1 : 0} max={100} value={draft.box[axis]} unit="%" onChange={value => change({ box: { ...draft.box, [axis]: value } })} />)}
               </fieldset>
             </details>
-            <p className="text-xs text-[var(--text-body)]">Planning margins are adjustable examples, not official safe zones. Place the box around important content yourself. The package includes a separately annotated PNG guide, not a video.</p>
+            <p className="text-sm text-[var(--text-body)]">Planning margins are adjustable examples, not official safe zones. Place the box around important content yourself. The package includes a separately annotated PNG guide, not a video.</p>
           </>}
         </StudioSection>
       </div>
@@ -234,7 +234,7 @@ export default function PublishStudio() {
         <StudioSection title={t.studio.sections.preview}>
           {draft.kind === 'video' && (
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3 mb-4">
-              <span className="text-xs font-medium text-[var(--text-muted)]">
+              <span className="text-sm font-medium text-[var(--text-muted)]">
                 {t.studio.previewSection.simulatedView}
               </span>
               <Tabs
@@ -245,13 +245,13 @@ export default function PublishStudio() {
                 <TabsList className="h-7 max-w-full p-0.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)]">
                   <TabsTrigger
                     value="mobile"
-                    className="min-w-0 px-2.5 py-1 text-xs font-medium rounded-md data-[state=active]:bg-[var(--bg-canvas-elevated)] data-[state=active]:text-[var(--text-ink)] data-[state=active]:shadow-xs"
+                    className="min-w-0 px-2.5 py-1 text-sm font-medium rounded-md data-[state=active]:bg-[var(--bg-canvas-elevated)] data-[state=active]:text-[var(--text-ink)] data-[state=active]:shadow-xs"
                   >
                     <Smartphone className="size-3.5 shrink-0" aria-hidden="true" /><span className="truncate">{t.studio.tabs.mobilePreview}</span>
                   </TabsTrigger>
                   <TabsTrigger
                     value="desktop"
-                    className="min-w-0 px-2.5 py-1 text-xs font-medium rounded-md data-[state=active]:bg-[var(--bg-canvas-elevated)] data-[state=active]:text-[var(--text-ink)] data-[state=active]:shadow-xs"
+                    className="min-w-0 px-2.5 py-1 text-sm font-medium rounded-md data-[state=active]:bg-[var(--bg-canvas-elevated)] data-[state=active]:text-[var(--text-ink)] data-[state=active]:shadow-xs"
                   >
                     <Monitor className="size-3.5 shrink-0" aria-hidden="true" /><span className="truncate">{t.studio.tabs.desktopPreview}</span>
                   </TabsTrigger>
@@ -264,25 +264,25 @@ export default function PublishStudio() {
             /* Desktop Search Layout Preview */
             <div className="space-y-3 p-3.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)]">
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-start">
-                <div className="sm:col-span-5 relative aspect-video rounded-lg overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] shadow-inner">
+                <div className="sm:col-span-5 relative aspect-video rounded-lg overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)]">
                   {imageUrl ? (
                     <Image unoptimized src={imageUrl} alt="Current project thumbnail" fill sizes="300px" style={{ objectFit: 'contain' }} />
                   ) : (
-                    <div className="absolute inset-0 flex items-center justify-center text-xs text-[var(--text-muted)]">
+                    <div className="absolute inset-0 flex items-center justify-center text-sm text-[var(--text-muted)]">
                       {t.studio.previewSection.thumbnailPlaceholder}
                     </div>
                   )}
                 </div>
                 <div className="sm:col-span-7 space-y-1.5 min-w-0">
-                  <h4 className="text-xs sm:text-sm font-bold text-[var(--text-ink)] line-clamp-2 leading-snug">
+                  <h4 className="text-sm sm:text-sm font-bold text-[var(--text-ink)] line-clamp-2 leading-snug">
                     {draft.title || t.studio.previewSection.titlePlaceholder}
                   </h4>
-                  <p className="text-[11px] text-[var(--text-muted)] flex items-center gap-1.5">
+                  <p className="text-sm text-[var(--text-muted)] flex items-center gap-1.5">
                     <span className="font-semibold text-[var(--text-body)]">{draft.channel || t.studio.previewSection.channelDefault}</span>
                     <span aria-hidden="true">·</span>
                     <span>{t.studio.previewSection.viewsDefault}</span>
                   </p>
-                  <p className="text-[11px] text-[var(--text-body)] line-clamp-2 leading-relaxed">
+                  <p className="text-sm text-[var(--text-body)] line-clamp-2 leading-relaxed">
                     {draft.description || t.studio.previewSection.descPlaceholder}
                   </p>
                 </div>
@@ -310,11 +310,11 @@ export default function PublishStudio() {
                 <p className="text-sm font-semibold line-clamp-2 break-words text-[var(--text-ink)] leading-snug">
                   {draft.title || t.studio.previewSection.titlePlaceholder}
                 </p>
-                <p className="text-xs text-[var(--text-body)] break-words">
+                <p className="text-sm text-[var(--text-body)] break-words">
                   {draft.channel || t.studio.previewSection.channelDefault} • {t.studio.previewSection.viewsDefault}
                 </p>
                 {draft.title.length > 50 && draft.kind === 'video' && (
-                  <p className="text-[10px] text-amber-600 dark:text-amber-400 font-medium">
+                  <p className="text-sm text-amber-600 dark:text-amber-400 font-medium">
                     {t.studio.previewSection.mobileTruncationWarning.replace('{count}', String(draft.title.length))}
                   </p>
                 )}
@@ -323,12 +323,12 @@ export default function PublishStudio() {
           )}
 
           {asset && <MetricCard label={prepared ? t.studio.previewSection.preparedMetric : t.studio.previewSection.originalMetric} value={formatBytes(asset.file.size)} subtext={`${asset.width} × ${asset.height} · ${formatLabel(asset.format)}`} />}
-          {asset && imageUrl && <a href={imageUrl} download={`${draft.kind === 'video' ? 'thumbnail' : 'shorts-frame'}.${asset.format === 'image/jpeg' ? 'jpg' : asset.format.split('/')[1]}`} className="inline-flex text-xs font-medium underline text-[var(--brand-accent-deep)] focus-ring rounded">{t.studio.previewSection.downloadImageLink}</a>}
+          {asset && imageUrl && <a href={imageUrl} download={`${draft.kind === 'video' ? 'thumbnail' : 'shorts-frame'}.${asset.format === 'image/jpeg' ? 'jpg' : asset.format.split('/')[1]}`} className="inline-flex text-sm font-medium underline text-[var(--brand-accent-deep)] focus-ring rounded">{t.studio.previewSection.downloadImageLink}</a>}
         </StudioSection>
         <StudioSection title={t.studio.sections.checks}>
           {/* Visual Readiness Progress Meter */}
           <div className="space-y-2 p-3.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)]">
-            <div className="flex items-center justify-between text-xs font-mono">
+            <div className="flex items-center justify-between text-sm font-mono">
               <span className="font-semibold text-[var(--text-ink)]">{t.studio.checksSection.heading}</span>
               <span className={completed === checks.length ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-[var(--brand-accent-deep)] font-bold'}>
                 {t.studio.checksSection.scoreLabel.replace('{completed}', String(completed)).replace('{total}', String(checks.length))} ({Math.round((completed / checks.length) * 100)}%)
@@ -337,12 +337,12 @@ export default function PublishStudio() {
             <div className="h-2 w-full rounded-full bg-[var(--bg-canvas-inset)] overflow-hidden">
               <div
                 className={`h-full ${
-                  completed === checks.length ? 'bg-emerald-500' : 'bg-[var(--brand-accent)]'
+                  completed === checks.length ? 'bg-emerald-500' : 'bg-[var(--brand-primary)]'
                 }`}
                 style={{ width: `${(completed / checks.length) * 100}%` }}
               />
             </div>
-            <p className="text-[11px] text-[var(--text-muted)]">
+            <p className="text-sm text-[var(--text-muted)]">
               {completed === checks.length
                 ? t.studio.checksSection.allCompleted
                 : t.studio.checksSection.needsCompletion}
@@ -352,7 +352,7 @@ export default function PublishStudio() {
           <ul className="space-y-3 pt-2">{checks.filter(check => check.source === 'automatic').map(check => {
             const localizedLabel = check.id === 'title' ? t.studio.checksSection.checkTitle : check.id === 'asset' ? t.studio.checksSection.checkImage : check.id === 'image-size' ? t.studio.checksSection.checkSize : check.id === 'guide' ? t.studio.checksSection.checkSafeZone : check.label;
             return (
-              <li key={check.id} className="text-xs">
+              <li key={check.id} className="text-sm">
                 <div className="font-medium" style={{ color: check.passed ? 'var(--state-success-text)' : 'var(--state-warning-text)' }}>
                   {check.passed ? '✓' : '○'} {localizedLabel} · {check.passed ? t.studio.checksSection.statusChecked : t.studio.checksSection.statusReview}
                 </div>
@@ -360,7 +360,7 @@ export default function PublishStudio() {
               </li>
             );
           })}</ul>
-          <fieldset disabled={!!busy} className="space-y-3 border-t border-[var(--border-hairline)] pt-4"><legend className="text-xs font-semibold px-1">{t.studio.checksSection.confirmationsHeading}</legend>
+          <fieldset disabled={!!busy} className="space-y-3 border-t border-[var(--border-hairline)] pt-4"><legend className="text-sm font-semibold px-1">{t.studio.checksSection.confirmationsHeading}</legend>
             {studioConfirmations.map(item => {
               const confirmMap: Record<string, string> = {
                 accuracy: t.studio.checksSection.confirmAccuracy,
@@ -371,24 +371,24 @@ export default function PublishStudio() {
               };
               const label = confirmMap[item.id] || item.label;
               return (
-                <label key={item.id} className="flex gap-3 items-start text-xs leading-relaxed cursor-pointer">
+                <label key={item.id} className="flex gap-3 items-start text-sm leading-relaxed cursor-pointer">
                   <input type="checkbox" className="mt-0.5 accent-[var(--brand-accent)] focus-ring" checked={draft.confirmations[item.id] === true} onChange={event => { setDraft(prev => ({ ...prev, confirmations: { ...prev.confirmations, [item.id]: event.target.checked } })); setDirty(true); setMessage('Manual confirmation updated. Save draft to keep your text; confirmations must be reviewed after loading.'); }} />
                   <span>{label}</span>
                 </label>
               );
             })}
           </fieldset>
-          <p className="text-xs text-[var(--text-body)]">{t.studio.checksSection.confirmationsNote}</p>
+          <p className="text-sm text-[var(--text-body)]">{t.studio.checksSection.confirmationsNote}</p>
           <div className="flex flex-wrap gap-2">
             <Button disabled={!!busy || (!draft.title.trim() && !asset)} onClick={downloadPackage}>{t.studio.exportSection.buttonDownloadZip}</Button>
             <Button variant="outline" disabled={!!busy || !draft.title.trim()} onClick={copyMetadata}>{t.studio.exportSection.buttonCopyMetadata}</Button>
           </div>
-          <p className="text-xs text-[var(--text-body)]">{t.studio.exportSection.description}</p>
+          <p className="text-sm text-[var(--text-body)]">{t.studio.exportSection.description}</p>
         </StudioSection>
       </div>
     </div>
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-      <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] p-4 text-xs text-[var(--text-body)] space-y-2">
+      <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] p-4 text-sm text-[var(--text-body)] space-y-2">
         <h3 className="font-semibold text-[var(--text-ink)] flex items-center justify-between">
           <span>{t.studio.resources.storageTitle}</span>
         </h3>
@@ -402,7 +402,7 @@ export default function PublishStudio() {
         )}
       </div>
 
-      <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] p-4 text-xs text-[var(--text-body)] space-y-2">
+      <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] p-4 text-sm text-[var(--text-body)] space-y-2">
         <h3 className="font-semibold text-[var(--text-ink)] flex items-center justify-between">
           <span>{t.studio.resources.packageTitle}</span>
         </h3>
@@ -414,7 +414,7 @@ export default function PublishStudio() {
         </p>
       </div>
 
-      <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] p-4 text-xs text-[var(--text-body)] space-y-2">
+      <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] p-4 text-sm text-[var(--text-body)] space-y-2">
         <h3 className="font-semibold text-[var(--text-ink)] flex items-center justify-between">
           <span>{t.studio.resources.guidelinesTitle}</span>
         </h3>

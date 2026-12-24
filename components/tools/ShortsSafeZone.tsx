@@ -174,7 +174,7 @@ export default function ShortsSafeZone() {
           </div>
 
           {selected && (
-            <div className="flex items-center justify-between p-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] text-xs font-mono">
+            <div className="flex items-center justify-between p-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] text-sm tabular-nums">
               <span className="truncate max-w-[200px] text-[var(--text-ink)] font-medium">
                 {selected.file.name}
               </span>
@@ -192,7 +192,7 @@ export default function ShortsSafeZone() {
                 <span className="text-xs font-medium text-[var(--text-ink)]">
                   {t.shorts.marginPresetsHeading}
                 </span>
-                <span className="text-[10px] font-mono text-[var(--text-muted)]">
+                <span className="text-xs tabular-nums text-[var(--text-muted)]">
                   CLEARANCE
                 </span>
               </div>
@@ -205,7 +205,7 @@ export default function ShortsSafeZone() {
                       clear();
                       setMargins(preset.margins);
                     }}
-                    className="px-2.5 py-1.5 rounded-md text-[11px] font-mono border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] text-[var(--text-body)] hover:border-[var(--brand-accent)] hover:text-[var(--text-ink)] transition cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-md text-xs tabular-nums border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] text-[var(--text-body)] hover:border-[var(--brand-accent)] hover:text-[var(--text-ink)] transition cursor-pointer"
                   >
                     {preset.label}
                   </button>
@@ -284,7 +284,7 @@ export default function ShortsSafeZone() {
 
             {markContent && (
               <div className="space-y-4 p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)]">
-                <span className="text-xs font-mono font-medium text-[var(--text-ink)]">
+                <span className="text-sm tabular-nums font-medium text-[var(--text-ink)]">
                   {t.shorts.contentBoxHeading}
                 </span>
                 <Slider
@@ -354,7 +354,7 @@ export default function ShortsSafeZone() {
           {sourceUrl ? (
             <div className="space-y-4">
               <figure className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-mono">
+                <div className="flex items-center justify-between text-sm tabular-nums">
                   <span className="font-semibold text-[var(--text-ink)]">
                     9:16 Portrait Viewport
                   </span>
@@ -406,7 +406,7 @@ export default function ShortsSafeZone() {
                           boxShadow: '0 0 0 2000px rgba(220, 38, 38, 0.32)',
                         }}
                       />
-                      <span className="absolute top-3 left-3 text-[10px] font-mono bg-black/80 text-emerald-400 px-2 py-0.5 rounded border border-emerald-400/30 z-20">
+                      <span className="absolute top-3 left-3 text-xs tabular-nums bg-black/80 text-emerald-400 px-2 py-0.5 rounded border border-emerald-400/30 z-20">
                         SAFE ZONE
                       </span>
                     </>
@@ -476,7 +476,7 @@ export default function ShortsSafeZone() {
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="py-8 text-center text-xs text-[var(--text-muted)] font-mono">
+              <div className="py-8 text-center text-xs text-[var(--text-muted)] tabular-nums">
                 {t.shorts.resultsPrompt}
               </div>
               <div className="p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] space-y-2.5">
@@ -484,7 +484,7 @@ export default function ShortsSafeZone() {
                   <span className="text-xs font-semibold text-[var(--text-ink)]">
                     {tmpl.cardTitle}
                   </span>
-                  <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
+                  <span className="text-xs tabular-nums text-emerald-600 dark:text-emerald-400 font-semibold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
                     {tmpl.cardBadge}
                   </span>
                 </div>

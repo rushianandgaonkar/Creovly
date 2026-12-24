@@ -28,10 +28,10 @@ export const Select: React.FC<SelectProps> = ({
   return (
     <div className={`flex flex-col gap-1.5 w-full ${className}`}>
       <div className="flex items-center justify-between">
-        <label htmlFor={id} className="text-xs font-medium text-[var(--text-ink)] select-none">
+        <label htmlFor={id} className="text-sm font-semibold text-[var(--text-ink)] select-none">
           {label}
         </label>
-        {hint && <span className="text-[11px] text-[var(--text-muted)]">{hint}</span>}
+        {hint && <span className="text-xs text-[var(--text-muted)]">{hint}</span>}
       </div>
 
       <div className="relative">
@@ -41,7 +41,7 @@ export const Select: React.FC<SelectProps> = ({
           value={value}
           defaultValue={defaultValue}
           onChange={onChange}
-          className="h-9 w-full px-3 pr-8 rounded-md text-sm bg-[var(--bg-canvas-elevated)] text-[var(--text-ink)] border border-[var(--border-control)] focus-ring appearance-none cursor-pointer transition-colors"
+          className="h-11 w-full px-3 pr-8 rounded-lg text-base bg-[var(--bg-canvas-elevated)] text-[var(--text-ink)] border border-[var(--border-control)] focus-ring appearance-none cursor-pointer transition-colors"
           {...rest}
         >
           {options.map((opt) => (

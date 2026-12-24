@@ -1,8 +1,4 @@
-import type { SiteConfig, NavItem, ToolDefinition, ToolCategory, HeroTone } from '@/types';
-
-export const categoryHeroTones: Record<ToolCategory, HeroTone> = {
-  thumbnail: 'blue', title: 'violet', 'money-growth': 'teal', shorts: 'rose', publishing: 'indigo',
-};
+import type { SiteConfig, NavItem, ToolDefinition } from '@/types';
 
 export const siteConfig: SiteConfig = {
   name: 'Creovly',
@@ -19,10 +15,11 @@ export const siteConfig: SiteConfig = {
   ogImage: '/og-image.png',
 };
 
+/** Category order for the menu, footer, home panels and directory. `message` keys the localized label. */
 export const toolCategories = [
-  { id: 'thumbnail', label: 'Thumbnails & Shorts' },
-  { id: 'title', label: 'Titles' },
-  { id: 'money-growth', label: 'Money & Growth' },
+  { id: 'thumbnail', message: 'thumbnail' },
+  { id: 'title', message: 'title' },
+  { id: 'money-growth', message: 'moneyGrowth' },
 ] as const;
 
 // Homepage "What are you working on today?" groups: a short starting point per task, not the full directory.
@@ -35,76 +32,9 @@ export const homeTaskGroups = [
 ] as const;
 
 export const navItems: NavItem[] = [
-  { name: 'Tools', href: '/tools' },
-  { name: 'Publish Studio', href: '/studio' },
   { name: 'Checklist', href: '/checklist' },
-];
-
-export const secondaryNavItems: NavItem[] = [
-  { name: 'Publish Studio', href: '/studio' },
   { name: 'Creator Guides', href: '/guides' },
 ];
-
-export const footerNavigation = {
-  categories: [
-    {
-      title: 'Thumbnail Tools',
-      items: [
-        { name: 'Thumbnail Size Checker', href: '/tools/youtube-thumbnail-size' },
-        { name: 'YouTube Banner Size', href: '/tools/youtube-banner-size' },
-        { name: 'Profile Picture Resizer', href: '/tools/youtube-profile-picture-resizer' },
-        { name: 'Thumbnail Resizer', href: '/tools/youtube-thumbnail-resizer' },
-        { name: 'Shorts Safe Zone', href: '/tools/youtube-shorts-safe-zone' },
-        { name: 'Remove Background from Logo', href: '/tools/logo-background-remover' },
-        { name: 'Thumbnail Downloader', href: '/tools/youtube-thumbnail-downloader' },
-        { name: 'Banner Maker', href: '/tools/youtube-banner-maker' },
-        { name: 'Thumbnail Compressor', href: '/tools/youtube-thumbnail-compressor' },
-        { name: 'Thumbnail Tester & Preview', href: '/tools/youtube-thumbnail-tester' },
-      ],
-    },
-    {
-      title: 'Title Tools',
-      items: [
-        { name: 'Channel Name Generator', href: '/tools/youtube-channel-name-generator' },
-        { name: 'Best Time to Post', href: '/tools/best-time-to-post-on-youtube' },
-        { name: 'Tag Generator', href: '/tools/youtube-tag-generator' },
-        { name: 'Title Checker & Analyzer', href: '/tools/youtube-title-checker' },
-        { name: 'Chapters & Timestamp Generator', href: '/tools/youtube-timestamp-generator' },
-        { name: 'Hashtag Generator', href: '/tools/youtube-hashtag-generator' },
-        { name: 'Link Generator', href: '/tools/youtube-link-generator' },
-        { name: 'Description Generator', href: '/tools/youtube-description-generator' },
-        { name: 'Pre-Publish Checklist', href: '/checklist' },
-      ],
-    },
-    {
-      title: 'Money & Growth',
-      items: [
-        { name: 'Money Calculator', href: '/tools/youtube-revenue-calculator' },
-        { name: 'Watch Hours Calculator', href: '/tools/youtube-watch-hours-calculator' },
-        { name: 'RPM Calculator', href: '/tools/youtube-rpm-calculator' },
-        { name: 'Engagement Rate Calculator', href: '/tools/engagement-rate-calculator' },
-        { name: 'Monetization Calculator', href: '/tools/youtube-monetization-calculator' },
-        { name: 'CPM Calculator', href: '/tools/youtube-cpm-calculator' },
-      ],
-    },
-    {
-      title: 'Publishing Tools',
-      items: [
-        { name: 'Publish Studio', href: '/studio' },
-        { name: 'Pre-Publish Checklist', href: '/checklist' },
-        { name: 'Words to Minutes Calculator', href: '/tools/words-to-minutes-calculator' },
-        { name: 'Creator Guides', href: '/guides' },
-        { name: 'Pay per 1,000 Views Guide', href: '/guides/how-much-does-youtube-pay-per-1000-views' },
-      ],
-    },
-  ],
-  company: [
-    { name: 'About Creovly', href: '/about' },
-    { name: 'Contact Us', href: '/contact' },
-    { name: 'Privacy Policy', href: '/privacy' },
-    { name: 'Terms of Service', href: '/terms' },
-  ],
-};
 
 export const toolRegistry: ToolDefinition[] = [
   {
@@ -123,7 +53,6 @@ export const toolRegistry: ToolDefinition[] = [
   },
   {
     id: 'youtube-banner-size',
-    heroTone: 'blue',
     title: 'YouTube Banner Size Checker & Resizer',
     seoTitle: 'YouTube Banner Size (2560 × 1440): Checker & Template',
     slug: 'youtube-banner-size',
@@ -164,7 +93,6 @@ export const toolRegistry: ToolDefinition[] = [
   },
   {
     id: 'youtube-channel-name-generator',
-    heroTone: 'indigo',
     title: 'YouTube Channel Name Generator',
     seoTitle: 'Free YouTube Channel Name Generator',
     slug: 'youtube-channel-name-generator',
@@ -178,7 +106,6 @@ export const toolRegistry: ToolDefinition[] = [
   },
   {
     id: 'best-time-to-post-on-youtube',
-    heroTone: 'indigo',
     title: 'Best Time to Post on YouTube',
     seoTitle: 'Best Time to Post on YouTube: Planner',
     slug: 'best-time-to-post-on-youtube',
@@ -192,7 +119,6 @@ export const toolRegistry: ToolDefinition[] = [
   },
   {
     id: 'youtube-tag-generator',
-    heroTone: 'indigo',
     title: 'YouTube Tag Generator',
     seoTitle: 'Free YouTube Tag Generator (SEO & Clusters)',
     slug: 'youtube-tag-generator',
@@ -232,7 +158,6 @@ export const toolRegistry: ToolDefinition[] = [
   },
   {
     id: 'youtube-shorts-safe-zone',
-    heroTone: 'rose',
     title: 'YouTube Shorts Safe Zone Checker',
     seoTitle: 'YouTube Shorts Safe Zone Checker & Template',
     slug: 'youtube-shorts-safe-zone',
@@ -285,7 +210,6 @@ export const toolRegistry: ToolDefinition[] = [
   },
   {
     id: 'youtube-timestamp-generator',
-    heroTone: 'indigo',
     title: 'YouTube Chapters & Timestamp Generator',
     seoTitle: 'YouTube Timestamp Generator – Make & Check Chapters',
     slug: 'youtube-timestamp-generator',
@@ -406,7 +330,6 @@ export const toolRegistry: ToolDefinition[] = [
   },
   {
     id: 'youtube-link-generator',
-    heroTone: 'indigo',
     title: 'YouTube Link Generator',
     seoTitle: 'YouTube Timestamp Link & Subscribe Link Generator',
     slug: 'youtube-link-generator',
@@ -420,7 +343,6 @@ export const toolRegistry: ToolDefinition[] = [
   },
   {
     id: 'youtube-description-generator',
-    heroTone: 'indigo',
     title: 'YouTube Description Generator',
     seoTitle: 'Free YouTube Description Generator',
     slug: 'youtube-description-generator',
@@ -434,7 +356,6 @@ export const toolRegistry: ToolDefinition[] = [
   },
   {
     id: 'words-to-minutes-calculator',
-    heroTone: 'indigo',
     title: 'Words to Minutes Calculator',
     seoTitle: 'Words to Minutes Calculator – Script Length for Videos',
     slug: 'words-to-minutes-calculator',

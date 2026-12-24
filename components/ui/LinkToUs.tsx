@@ -50,93 +50,42 @@ export default function LinkToUs() {
   ];
 
   return (
-    <section id="media-kit" className="space-y-6 pt-4 scroll-mt-20" aria-labelledby="media-kit-heading">
-      <div className="space-y-2">
-        <h2 id="media-kit-heading" className="text-2xl font-bold tracking-tight text-[var(--text-ink)]">
-          Media Kit &amp; Brand Assets
-        </h2>
-        <p className="text-sm text-[var(--text-body)] max-w-2xl leading-relaxed">
-          Writing about Creovly, YouTube optimization, or creator tools? You are welcome to reference Creovly, link to our platform, and use our official brand marks. Below you will find vector logos, voluntary editorial linking snippets, and usage guidelines.
-        </p>
+    <section id="media-kit" className="doc-section scroll-mt-20" aria-labelledby="media-kit-heading">
+      <div className="doc-head">
+        <h2 id="media-kit-heading" className="t-section">Media Kit &amp; Brand Assets</h2>
       </div>
-
-      {/* Voluntary Attribution & Policy Notice */}
-      <div className="p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] space-y-1.5 text-xs text-[var(--text-body)]">
-        <div className="flex items-center gap-2 font-semibold text-[var(--text-ink)]">
-          <span>Voluntary &amp; Independent Attribution Notice</span>
+      <div className="doc-body">
+        <div className="doc-prose">
+          <p>Writing about Creovly, YouTube optimization, or creator tools? You are welcome to reference Creovly, link to our platform, and use our official brand marks. Below you will find vector logos, voluntary editorial linking snippets, and usage guidelines.</p>
+          <h3 className="t-title text-[var(--text-ink)]">Voluntary &amp; Independent Attribution Notice</h3>
+          <p>Linking to Creovly is completely optional and voluntary. Creovly never requires, requests, or solicits links, and we never participate in paid link placements, private link networks, or reciprocal link exchanges. Creators and publications are free to cite Creovly at their sole discretion.</p>
         </div>
-        <p className="leading-relaxed">
-          Linking to Creovly is completely optional and voluntary. Creovly never requires, requests, or solicits links, and we never participate in paid link placements, private link networks, or reciprocal link exchanges. Creators and publications are free to cite Creovly at their sole discretion.
-        </p>
-      </div>
 
-      {/* Official Brand Assets & Logo Showcase */}
-      <div className="p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-4">
-        <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-[var(--text-ink)] font-mono">
-            Official Logo &amp; Brand Mark
-          </h3>
-          <span className="text-[11px] font-mono text-[var(--text-muted)]">Vector &amp; High-Res</span>
-        </div>
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl border border-[var(--border-hairline-subtle)] bg-[var(--bg-canvas)]">
-          <div className="flex items-center gap-4">
-            <div className="p-3 rounded-lg bg-[var(--bg-canvas-elevated)] border border-[var(--border-hairline)] shadow-2xs">
-              <Wordmark size="md" />
-            </div>
-            <div>
-              <div className="text-xs font-semibold text-[var(--text-ink)]">Creovly Wordmark &amp; Aperture Mark</div>
-              <div className="text-[11px] font-mono text-[var(--text-muted)]">Vector SVG &bull; 512&times;512 PNG</div>
-            </div>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-y border-[var(--border-hairline)] py-6">
+          <div>
+            <h3 className="sr-only">Official Logo &amp; Brand Mark</h3>
+            <Wordmark size="md" />
+            <p className="mt-2 text-base text-[var(--text-body)]">Vector SVG and 512 × 512 PNG</p>
           </div>
-          <div className="flex items-center gap-2">
-            <a
-              href="/favicon.svg"
-              download="creovly-logo.svg"
-              className="text-xs font-mono font-medium px-3 py-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] hover:text-[var(--brand-accent-deep)] hover:border-[var(--brand-accent)] transition-colors focus-ring"
-            >
-              Download SVG
-            </a>
-            <a
-              href="/web-app-manifest-512x512.png"
-              download="creovly-mark-512x512.png"
-              className="text-xs font-mono font-medium px-3 py-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] hover:text-[var(--brand-accent-deep)] hover:border-[var(--brand-accent)] transition-colors focus-ring"
-            >
-              Download PNG
-            </a>
+          <div className="flex flex-wrap gap-2">
+            {[['/favicon.svg', 'creovly-logo.svg', 'Download SVG'], ['/web-app-manifest-512x512.png', 'creovly-mark-512x512.png', 'Download PNG']].map(([href, name, label]) => (
+              <a key={href} href={href} download={name} className="focus-ring inline-flex h-11 items-center rounded-lg border border-[var(--border-control)] px-4 text-sm font-semibold transition-colors hover:border-[var(--text-ink)] hover:bg-[var(--bg-canvas-subtle)]">{label}</a>
+            ))}
           </div>
         </div>
-      </div>
 
-      {/* Snippets List */}
-      <div className="space-y-4">
         {snippets.map((snippet) => (
-          <div
-            key={snippet.id}
-            className="p-5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h4 className="text-sm font-semibold text-[var(--text-ink)]">
-                  {snippet.title}
-                </h4>
-                <p className="text-xs text-[var(--text-muted)]">
-                  {snippet.description}
-                </p>
+          <div key={snippet.id} className="border-b border-[var(--border-hairline)] py-6">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="max-w-[56ch]">
+                <h3 className="text-lg font-bold">{snippet.title}</h3>
+                <p className="mt-1 text-base text-[var(--text-body)]">{snippet.description}</p>
               </div>
-              <Button
-                type="button"
-                variant={copiedKey === snippet.id ? 'primary' : 'outline'}
-                size="sm"
-                className="shrink-0 text-xs font-mono"
-                onClick={() => copyToClipboard(snippet.code, snippet.id)}
-              >
-                {copiedKey === snippet.id ? '✓ Copied to Clipboard' : 'Copy Snippet'}
+              <Button variant="outline" className="shrink-0" onClick={() => copyToClipboard(snippet.code, snippet.id)}>
+                {copiedKey === snippet.id ? 'Copied' : 'Copy snippet'}
               </Button>
             </div>
-
-            <pre className="p-3 rounded-lg bg-[var(--bg-canvas-subtle)] border border-[var(--border-hairline-subtle)] text-[11px] font-mono text-[var(--text-ink)] overflow-x-auto whitespace-pre-wrap break-all select-all">
-              <code>{snippet.code}</code>
-            </pre>
+            <pre className="mt-4 overflow-x-auto rounded-lg bg-[var(--bg-canvas-subtle)] p-4 font-mono text-sm break-all whitespace-pre-wrap select-all"><code>{snippet.code}</code></pre>
           </div>
         ))}
       </div>

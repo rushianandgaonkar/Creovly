@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { HeroTone } from '@/types';
 
-/** Paper page hero; `tone` colors the small category tab (see `.page-hero` in globals.css). */
-export default function PageHero({ children, tone = 'indigo', className = '' }: { children: ReactNode; tone?: HeroTone; className?: string }) {
-  return <div data-hero-tone={tone} className={`page-hero ${className}`}>{children}</div>;
+/** Page header on a flat category field; `tone` is the category it belongs to. */
+export default function PageHero({ children, tone = 'publishing', className = '' }: { children: ReactNode; tone?: HeroTone; className?: string }) {
+  return <div data-cat={tone} className={`page-hero cat-field ${className}`}>{children}</div>;
 }

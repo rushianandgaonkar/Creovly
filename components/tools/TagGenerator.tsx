@@ -247,7 +247,7 @@ export default function TagGenerator({}: TagGeneratorProps) {
 
           {/* Quick Idea / Inspiration Pills */}
           <div className="space-y-1.5">
-            <span className="text-[11px] font-mono text-[var(--text-muted)]">Quick examples:</span>
+            <span className="text-sm tabular-nums text-[var(--text-muted)]">Quick examples:</span>
             <div className="flex flex-wrap gap-1.5">
               {EXAMPLE_TOPICS.map((topic) => (
                 <button
@@ -257,7 +257,7 @@ export default function TagGenerator({}: TagGeneratorProps) {
                     setInputTopic(topic);
                     handleGenerate(topic);
                   }}
-                  className={`text-[11px] px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
+                  className={`text-xs px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
                     inputTopic === topic
                       ? 'border-[var(--brand-accent)] bg-[var(--brand-accent-soft)] text-[var(--brand-accent-deep)] font-semibold'
                       : 'bg-[var(--bg-canvas-elevated)] text-[var(--text-muted)] border-[var(--border-hairline)] hover:text-[var(--text-ink)] hover:border-[var(--border-hairline-strong)]'
@@ -285,7 +285,7 @@ export default function TagGenerator({}: TagGeneratorProps) {
                   }}
                   className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border text-left transition cursor-pointer ${
                     niche === item.id
-                      ? 'border-[var(--brand-accent)] bg-[var(--brand-accent-soft)] text-[var(--brand-accent-deep)] font-semibold shadow-xs'
+                      ? 'border-[var(--brand-accent)] bg-[var(--brand-accent-soft)] text-[var(--brand-accent-deep)] font-semibold'
                       : 'bg-[var(--bg-canvas-elevated)] text-[var(--text-muted)] border-[var(--border-hairline)] hover:border-[var(--border-hairline-strong)] hover:text-[var(--text-ink)]'
                   }`}
                 >
@@ -307,7 +307,7 @@ export default function TagGenerator({}: TagGeneratorProps) {
 
           {/* Add Custom Tag Form */}
           <form onSubmit={handleAddCustomTag} className="pt-4 border-t border-[var(--border-hairline)] space-y-2">
-            <label htmlFor={customInputId} className="block text-[11px] font-mono text-[var(--text-muted)]">
+            <label htmlFor={customInputId} className="block text-sm tabular-nums text-[var(--text-muted)]">
               {tg.customTagPlaceholder}
             </label>
             <div className="flex gap-2">
@@ -329,15 +329,15 @@ export default function TagGenerator({}: TagGeneratorProps) {
       results={
         <div className="space-y-6">
           {/* 500-Character Capacity & Copy Bar */}
-          <div className="p-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] shadow-[var(--shadow-whisper)] space-y-3">
+          <div className="p-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <span className="text-[11px] font-mono text-[var(--text-muted)] block">
+                <span className="text-sm tabular-nums text-[var(--text-muted)] block">
                   {tg.charCountLabel}
                 </span>
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span
-                    className={`text-2xl font-black font-mono tracking-tight ${
+                    className={`text-2xl font-extrabold tabular-nums tracking-tight ${
                       isOverLimit
                         ? 'text-[var(--state-error-text)]'
                         : isWarningLimit
@@ -347,7 +347,7 @@ export default function TagGenerator({}: TagGeneratorProps) {
                   >
                     {totalCharacters}
                   </span>
-                  <span className="text-xs text-[var(--text-muted)] font-mono">/ 500 characters</span>
+                  <span className="text-xs text-[var(--text-muted)] tabular-nums">/ 500 characters</span>
                   <span className="text-xs text-[var(--text-muted)]">
                     ({selectedTagStrings.length} {tg.totalTagsLabel})
                   </span>
@@ -402,7 +402,7 @@ export default function TagGenerator({}: TagGeneratorProps) {
                   style={{ width: `${charLimitPercentage}%` }}
                 />
               </div>
-              <div className="flex justify-between items-center gap-2 text-[10px] font-mono text-[var(--text-muted)]">
+              <div className="flex justify-between items-center gap-2 text-sm tabular-nums text-[var(--text-muted)]">
                 <span>0</span>{' '}
                 {isOverLimit ? (
                   <span className="text-[var(--state-error-text)] font-bold">{tg.charLimitExceeded}</span>
@@ -419,21 +419,21 @@ export default function TagGenerator({}: TagGeneratorProps) {
 
             {/* Sub-toolbar: Select all / Clear */}
             <div className="pt-2 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs">
-              <span className="text-[11px] text-[var(--text-muted)] font-mono">
+              <span className="text-xs text-[var(--text-muted)] tabular-nums">
                 Click any tag chip below to toggle inclusion
               </span>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={selectAll}
-                  className="text-[11px] text-[var(--brand-accent-deep)] hover:underline font-medium cursor-pointer"
+                  className="text-xs text-[var(--brand-accent-deep)] hover:underline font-medium cursor-pointer"
                 >
                   {tg.buttonSelectAll}
                 </button>
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-ink)] hover:underline font-medium cursor-pointer"
+                  className="text-xs text-[var(--text-muted)] hover:text-[var(--text-ink)] hover:underline font-medium cursor-pointer"
                 >
                   {tg.buttonClear}
                 </button>
@@ -443,12 +443,12 @@ export default function TagGenerator({}: TagGeneratorProps) {
 
           {/* Formatted Paste Preview for YouTube Studio */}
           {selectedTagStrings.length > 0 && (
-            <div className="p-3.5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] shadow-[var(--shadow-whisper)] space-y-1.5">
-              <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
+            <div className="p-3.5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-1.5">
+              <div className="flex items-center justify-between text-sm tabular-nums text-[var(--text-muted)]">
                 <span>YouTube Studio Comma-Separated Format</span>
                 <span className="text-[var(--text-muted)] font-medium">Ready to paste</span>
               </div>
-              <p className="text-xs font-mono text-[var(--text-body)] bg-[var(--bg-canvas-subtle)] p-2.5 rounded-lg border border-[var(--border-hairline)] break-words leading-relaxed max-h-24 overflow-y-auto">
+              <p className="text-sm tabular-nums text-[var(--text-body)] bg-[var(--bg-canvas-subtle)] p-2.5 rounded-lg border border-[var(--border-hairline)] break-words leading-relaxed max-h-24 overflow-y-auto">
                 {formatTagsForClipboard(selectedTagStrings)}
               </p>
             </div>
@@ -467,7 +467,7 @@ export default function TagGenerator({}: TagGeneratorProps) {
                     <span className="text-xs font-semibold text-[var(--text-ink)]">
                       {getClusterTitle(cluster.id)}
                     </span>
-                    <span className="text-[10px] font-mono text-[var(--text-muted)]">
+                    <span className="text-sm tabular-nums text-[var(--text-muted)]">
                       {cluster.tags.filter((t) => selectedIds.has(t.id)).length} / {cluster.tags.length} selected
                     </span>
                   </div>
@@ -483,13 +483,13 @@ export default function TagGenerator({}: TagGeneratorProps) {
                           aria-pressed={isSelected}
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
                             isSelected
-                              ? 'border-[var(--brand-accent)] bg-[var(--brand-accent-soft)] text-[var(--brand-accent-deep)] font-semibold shadow-xs'
+                              ? 'border-[var(--brand-accent)] bg-[var(--brand-accent-soft)] text-[var(--brand-accent-deep)] font-semibold'
                               : 'bg-[var(--bg-canvas-elevated)] text-[var(--text-muted)] border-[var(--border-hairline)] hover:border-[var(--border-hairline-strong)] hover:text-[var(--text-ink)] opacity-70 hover:opacity-100'
                           }`}
                         >
                           <span>{tag.text}</span>
                           <span
-                            className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                            className={`text-sm tabular-nums px-1.5 py-0.5 rounded ${
                               isSelected
                                 ? 'bg-[var(--brand-accent)]/15 text-[var(--brand-accent-deep)] font-semibold'
                                 : 'bg-[var(--bg-canvas-subtle)] text-[var(--text-muted)]'

@@ -46,7 +46,7 @@ export default function ConsentSettings() {
             onClick={() => updateConsent('granted')}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
               currentChoice === 'granted'
-                ? 'bg-[var(--brand-accent)] text-white'
+                ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
                 : 'border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] text-[var(--text-ink)] hover:bg-[var(--bg-canvas)]'
             }`}
           >
@@ -67,7 +67,7 @@ export default function ConsentSettings() {
       </div>
 
       {message && (
-        <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium animate-fade-in">
+        <p className="text-sm text-emerald-600 dark:text-emerald-400 font-medium">
           {message}
         </p>
       )}

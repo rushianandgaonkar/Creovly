@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-export const ThemeToggle: React.FC = () => {
+export const ThemeToggle: React.FC<{ className?: string }> = ({ className }) => {
   const toggleTheme = () => {
     if (typeof document === 'undefined') return;
     const isDark = document.documentElement.classList.contains('dark');
@@ -25,11 +25,11 @@ export const ThemeToggle: React.FC = () => {
       type="button"
       onClick={toggleTheme}
       aria-label="Toggle light and dark color theme"
-      className="relative inline-flex items-center justify-center w-8 h-8 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:border-[var(--border-hairline-strong)] focus-ring transition-colors duration-150 cursor-pointer"
+      className={className}
     >
       {/* Sun Icon (shows in dark mode) */}
       <svg
-        className="w-4 h-4 hidden dark:block"
+        className="w-5 h-5 hidden dark:block"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -44,7 +44,7 @@ export const ThemeToggle: React.FC = () => {
       </svg>
       {/* Moon Icon (shows in light mode) */}
       <svg
-        className="w-4 h-4 block dark:hidden"
+        className="w-5 h-5 block dark:hidden"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"

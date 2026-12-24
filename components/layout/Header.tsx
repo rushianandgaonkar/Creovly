@@ -1,31 +1,30 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { ChevronDown, Menu, Plus, Search, X } from 'lucide-react';
 import Wordmark from '../ui/Wordmark';
 import ThemeToggle from '../ui/ThemeToggle';
+import Button from '../ui/Button';
 import LanguageSelector from './LanguageSelector';
+import ToolsMenu from './ToolsMenu';
 import QuickSearchModal from '../ui/QuickSearchModal';
-import { navItems } from '@/config/site';
+import { navItems, toolCategories, toolRegistry } from '@/config/site';
 import { useI18n, LocalizedLink } from '@/lib/i18n';
 import { stripLocale } from '@/config/i18n';
+import { getToolTitle, shortToolTitle } from '@/lib/tool-titles';
+
+type OpenPanel = 'tools' | 'mobile' | null;
+const toggleIds = { tools: 'tools-toggle', mobile: 'navigation-toggle' };
 
 export default function Header() {
   const currentPath = usePathname() || '/';
-  const { t } = useI18n();
+  const { t, translateHref } = useI18n();
   const canonicalPath = stripLocale(currentPath);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [panel, setPanel] = useState<OpenPanel>(null);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 12);
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const header = useRef<HTMLElement>(null);
+  const close = () => setPanel(null);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -33,6 +32,7 @@ export default function Header() {
       const isInput = activeEl && (['INPUT', 'TEXTAREA'].includes(activeEl.tagName) || activeEl.isContentEditable);
       if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !isInput)) {
         e.preventDefault();
+        setPanel(null);
         setSearchModalOpen(true);
       }
     };
@@ -40,127 +40,140 @@ export default function Header() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  useEffect(() => setPanel(null), [currentPath]);
+
   useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMobileMenuOpen(false);
-        document.getElementById('navigation-toggle')?.focus();
-      }
+    if (!panel) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setPanel(null);
+      document.getElementById(toggleIds[panel])?.focus();
     };
-    document.addEventListener('keydown', closeOnEscape);
-    return () => document.removeEventListener('keydown', closeOnEscape);
-  }, [mobileMenuOpen]);
+    const onOutside = (event: Event) => {
+      if (!header.current?.contains(event.target as Node)) setPanel(null);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onOutside);
+    document.addEventListener('focusin', onOutside);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onOutside);
+      document.removeEventListener('focusin', onOutside);
+    };
+  }, [panel]);
 
-  function getNavLabel(href: string, fallbackName: string): string {
-    switch (href) {
-      case '/tools':
-        return t.common.nav.tools;
-      case '/studio':
-        return t.common.nav.studio;
-      case '/checklist':
-        return t.common.nav.checklist;
-      case '/guides':
-        return t.common.nav.guides;
-      default:
-        return fallbackName;
-    }
-  }
-
-  function navigationLinks(mobile = false) {
-    return navItems.map((item) => {
-      const isActive = canonicalPath === item.href || (item.href !== '/' && canonicalPath.startsWith(`${item.href}/`));
-      return (
-        <LocalizedLink
-          key={item.href}
-          href={item.href}
-          aria-current={isActive ? 'page' : undefined}
-          onClick={() => setMobileMenuOpen(false)}
-          className={`focus-ring rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-            mobile ? 'block py-2.5 text-sm' : ''
-          } ${
-            isActive
-              ? 'text-[var(--text-ink)] bg-[var(--bg-canvas-subtle)] font-semibold shadow-2xs'
-              : 'text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-canvas-subtle)]'
-          }`}
-        >
-          {getNavLabel(item.href, item.name)}
-        </LocalizedLink>
-      );
-    });
-  }
+  const navLabels: Record<string, string> = {
+    '/checklist': t.common.nav.checklist,
+    '/guides': t.common.nav.guides,
+  };
+  const isActive = (href: string) => canonicalPath === href || canonicalPath.startsWith(`${href}/`);
+  const navClass = (active: boolean) =>
+    `focus-ring inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 text-sm xl:px-3 font-semibold transition-colors ${
+      active ? 'bg-[var(--bg-canvas-subtle)] text-[var(--text-ink)]' : 'text-[var(--text-body)] hover:bg-[var(--bg-canvas-subtle)] hover:text-[var(--text-ink)]'
+    }`;
+  const iconButton = 'focus-ring inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-[var(--text-body)] transition-colors hover:bg-[var(--bg-canvas-subtle)] hover:text-[var(--text-ink)]';
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition duration-200 backdrop-blur-md ${
-        scrolled
-          ? 'border-b border-[var(--border-hairline-strong)] bg-[var(--bg-canvas)]/90 shadow-2xs'
-          : 'border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/80'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-6">
-          <LocalizedLink
-            href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="focus-ring rounded-md p-1 -ml-1 inline-flex items-center"
-            aria-label="Creovly Homepage"
-          >
+    <header ref={header} className="sticky top-0 z-50 w-full border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="flex items-center gap-4 xl:gap-8">
+          <LocalizedLink href="/" onClick={close} className="focus-ring inline-flex items-center rounded-md" aria-label="Creovly Homepage">
             <Wordmark size="md" />
           </LocalizedLink>
+
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+            <button
+              id="tools-toggle"
+              type="button"
+              aria-expanded={panel === 'tools'}
+              aria-controls="tools-menu"
+              onClick={() => setPanel(panel === 'tools' ? null : 'tools')}
+              className={`${navClass(panel === 'tools' || isActive('/tools'))} cursor-pointer`}
+            >
+              {t.common.nav.tools}
+              <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${panel === 'tools' ? 'rotate-180' : ''}`} aria-hidden="true" />
+            </button>
+            {/* Directly after its button so Tab moves into it; it is positioned against the header. */}
+            {panel === 'tools' && <ToolsMenu id="tools-menu" currentPath={canonicalPath} onNavigate={close} />}
+            {navItems.map((item) => (
+              <LocalizedLink key={item.href} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} className={navClass(isActive(item.href))}>
+                {navLabels[item.href] ?? item.name}
+              </LocalizedLink>
+            ))}
+          </nav>
         </div>
 
-        <div className="flex items-center gap-3 sm:gap-4">
-          {/* Quick Tool Search Command Launcher */}
+        <div className="flex items-center gap-1 xl:gap-2">
+          <button type="button" onClick={() => { close(); setSearchModalOpen(true); }} className={`${iconButton} xl:hidden`} aria-label={t.common.nav.openSearchPalette}>
+            <Search className="h-5 w-5" aria-hidden="true" />
+          </button>
           <button
             type="button"
-            onClick={() => setSearchModalOpen(true)}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] hover:border-[var(--brand-accent)] text-xs text-[var(--text-muted)] hover:text-[var(--text-ink)] shadow-[var(--shadow-button-elevated)] hover:shadow-[var(--shadow-button-elevated-hover)] hover:-translate-y-0.5 active:translate-y-0 transition focus-ring cursor-pointer"
+            onClick={() => { close(); setSearchModalOpen(true); }}
             aria-label={t.common.nav.openSearchPalette}
+            className="focus-ring hidden h-10 w-52 cursor-pointer items-center gap-2 rounded-lg border border-[var(--border-control)] px-3 text-sm text-[var(--text-muted)] transition-colors hover:border-[var(--text-ink)] hover:text-[var(--text-ink)] xl:inline-flex"
           >
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <span>{t.common.nav.search.replace('...', '')}</span>
-            <kbd className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-[var(--bg-canvas-subtle)] border border-[var(--border-hairline)] text-[var(--text-body)]">{t.common.nav.searchShortcut}</kbd>
+            <Search className="h-4 w-4" aria-hidden="true" />
+            <span className="flex-1 text-left">{t.common.nav.search.replace('...', '')}</span>
+            <kbd className="font-mono text-xs">{t.common.nav.searchShortcut}</kbd>
           </button>
-
-          <nav className="hidden md:flex items-center gap-1" aria-label="Primary navigation">
-            {navigationLinks()}
-          </nav>
-          <div className="flex items-center gap-2 border-l border-[var(--border-hairline)] pl-3 sm:pl-4">
-            <div className="hidden sm:block"><LanguageSelector /></div>
-            <ThemeToggle />
-            <button
-              id="navigation-toggle"
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-md border border-[var(--border-hairline)] text-[var(--text-body)] hover:text-[var(--text-ink)] focus-ring cursor-pointer"
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-navigation"
-              aria-label={mobileMenuOpen ? t.common.nav.closeNavigationMenu : t.common.nav.openNavigationMenu}
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d={mobileMenuOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'} />
-              </svg>
-            </button>
-          </div>
+          <div className="hidden lg:block"><LanguageSelector /></div>
+          <ThemeToggle className={iconButton} />
+          <div className="hidden sm:block"><Button href={translateHref('/studio')}>{t.common.nav.studio}</Button></div>
+          <button
+            id="navigation-toggle"
+            type="button"
+            onClick={() => setPanel(panel === 'mobile' ? null : 'mobile')}
+            className={`${iconButton} lg:hidden`}
+            aria-expanded={panel === 'mobile'}
+            aria-controls="mobile-navigation"
+            aria-label={panel === 'mobile' ? t.common.nav.closeNavigationMenu : t.common.nav.openNavigationMenu}
+          >
+            {panel === 'mobile' ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          </button>
         </div>
       </div>
-      {mobileMenuOpen && (
+
+      {panel === 'mobile' && (
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-3 space-y-3"
+          className="menu-drop absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] space-y-6 overflow-y-auto border-y border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 pt-2 pb-8 lg:hidden"
         >
-          <div className="space-y-1">
-            {navigationLinks(true)}
+          <div>
+            {toolCategories.map((category) => (
+              <details key={category.id} data-cat={category.id} name="mobile-tools" className="fold">
+                <summary>
+                  <span className="flex items-center gap-3">
+                    <span className="h-5 w-2 rounded-sm bg-[var(--cat-bar)]" aria-hidden="true" />
+                    {t.tools.categories[category.message].label}
+                  </span>
+                  <Plus className="h-5 w-5" aria-hidden="true" />
+                </summary>
+                <ul className="pb-4 pl-5">
+                  {toolRegistry.filter((tool) => tool.category === category.id).map((tool) => (
+                    <li key={tool.id}>
+                      <LocalizedLink href={tool.href} onClick={close} aria-current={canonicalPath === tool.href ? 'page' : undefined} className="focus-ring block rounded-md py-2.5 text-base text-[var(--text-body)] aria-[current]:font-semibold aria-[current]:text-[var(--text-ink)]">
+                        {shortToolTitle(getToolTitle(t, tool.id, tool.title))}
+                      </LocalizedLink>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
           </div>
-          <div className="pt-2 border-t border-[var(--border-hairline)]">
-            <LanguageSelector variant="footer" />
-          </div>
+          <ul>
+            {[{ href: '/tools', label: t.home.tasks.viewAll }, ...navItems.map((item) => ({ href: item.href, label: navLabels[item.href] ?? item.name }))].map((item) => (
+              <li key={item.href}>
+                <LocalizedLink href={item.href} onClick={close} className="focus-ring block rounded-md py-2.5 text-lg font-semibold text-[var(--text-ink)]">{item.label}</LocalizedLink>
+              </li>
+            ))}
+          </ul>
+          <Button href={translateHref('/studio')} size="lg" className="w-full" onClick={close}>{t.common.nav.studio}</Button>
+          <LanguageSelector variant="footer" />
         </nav>
       )}
+
       <QuickSearchModal isOpen={searchModalOpen} onClose={() => setSearchModalOpen(false)} />
     </header>
   );

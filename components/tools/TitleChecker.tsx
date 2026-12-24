@@ -111,7 +111,7 @@ export default function TitleChecker() {
 
             {/* Character meter bar */}
             <div className="space-y-1.5 pt-1">
-              <div className="flex items-center justify-between text-xs font-mono">
+              <div className="flex items-center justify-between text-sm tabular-nums">
                 <span
                   style={{
                     color: title.length
@@ -123,7 +123,7 @@ export default function TitleChecker() {
                   {title.length} / 100
                   {title.length > 0 && ` · ${draftFeedback.message}`}
                 </span>
-                <span className="text-[10px] text-[var(--text-muted)]">
+                <span className="text-xs text-[var(--text-muted)]">
                   {title.length >= 40 && title.length <= 70 ? '🎯 Ideal Sweet Spot' : 'YouTube Max: 100'}
                 </span>
               </div>
@@ -207,7 +207,7 @@ export default function TitleChecker() {
           {title.trim() ? (
             <div className="space-y-4">
               <div>
-                <div className="flex items-center justify-between text-xs font-mono mb-2">
+                <div className="flex items-center justify-between text-sm tabular-nums mb-2">
                   <span className="font-semibold text-[var(--text-ink)]">
                     {t.titleChecker.wrappingPreviewHeading}
                   </span>
@@ -220,7 +220,7 @@ export default function TitleChecker() {
                 >
                   {/* Simulated 16:9 Thumbnail Header */}
                   <div className="relative aspect-video w-full bg-[var(--bg-canvas-subtle)] flex items-center justify-center border-b border-[var(--border-hairline-subtle)]">
-                    <span className="text-[11px] font-mono text-[var(--text-muted)] flex items-center gap-1.5">
+                    <span className="text-sm tabular-nums text-[var(--text-muted)] flex items-center gap-1.5">
                       <svg
                         className="w-4 h-4 text-[var(--text-faint)]"
                         fill="none"
@@ -241,14 +241,14 @@ export default function TitleChecker() {
                       </svg>
                       16:9 Thumbnail Preview
                     </span>
-                    <span className="absolute bottom-2 right-2 bg-black/85 text-white text-[10px] font-mono px-1.5 py-0.5 rounded font-medium">
+                    <span className="absolute bottom-2 right-2 bg-black/85 text-white text-sm tabular-nums px-1.5 py-0.5 rounded font-medium">
                       12:45
                     </span>
                   </div>
 
                   {/* Feed Metadata Card */}
                   <div className="p-3.5 flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-full bg-[var(--brand-accent)] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-full bg-[var(--brand-primary)] text-[var(--brand-on-primary)] text-sm tabular-nums font-bold flex items-center justify-center shrink-0">
                       YT
                     </div>
                     <div className="min-w-0 flex-1">
@@ -300,7 +300,7 @@ export default function TitleChecker() {
                   </div>
 
                   <div className="p-3.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] space-y-2">
-                    <span className="text-xs font-mono font-medium text-[var(--text-ink)] block">
+                    <span className="text-sm tabular-nums font-medium text-[var(--text-ink)] block">
                       {t.titleChecker.heuristicsHeading}
                     </span>
                     <ul className="space-y-1.5 text-xs text-[var(--text-body)]">

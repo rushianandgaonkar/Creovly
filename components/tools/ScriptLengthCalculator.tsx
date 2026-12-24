@@ -102,14 +102,14 @@ export default function ScriptLengthCalculator() {
                   aria-pressed={unit === value}
                   onClick={() => setUnitChoice(value)}
                   className={`rounded-lg px-4 py-2 text-sm font-medium focus-ring ${
-                    unit === value ? 'bg-[var(--bg-canvas-elevated)] text-[var(--text-ink)] shadow-xs' : 'text-[var(--text-muted)]'
+                    unit === value ? 'bg-[var(--bg-canvas-elevated)] text-[var(--text-ink)]' : 'text-[var(--text-muted)]'
                   }`}
                 >
                   {value === 'words' ? s.unitWords : s.unitCharacters}
                 </button>
               ))}
             </div>
-            <p className="text-[11px] text-[var(--text-muted)]">{s.unitHint}</p>
+            <p className="text-xs text-[var(--text-muted)]">{s.unitHint}</p>
           </fieldset>
 
           <fieldset className="space-y-2">
@@ -118,12 +118,12 @@ export default function ScriptLengthCalculator() {
               {paceKeys.map((key) => (
                 <button key={key} type="button" aria-pressed={activePace === key} onClick={() => setPace(key)} className={chipClass(activePace === key)}>
                   <span className="block font-semibold">{paceLabels[key]}</span>
-                  <span className="font-mono">{fillTemplate(s.perMinute, { rate: paces[key] as number, unit: unitLabel })}</span>
+                  <span className="tabular-nums">{fillTemplate(s.perMinute, { rate: paces[key] as number, unit: unitLabel })}</span>
                 </button>
               ))}
               <button type="button" aria-pressed={activePace === 'custom'} onClick={() => setPace('custom')} className={chipClass(activePace === 'custom')}>
                 <span className="block font-semibold">{s.paceCustom}</span>
-                <span className="font-mono">{fillTemplate(s.perMinute, { rate: Number(customRate) || 0, unit: unitLabel })}</span>
+                <span className="tabular-nums">{fillTemplate(s.perMinute, { rate: Number(customRate) || 0, unit: unitLabel })}</span>
               </button>
             </div>
             {activePace === 'custom' && (
@@ -136,7 +136,7 @@ export default function ScriptLengthCalculator() {
                 onChange={(event) => setCustomRate(event.target.value)}
               />
             )}
-            <p className="text-[11px] text-[var(--text-muted)]">{s.paceHint}</p>
+            <p className="text-xs text-[var(--text-muted)]">{s.paceHint}</p>
           </fieldset>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -169,7 +169,7 @@ export default function ScriptLengthCalculator() {
         <div className="space-y-5">
           <div>
             <p className="text-xs font-medium text-[var(--text-muted)]">{s.resultLabel}</p>
-            <p className="text-4xl font-bold tracking-tight text-[var(--text-ink)] font-mono" aria-live="polite">{formatDuration(seconds)}</p>
+            <p className="text-4xl font-bold tracking-tight text-[var(--text-ink)] tabular-nums" aria-live="polite">{formatDuration(seconds)}</p>
             <p className="text-xs text-[var(--text-body)]">
               {fillTemplate(s.resultDetail, { count: count.toLocaleString(locale), unit: unitLabel, rate })}
             </p>
@@ -183,8 +183,8 @@ export default function ScriptLengthCalculator() {
                 [s.statParagraphs, paragraphs],
               ].map(([label, value]) => (
                 <div key={label as string} className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] p-2">
-                  <dt className="text-[11px] text-[var(--text-muted)]">{label}</dt>
-                  <dd className="font-mono text-sm font-semibold text-[var(--text-ink)]">{Number(value).toLocaleString(locale)}</dd>
+                  <dt className="text-xs text-[var(--text-muted)]">{label}</dt>
+                  <dd className="tabular-nums text-sm font-semibold text-[var(--text-ink)]">{Number(value).toLocaleString(locale)}</dd>
                 </div>
               ))}
             </dl>
@@ -197,9 +197,9 @@ export default function ScriptLengthCalculator() {
                 {paceKeys.map((key) => (
                   <tr key={key}>
                     <th scope="row" className="py-1.5 pr-2 text-left font-normal text-[var(--text-body)]">
-                      {paceLabels[key]} <span className="font-mono text-[var(--text-muted)]">({paces[key]})</span>
+                      {paceLabels[key]} <span className="tabular-nums text-[var(--text-muted)]">({paces[key]})</span>
                     </th>
-                    <td className="py-1.5 text-right font-mono text-[var(--text-ink)]">
+                    <td className="py-1.5 text-right tabular-nums text-[var(--text-ink)]">
                       {formatDuration(speakingSeconds(count, paces[key] as number, paragraphs, pauseSeconds))}
                     </td>
                   </tr>

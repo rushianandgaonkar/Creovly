@@ -12,40 +12,18 @@ export default function ToolSteps({ slug }: { slug: string }) {
   if (!steps) return null;
 
   return (
-    <section
-      id="how-to-use"
-      className="mt-14 pt-10 border-t border-[var(--border-hairline)] scroll-mt-20"
-      aria-labelledby="steps-heading"
-    >
-      <h2
-        id="steps-heading"
-        className="text-xl font-bold tracking-tight text-[var(--text-ink)]"
-      >
-        {playbook.heading}
-      </h2>
-      <p className="mt-1 text-xs text-[var(--text-body)]">
-        {playbook.subheading}
-      </p>
-
-      <ol className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-6 list-none p-0">
+    <section id="how-to-use" className="doc-section scroll-mt-20" aria-labelledby="steps-heading">
+      <div className="doc-head">
+        <h2 id="steps-heading" className="t-section text-[var(--text-ink)]">{playbook.heading}</h2>
+        <p className="mt-3 max-w-[40ch] text-base text-[var(--text-body)]">{playbook.subheading}</p>
+      </div>
+      <ol className="doc-body">
         {steps.map((step, index) => (
-          <li
-            key={index}
-            className="min-w-0 rounded-2xl border border-[var(--border-hairline)] p-5 sm:p-6 bg-[var(--bg-canvas-elevated)] shadow-[var(--shadow-whisper)] flex flex-col justify-between"
-          >
+          <li key={step.title} className="reveal grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 border-t border-[var(--border-hairline)] py-6 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[4rem_minmax(0,1fr)]">
+            <span className="text-4xl leading-none font-extrabold text-[var(--text-ink)] tabular-nums [font-stretch:78%] sm:text-5xl" aria-hidden="true">{index + 1}</span>
             <div>
-              <span
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--bg-canvas-subtle)] border border-[var(--border-hairline)] text-[var(--brand-accent-deep)] text-sm font-semibold tabular-nums"
-                aria-hidden="true"
-              >
-                {index + 1}
-              </span>
-              <h3 className="mt-4 text-sm font-semibold text-[var(--text-ink)]">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--text-body)]">
-                {step.body}
-              </p>
+              <h3 className="t-title text-[var(--text-ink)]">{step.title}</h3>
+              <p className="mt-2 max-w-[60ch] text-base text-[var(--text-body)]">{step.body}</p>
             </div>
           </li>
         ))}

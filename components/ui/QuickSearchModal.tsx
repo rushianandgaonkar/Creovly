@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { toolRegistry } from '@/config/site';
 import { useI18n } from '@/lib/i18n';
 import { getToolDescription } from '@/config/i18n';
+import { getToolTitle } from '@/lib/tool-titles';
 import {
   Dialog,
   DialogContent,
@@ -35,62 +36,6 @@ export default function QuickSearchModal({
   const router = useRouter();
   const { t, translateHref, locale } = useI18n();
 
-  const getToolTitle = (id: string, fallback: string): string => {
-    switch (id) {
-      case 'youtube-thumbnail-compressor':
-        return t.compressor.title;
-      case 'youtube-thumbnail-resizer':
-        return t.resizer.title;
-      case 'youtube-banner-size':
-        return t.banner?.title || 'YouTube Banner Size';
-      case 'logo-background-remover':
-        return t.logoRemover.title;
-      case 'youtube-shorts-safe-zone':
-        return t.shorts.title;
-      case 'youtube-title-checker':
-        return t.titleChecker.title;
-      case 'youtube-channel-name-generator':
-        return t.channelName?.title || 'YouTube Channel Name Generator';
-      case 'youtube-tag-generator':
-        return t.tagGenerator?.title || 'YouTube Tag Generator';
-      case 'youtube-description-generator':
-        return t.descriptionGenerator?.title || 'YouTube Description Generator';
-      case 'youtube-revenue-calculator':
-        return t.calculator.revenue.title;
-      case 'youtube-rpm-calculator':
-        return t.calculator.rpm.title;
-      case 'youtube-watch-hours-calculator':
-        return t.calculator.watchHours.title;
-      case 'youtube-monetization-calculator':
-        return t.calculator.monetization.title;
-      case 'youtube-link-generator':
-        return t.linkGenerator.title;
-      case 'youtube-profile-picture-resizer':
-        return t.profilePicture.title;
-      case 'engagement-rate-calculator':
-        return t.engagement.title;
-      case 'youtube-thumbnail-downloader':
-        return t.thumbnailDownloader.title;
-      case 'youtube-thumbnail-tester':
-        return t.thumbnailTester.title;
-      case 'youtube-timestamp-generator':
-        return t.chapterGenerator.title;
-      case 'words-to-minutes-calculator':
-        return t.scriptLength.title;
-      case 'youtube-thumbnail-size':
-        return t.thumbnailSize.title;
-      case 'best-time-to-post-on-youtube':
-        return t.bestTimeToPost.title;
-      case 'youtube-hashtag-generator':
-        return t.hashtagGenerator.title;
-      case 'youtube-cpm-calculator':
-        return t.calculator.cpm.title;
-      case 'youtube-banner-maker':
-        return t.bannerMaker.title;
-      default:
-        return fallback;
-    }
-  };
 
   const allSearchItems: QuickSearchItem[] = [
     {
@@ -111,7 +56,7 @@ export default function QuickSearchModal({
     },
     ...toolRegistry.map((tool) => ({
       id: tool.id,
-      title: getToolTitle(tool.id, tool.title),
+      title: getToolTitle(t, tool.id, tool.title),
       category: tool.categoryLabel,
       href: tool.href,
       description: getToolDescription(locale, tool.id, tool.description),
@@ -163,7 +108,7 @@ export default function QuickSearchModal({
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         showCloseButton={false}
-        className="top-[18%] sm:top-[22%] translate-y-0 w-full max-w-2xl rounded-2xl border border-[var(--border-hairline-strong)] bg-[var(--bg-canvas-elevated)] shadow-2xl p-0 gap-0 overflow-hidden"
+        className="top-[18%] sm:top-[22%] translate-y-0 w-full max-w-2xl rounded-2xl border border-[var(--border-hairline-strong)] bg-[var(--bg-canvas-elevated)] shadow-[var(--shadow-floating)] p-0 gap-0 overflow-hidden"
       >
         <DialogTitle className="sr-only">{t.common.searchModal.title}</DialogTitle>
         <DialogDescription className="sr-only">
@@ -184,7 +129,7 @@ export default function QuickSearchModal({
             placeholder={t.common.searchModal.placeholder}
             className="w-full bg-transparent text-sm sm:text-base text-[var(--text-ink)] placeholder-[var(--text-muted)] focus:outline-none font-sans"
           />
-          <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] text-[var(--text-muted)]">
+          <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-xs font-mono rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] text-[var(--text-muted)]">
             ESC
           </kbd>
         </div>
@@ -215,16 +160,16 @@ export default function QuickSearchModal({
                         {item.title}
                       </span>
                       {item.tag && (
-                        <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-[var(--bg-canvas-elevated)] border border-[var(--border-hairline)] text-[var(--brand-accent-deep)]">
+                        <span className="px-1.5 py-0.5 rounded text-xs bg-[var(--bg-canvas-elevated)] border border-[var(--border-hairline)] text-[var(--brand-accent-deep)]">
                           {item.tag}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[var(--text-muted)] line-clamp-1">
+                    <p className="text-sm text-[var(--text-muted)] line-clamp-1">
                       {item.description}
                     </p>
                   </div>
-                  <span className="text-[11px] text-[var(--text-muted)] shrink-0 self-center hidden sm:inline-block">
+                  <span className="text-xs text-[var(--text-muted)] shrink-0 self-center hidden sm:inline-block">
                     {item.category}
                   </span>
                 </button>
@@ -239,7 +184,7 @@ export default function QuickSearchModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="px-4 py-2.5 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
+        <div className="px-4 py-2.5 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] flex items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
           <div className="flex items-center gap-3">
             <span>↑↓ {t.common.searchModal.navigate}</span>
             <span>↵ {t.common.searchModal.select}</span>

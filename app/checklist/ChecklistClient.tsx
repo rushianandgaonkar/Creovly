@@ -3,10 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import Button from '@/components/ui/Button';
 import PageHero from '@/components/ui/PageHero';
-import { useI18n, LocalizedLink } from '@/lib/i18n';
+import { useI18n } from '@/lib/i18n';
 
 export const ChecklistClient: React.FC = () => {
-  const { t } = useI18n();
+  const { t, translateHref } = useI18n();
   const [checkedState, setCheckedState] = useState<Record<string, boolean>>({});
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -74,150 +74,77 @@ export const ChecklistClient: React.FC = () => {
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   };
 
-  return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-      <PageHero tone="amber" className="mb-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-ink)]">
-              {t.checklist.hero.heading}
-            </h1>
-            <p className="mt-2 text-sm sm:text-base text-[var(--text-body)] leading-relaxed max-w-2xl">
-              {t.checklist.hero.subheading}
-            </p>
-          </div>
+  const progress = totalItems > 0 ? completedCount / totalItems : 0;
 
-          <div className="flex items-center gap-3 shrink-0">
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <PageHero className="grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+        <div>
+          <h1 className="t-page">{t.checklist.hero.heading}</h1>
+          <p className="mt-3 max-w-[58ch] text-base text-[var(--text-body)] sm:text-lg">{t.checklist.hero.subheading}</p>
+        </div>
+        <div>
+          <p className="flex items-baseline justify-between gap-4 text-base">
+            <span>{t.checklist.status.auditReadiness} <strong>{t.checklist.status.completed.replace('{count}', String(completedCount)).replace('{total}', String(totalItems))}</strong></span>
+            <span className="text-4xl leading-none font-extrabold tabular-nums [font-stretch:80%]">{Math.round(progress * 100)}%</span>
+          </p>
+          <div className="mt-3 h-3 overflow-clip rounded-sm bg-[var(--field-rule)]" aria-hidden="true">
+            <div className="h-full origin-left bg-[var(--field-ink)] transition-transform duration-300" style={{ transform: `scaleX(${progress})` }} />
+          </div>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-base font-semibold">
+            <button type="button" onClick={handleExportText} className="focus-ring cursor-pointer rounded underline underline-offset-4 hover:decoration-2">{t.checklist.status.exportButton}</button>
             {isLoaded && completedCount > 0 && (
-              <button
-                type="button"
-                onClick={handleReset}
-                aria-label={t.checklist.status.resetAria}
-                className="text-xs text-[var(--text-muted)] hover:text-red-500 transition-colors underline cursor-pointer"
-              >
-                {t.checklist.status.resetButton}
-              </button>
+              <button type="button" onClick={handleReset} aria-label={t.checklist.status.resetAria} className="focus-ring cursor-pointer rounded underline underline-offset-4 hover:decoration-2">{t.checklist.status.resetButton}</button>
             )}
-            <button
-              type="button"
-              onClick={handleExportText}
-              className="text-xs text-[var(--brand-accent-deep)] hover:underline cursor-pointer font-medium"
-            >
-              {t.checklist.status.exportButton}
-            </button>
           </div>
         </div>
       </PageHero>
 
-      {/* Progress & Readiness Banner */}
-      <div className="mb-6 p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-2.5 shadow-2xs">
-        <div className="flex items-center justify-between text-xs font-mono">
-          <span className="text-[var(--text-body)]">
-            {t.checklist.status.auditReadiness} <strong className="text-[var(--text-ink)]">{t.checklist.status.completed.replace('{count}', String(completedCount)).replace('{total}', String(totalItems))}</strong>
-          </span>
-          <span className={completedCount === totalItems ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-[var(--brand-accent-deep)] font-bold'}>
-            {totalItems > 0 ? Math.round((completedCount / totalItems) * 100) : 0}%
-          </span>
-        </div>
-        <div className="w-full h-2 rounded-full bg-[var(--bg-canvas-subtle)] border border-[var(--border-hairline-subtle)] overflow-hidden">
-          <div
-            className={`h-full ${
-              completedCount === totalItems && totalItems > 0 ? 'bg-emerald-500' : 'bg-[var(--brand-accent)]'
-            }`}
-            style={{ width: `${totalItems > 0 ? (completedCount / totalItems) * 100 : 0}%` }}
-          />
-        </div>
-      </div>
-
-      {/* 100% Complete Celebration Banner */}
       {isLoaded && completedCount === totalItems && totalItems > 0 && (
-        <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 flex flex-wrap items-center justify-between gap-3 mb-6 animate-fade-in-up">
-          <div className="flex items-center gap-2">
-            <strong className="text-xs sm:text-sm font-semibold">{t.checklist.status.allComplete}</strong>
-          </div>
-          <LocalizedLink href="/studio">
-            <Button variant="primary" size="sm">
-              {t.checklist.status.packageStudioButton}
-            </Button>
-          </LocalizedLink>
+        <div role="status" className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--state-success-border)] bg-[var(--state-success-bg)] p-5">
+          <strong className="text-lg text-[var(--state-success-text)]">{t.checklist.status.allComplete}</strong>
+          <Button href={translateHref('/studio')}>{t.checklist.status.packageStudioButton}</Button>
         </div>
       )}
 
-      {/* Interactive Checklist Groups */}
-      <div className="space-y-6">
+      <div className="mt-6">
         {sections.map((section) => {
           const groupCompleted = section.items.filter((i) => checkedState[i.id]).length;
           const isGroupAllDone = groupCompleted === section.items.length && section.items.length > 0;
           return (
-            <div
-              key={section.title}
-              className={`rounded-xl border transition duration-200 bg-[var(--bg-canvas-elevated)] p-6 shadow-2xs ${
-                isGroupAllDone
-                  ? 'border-emerald-500/30 ring-1 ring-emerald-500/15'
-                  : 'border-[var(--border-hairline)]'
-              }`}
-            >
-              <h2 className="text-sm font-semibold tracking-tight text-[var(--text-ink)] pb-3 border-b border-[var(--border-hairline-subtle)] flex items-center justify-between">
-                <span className="flex items-center gap-2">
-                  <span>{section.title}</span>
-                  {isGroupAllDone && (
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold">
-                      {t.checklist.status.completeLabel}
-                    </span>
-                  )}
-                </span>
-                <span className="text-xs font-mono text-[var(--text-muted)]">
-                  {t.checklist.status.itemsCount
-                    .replace('{completed}', String(groupCompleted))
-                    .replace('{total}', String(section.items.length))}
-                </span>
-              </h2>
-              <div className="mt-4 space-y-3">
-                {section.items.map((item) => {
-                  const isChecked = Boolean(checkedState[item.id]);
-                  return (
-                    <label
-                      key={item.id}
-                      className="flex items-start gap-3 cursor-pointer group select-none p-2 rounded-lg hover:bg-[var(--bg-canvas-subtle)] transition-colors"
-                    >
+            <section key={section.title} className="doc-section first:border-t-0" aria-label={section.title}>
+              <div className="doc-head">
+                <h2 className="t-title text-2xl text-[var(--text-ink)]">{section.title}</h2>
+                <p className={`mt-1 text-base tabular-nums ${isGroupAllDone ? 'font-semibold text-[var(--state-success-text)]' : 'text-[var(--text-muted)]'}`}>
+                  {t.checklist.status.itemsCount.replace('{completed}', String(groupCompleted)).replace('{total}', String(section.items.length))}
+                </p>
+              </div>
+              <ul className="doc-body border-b border-[var(--border-hairline)]">
+                {section.items.map((item) => (
+                  <li key={item.id} className="border-t border-[var(--border-hairline)] first:border-t-0 first:[&>label]:pt-0">
+                    <label className="group flex cursor-pointer items-start gap-4 py-4">
                       <input
                         type="checkbox"
-                        checked={isChecked}
+                        checked={Boolean(checkedState[item.id])}
                         onChange={() => toggleItem(item.id)}
-                        className="mt-0.5 w-4 h-4 rounded border-[var(--border-control)] accent-[var(--brand-accent)] cursor-pointer"
+                        className="focus-ring mt-0.5 h-6 w-6 shrink-0 cursor-pointer accent-[var(--brand-primary)]"
                       />
-                      <div>
-                        <span
-                          className={`text-sm font-medium transition-colors ${
-                            isChecked
-                              ? 'line-through text-[var(--text-muted)]'
-                              : 'text-[var(--text-ink)] group-hover:text-[var(--brand-accent-deep)]'
-                          }`}
-                        >
-                          {item.title}
-                        </span>
-                        <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                          {item.description}
-                        </p>
-                      </div>
+                      <span>
+                        <span className="block text-lg leading-snug font-semibold text-[var(--text-ink)] group-has-checked:text-[var(--text-muted)] group-has-checked:line-through">{item.title}</span>
+                        <span className="mt-1 block max-w-[62ch] text-base text-[var(--text-body)]">{item.description}</span>
+                      </span>
                     </label>
-                  );
-                })}
-              </div>
-            </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
           );
         })}
       </div>
 
-      <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-[var(--border-hairline)]">
-        <span className="text-xs text-[var(--text-muted)]">
-          {t.checklist.status.storageNotice}
-        </span>
-        <LocalizedLink href="/studio">
-          <Button variant="primary" size="md">
-            {t.checklist.status.openStudioButton}
-          </Button>
-        </LocalizedLink>
+      <div className="flex flex-col items-start justify-between gap-4 border-t border-[var(--border-hairline)] pt-8 sm:flex-row sm:items-center">
+        <p className="max-w-[60ch] text-base text-[var(--text-body)]">{t.checklist.status.storageNotice}</p>
+        <Button href={translateHref('/studio')} size="lg">{t.checklist.status.openStudioButton}</Button>
       </div>
     </div>
   );

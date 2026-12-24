@@ -127,8 +127,8 @@ export default function EngagementRateCalculator() {
             {mode === 'average' && average && <p className="mt-1 text-xs text-[var(--text-body)]">{fillTemplate(e.rowsCount, { count: average.count })}</p>}
             <dl className="mt-3 space-y-1 border-t border-[var(--border-hairline)] pt-3 text-xs">
               <dt className="font-medium text-[var(--text-ink)]">{e.formulaLabel}</dt>
-              <dd className="font-mono text-[var(--text-body)] break-words">{formula(shown)}</dd>
-              {mode === 'single' && <dd className="font-mono text-[var(--text-muted)] break-words">{numbers(shown)}</dd>}
+              <dd className="tabular-nums text-[var(--text-body)] break-words">{formula(shown)}</dd>
+              {mode === 'single' && <dd className="tabular-nums text-[var(--text-muted)] break-words">{numbers(shown)}</dd>}
             </dl>
           </div>
 

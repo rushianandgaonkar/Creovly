@@ -170,7 +170,7 @@ export default function ProfilePictureResizer() {
             ))}
           </tbody>
         </table>
-        <p className="mt-2 text-[11px] text-[var(--text-muted)]">{p.specNote}</p>
+        <p className="mt-2 text-xs text-[var(--text-muted)]">{p.specNote}</p>
       </section>
 
       <ToolWorkspaceLayout
@@ -196,7 +196,7 @@ export default function ProfilePictureResizer() {
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="text-sm font-semibold text-[var(--text-ink)]">{p.cropHeading}</h3>
-                    <span className="text-xs font-mono text-[var(--text-muted)]">{source.width} × {source.height} px</span>
+                    <span className="text-sm tabular-nums text-[var(--text-muted)]">{source.width} × {source.height} px</span>
                   </div>
                   <div
                     role="group"
@@ -233,7 +233,7 @@ export default function ProfilePictureResizer() {
                   {fillOn && (
                     <label className="flex items-center gap-3 text-xs font-medium text-[var(--text-ink)]">
                       <input type="color" value={fillColor} onChange={(event) => change(() => setFillColor(event.target.value))} className="h-9 w-12 cursor-pointer rounded border border-[var(--border-control)] focus-ring" />
-                      {p.fillColor} <span className="font-mono text-[var(--text-muted)]">{fillColor}</span>
+                      {p.fillColor} <span className="tabular-nums text-[var(--text-muted)]">{fillColor}</span>
                     </label>
                   )}
                   <p className="text-xs text-[var(--text-body)]">
@@ -270,7 +270,7 @@ export default function ProfilePictureResizer() {
                     type="button"
                     aria-pressed={theme === mode}
                     onClick={() => setTheme(mode)}
-                    className={`rounded-md px-2.5 py-1 text-xs font-medium focus-ring ${theme === mode ? 'bg-[var(--bg-canvas-elevated)] text-[var(--text-ink)] shadow-xs' : 'text-[var(--text-muted)]'}`}
+                    className={`rounded-md px-2.5 py-1 text-xs font-medium focus-ring ${theme === mode ? 'bg-[var(--bg-canvas-elevated)] text-[var(--text-ink)]' : 'text-[var(--text-muted)]'}`}
                   >
                     {mode === 'light' ? p.previewLight : p.previewDark}
                   </button>
@@ -283,7 +283,7 @@ export default function ProfilePictureResizer() {
             ) : (
               <div className={`space-y-5 rounded-xl border border-[var(--border-hairline)] p-4 ${frame}`}>
                 <figure className="space-y-2">
-                  <figcaption className="text-[11px] opacity-70">{fillTemplate(p.previewChannel, { size: SIZES.channel })}</figcaption>
+                  <figcaption className="text-xs opacity-70">{fillTemplate(p.previewChannel, { size: SIZES.channel })}</figcaption>
                   <div className="flex items-center gap-4">
                     <Avatar url={previewUrl} g={g} fill={fill} size={SIZES.channel} />
                     <div className="min-w-0 space-y-2">
@@ -293,7 +293,7 @@ export default function ProfilePictureResizer() {
                   </div>
                 </figure>
                 <figure className="space-y-2">
-                  <figcaption className="text-[11px] opacity-70">{fillTemplate(p.previewWatch, { size: SIZES.watch })}</figcaption>
+                  <figcaption className="text-xs opacity-70">{fillTemplate(p.previewWatch, { size: SIZES.watch })}</figcaption>
                   <div className="flex items-center gap-3">
                     <Avatar url={previewUrl} g={g} fill={fill} size={SIZES.watch} />
                     <div className="min-w-0 space-y-1.5">
@@ -303,7 +303,7 @@ export default function ProfilePictureResizer() {
                   </div>
                 </figure>
                 <figure className="space-y-2">
-                  <figcaption className="text-[11px] opacity-70">{fillTemplate(p.previewComments, { size: SIZES.comments })}</figcaption>
+                  <figcaption className="text-xs opacity-70">{fillTemplate(p.previewComments, { size: SIZES.comments })}</figcaption>
                   <div className="flex items-start gap-3">
                     <Avatar url={previewUrl} g={g} fill={fill} size={SIZES.comments} />
                     <div className="min-w-0">

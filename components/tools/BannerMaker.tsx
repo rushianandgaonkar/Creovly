@@ -55,7 +55,7 @@ function Segmented<T extends string>({
           onClick={() => onChange(option.value)}
           className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition duration-150 active:scale-[0.97] focus-ring ${
             value === option.value
-              ? 'bg-[var(--bg-canvas-elevated)] text-[var(--text-ink)] shadow-[var(--shadow-whisper)]'
+              ? 'bg-[var(--bg-canvas-elevated)] text-[var(--text-ink)]'
               : 'text-[var(--text-body)] hover:text-[var(--text-ink)]'
           }`}
         >
@@ -250,7 +250,7 @@ export default function BannerMaker() {
                   className="h-9 w-12 cursor-pointer rounded-md border border-[var(--border-control)] bg-[var(--bg-canvas-elevated)] p-1 focus-ring"
                 />
                 <span>{label}</span>
-                <span className="font-mono text-xs text-[var(--text-muted)]">
+                <span className="text-sm tabular-nums text-[var(--text-muted)]">
                   {design[key].toUpperCase()}
                 </span>
               </label>

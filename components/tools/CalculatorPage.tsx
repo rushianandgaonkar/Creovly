@@ -174,7 +174,7 @@ export default function CalculatorPage({ kind, slug }: { kind: CalculatorKind; s
             {t.calculator.shared.educationalIntro}
           </p>
           <div className="p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] text-xs text-[var(--text-body)]">
-            <span className="font-mono font-semibold text-[var(--text-ink)] block mb-1">
+            <span className="tabular-nums font-semibold text-[var(--text-ink)] block mb-1">
               {t.calculator.shared.methodologyNoticeTitle}
             </span>
             {getLocalizedNote()}

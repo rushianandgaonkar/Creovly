@@ -13,48 +13,25 @@ export default function WorkedExampleCard({ example }: WorkedExampleCardProps) {
   const article = t.guides.article;
 
   return (
-    <section
-      aria-labelledby="worked-example-heading"
-      className="my-10 rounded-2xl border border-[var(--border-hairline-strong)] bg-[var(--bg-canvas-elevated)] p-6 sm:p-8 shadow-sm"
-    >
-
-      <h3
-        id="worked-example-heading"
-        className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-ink)]"
-      >
-        {example.title}
-      </h3>
-
-      <p className="mt-3 text-sm text-[var(--text-body)] leading-relaxed bg-[var(--bg-canvas-subtle)] p-4 rounded-xl border border-[var(--border-hairline)]">
-        <strong className="text-[var(--text-ink)] font-semibold">{article.scenarioLabel} </strong>
+    <section aria-labelledby="worked-example-heading" className="rounded-xl bg-[var(--bg-canvas-subtle)] p-6 sm:p-8">
+      <h2 id="worked-example-heading" className="t-title text-2xl">{example.title}</h2>
+      <p className="mt-3 text-base">
+        <strong className="font-semibold text-[var(--text-ink)]">{article.scenarioLabel} </strong>
         {example.scenario}
       </p>
-
-      <div className="mt-6 space-y-3">
-        <h4 className="text-sm font-semibold text-[var(--text-ink)]">
-          {article.executionStepsLabel}
-        </h4>
-        <ol className="space-y-3">
-          {example.steps.map((step, index) => (
-            <li
-              key={index}
-              className="flex items-start gap-3.5 text-sm text-[var(--text-body)] leading-relaxed"
-            >
-              <span className="flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-md bg-[var(--bg-canvas-subtle)] text-[var(--text-ink)] font-mono text-xs font-semibold border border-[var(--border-hairline)]">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <span className="pt-0.5">{step}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <div className="mt-6 pt-5 border-t border-[var(--border-hairline)] flex items-start gap-3 bg-[var(--bg-canvas-subtle)] p-4 rounded-xl border-l-4 border-l-[var(--brand-accent)]">
-        <div className="text-xs text-[var(--text-body)] leading-relaxed">
-          <strong className="text-[var(--text-ink)] font-semibold">{article.takeawayLabel} </strong>
-          {example.conclusion}
-        </div>
-      </div>
+      <h3 className="mt-6 text-base font-semibold text-[var(--text-ink)]">{article.executionStepsLabel}</h3>
+      <ol className="mt-3">
+        {example.steps.map((step, index) => (
+          <li key={step} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-2 border-t border-[var(--border-hairline-strong)] py-3 text-base">
+            <span className="font-bold text-[var(--text-ink)] tabular-nums" aria-hidden="true">{index + 1}</span>
+            {step}
+          </li>
+        ))}
+      </ol>
+      <p className="border-t border-[var(--border-hairline-strong)] pt-4 text-base">
+        <strong className="font-semibold text-[var(--text-ink)]">{article.takeawayLabel} </strong>
+        {example.conclusion}
+      </p>
     </section>
   );
 }

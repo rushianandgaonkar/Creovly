@@ -2,35 +2,38 @@ import Link from 'next/link';
 import { homeTaskGroups, toolRegistry } from '@/config/site';
 import { defaultLocale, translatePath, translations, type Locale } from '@/config/i18n';
 import { getMessages } from '@/messages';
+import { shortToolTitle } from '@/lib/tool-titles';
 
-const linkClass = 'font-medium text-[var(--brand-accent-deep)] underline underline-offset-2 hover:no-underline';
-
-/** Task-based discovery: groups existing tool links by the job a creator is doing. */
+/** Task-based discovery: one row per job, with the tools that do it. */
 export function HomeTasks({ locale = defaultLocale }: { locale?: Locale }) {
   const tasks = getMessages(locale).home.tasks;
   const toolNames = translations[locale].tools;
 
   return (
-    <section aria-labelledby="home-tasks-heading" className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-      <h2 id="home-tasks-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-ink)]">
-        {tasks.heading}
-      </h2>
-      <p className="mt-2 max-w-2xl text-sm sm:text-base text-[var(--text-body)] leading-relaxed">{tasks.subheading}</p>
-      <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <section aria-labelledby="home-tasks-heading" className="mx-auto max-w-6xl px-4 pt-24 sm:px-6 lg:pt-36">
+      <h2 id="home-tasks-heading" className="t-section">{tasks.heading}</h2>
+      <p className="t-lead mt-4 max-w-[60ch]">{tasks.subheading}</p>
+      <ul className="mt-12 border-b border-[var(--border-hairline-strong)]">
         {homeTaskGroups.map((group) => {
           const copy = tasks.groups[group.id];
           return (
-            <li key={group.id} className="p-5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] shadow-[var(--shadow-whisper)]">
-              <h3 className="text-base font-semibold text-[var(--text-ink)]">{copy.title}</h3>
-              <p className="mt-1 text-sm text-[var(--text-body)] leading-relaxed">{copy.description}</p>
-              <ul className="mt-3 space-y-1.5 text-sm">
+            <li key={group.id} className="grid gap-x-8 gap-y-4 border-t border-[var(--border-hairline-strong)] py-7 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <h3 className="t-title">{copy.title}</h3>
+                <p className="mt-1 max-w-[42ch] text-base text-[var(--text-body)]">{copy.description}</p>
+              </div>
+              <ul className="flex flex-wrap content-start gap-2 lg:col-span-7">
                 {group.tools.map((slug) => {
-                  const tool = toolRegistry.find((t) => t.slug === slug);
+                  const tool = toolRegistry.find((entry) => entry.slug === slug);
                   if (!tool) return null;
                   return (
-                    <li key={slug}>
-                      <Link href={translatePath(tool.href, locale)} className={linkClass}>
-                        {(toolNames[slug]?.title ?? tool.title).split(' – ')[0]}
+                    <li key={slug} data-cat={tool.category}>
+                      <Link
+                        href={translatePath(tool.href, locale)}
+                        className="focus-ring inline-flex min-h-11 items-center gap-2.5 rounded-lg border border-[var(--border-hairline-strong)] px-3.5 py-2 text-sm leading-snug font-semibold text-[var(--text-ink)] transition-colors hover:border-[var(--cat-field)] hover:bg-[var(--cat-field)]"
+                      >
+                        <span className="h-4 w-1.5 shrink-0 rounded-sm bg-[var(--cat-bar)]" aria-hidden="true" />
+                        {shortToolTitle((toolNames[slug]?.title ?? tool.title).split(' – ')[0])}
                       </Link>
                     </li>
                   );
@@ -40,37 +43,30 @@ export function HomeTasks({ locale = defaultLocale }: { locale?: Locale }) {
           );
         })}
       </ul>
-      <p className="mt-6 text-sm">
-        <Link href={translatePath('/tools', locale)} className={linkClass}>{tasks.viewAll}</Link>
-      </p>
     </section>
   );
 }
 
-/** Compact access/privacy/accountability summary linking to the pages that back it up. */
+/** Access, privacy and accountability in one band, linking to the pages that back it up. */
 export function HomeTrust({ locale = defaultLocale }: { locale?: Locale }) {
   const trust = getMessages(locale).home.trust;
 
   return (
-    <section aria-labelledby="home-trust-heading" className="max-w-6xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
-      <div className="border-t border-[var(--border-hairline)] pt-10">
-        <h2 id="home-trust-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-ink)]">
-          {trust.heading}
-        </h2>
-        <ul className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-          {trust.items.map((item) => (
-            <li key={item.title} className="p-5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)]">
-              <h3 className="text-base font-semibold text-[var(--text-ink)]">{item.title}</h3>
-              <p className="mt-1 text-sm text-[var(--text-body)] leading-relaxed">{item.body}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          <Link href={translatePath('/about', locale)} className={linkClass}>{trust.aboutLink}</Link>
-          <Link href={translatePath('/privacy', locale)} className={linkClass}>{trust.privacyLink}</Link>
-          <Link href={translatePath('/guides', locale)} className={linkClass}>{trust.guidesLink}</Link>
-        </p>
-      </div>
+    <section aria-labelledby="home-trust-heading" className="mx-auto max-w-6xl px-4 pt-24 pb-24 sm:px-6 lg:pt-36 lg:pb-32">
+      <h2 id="home-trust-heading" className="t-section">{trust.heading}</h2>
+      <ul className="mt-10 grid gap-y-8 md:grid-cols-3">
+        {trust.items.map((item) => (
+          <li key={item.title} className="border-t border-[var(--border-hairline-strong)] pt-5 md:border-t-0 md:border-l md:px-8 md:pt-1 md:first:border-l-0 md:first:pl-0">
+            <h3 className="t-title">{item.title}</h3>
+            <p className="mt-2 max-w-[38ch] text-base text-[var(--text-body)]">{item.body}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-10 flex flex-wrap gap-x-8 gap-y-2 text-base">
+        <Link href={translatePath('/about', locale)} className="text-link focus-ring rounded">{trust.aboutLink}</Link>
+        <Link href={translatePath('/privacy', locale)} className="text-link focus-ring rounded">{trust.privacyLink}</Link>
+        <Link href={translatePath('/guides', locale)} className="text-link focus-ring rounded">{trust.guidesLink}</Link>
+      </p>
     </section>
   );
 }

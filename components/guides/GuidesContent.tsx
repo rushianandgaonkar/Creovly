@@ -1,101 +1,62 @@
 'use client';
 
-import React from 'react';
 import ToolCard from '@/components/ui/ToolCard';
 import { toolRegistry } from '@/config/site';
 import PageHero from '@/components/ui/PageHero';
+import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import { guides as staticGuides } from '@/lib/guides';
+import { getToolDescription } from '@/config/i18n';
+import { getToolTitle } from '@/lib/tool-titles';
 import { useI18n, LocalizedLink } from '@/lib/i18n';
 
 export default function GuidesContent() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const guidesIndex = t.guides.index;
   const guideItems = t.guides.items;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-      {/* Precision Breadcrumb */}
-      <nav
-        aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-xs text-[var(--text-muted)] mb-6"
-      >
-        <LocalizedLink href="/" className="hover:text-[var(--text-ink)] transition-colors">
-          {t.tools.shell.breadcrumbHome}
-        </LocalizedLink>
-        <span aria-hidden="true" className="text-[var(--text-faint)]">
-          /
-        </span>
-        <span className="text-[var(--text-ink)] font-semibold" aria-current="page">
-          {t.guides.article.breadcrumbGuides}
-        </span>
-      </nav>
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <Breadcrumbs items={[{ label: t.guides.article.breadcrumbGuides }]} />
 
-      <PageHero tone="violet" className="mb-12">
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-ink)]">
-          {guidesIndex.heading}
-        </h1>
-        <p className="mt-2 text-sm sm:text-base text-[var(--text-body)] leading-relaxed">
-          {guidesIndex.subheading}
-        </p>
+      <PageHero className="mb-6 sm:mb-10">
+        <h1 className="t-page">{guidesIndex.heading}</h1>
+        <p className="mt-3 max-w-[62ch] text-base text-[var(--text-body)] sm:text-lg">{guidesIndex.subheading}</p>
       </PageHero>
 
-      {/* Guides List with active routing */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      <div className="border-b border-[var(--border-hairline-strong)]">
         {staticGuides.map((guide) => {
           const localized = guideItems[guide.slug as keyof typeof guideItems];
-          const displayTitle = localized?.title || guide.title;
-          const displayDesc = localized?.description || guide.description;
-          const displayCategory = localized?.category || guide.category;
-          const displayReadTime = localized?.readTime || guide.readTime;
-
           return (
-            <article
-              key={guide.slug}
-              className="p-5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] flex flex-col justify-between hover:border-[var(--border-hairline-strong)] hover:shadow-[var(--shadow-floating)] transition group"
-            >
-              <div>
-                <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)] mb-3">
-                  <span>{displayCategory}</span>
-                  <span>{displayReadTime}</span>
-                </div>
-                <h2 className="text-base font-semibold text-[var(--text-ink)] leading-snug group-hover:text-[var(--brand-accent-deep)] transition-colors">
-                  <LocalizedLink href={`/guides/${guide.slug}`} className="focus:outline-none">
-                    {displayTitle}
-                  </LocalizedLink>
-                </h2>
-                <p className="mt-2 text-xs text-[var(--text-body)] leading-relaxed">
-                  {displayDesc}
-                </p>
+            <article key={guide.slug} className="group relative grid gap-x-10 gap-y-2 border-t border-[var(--border-hairline-strong)] py-7 first:border-t-0 lg:grid-cols-12">
+              <div className="flex gap-x-4 text-sm text-[var(--text-muted)] lg:order-3 lg:col-span-2 lg:flex-col lg:text-right">
+                <span>{localized?.category || guide.category}</span>
+                <span>{localized?.readTime || guide.readTime}</span>
               </div>
-              <div className="mt-5 pt-3 border-t border-[var(--border-hairline-subtle)] flex items-center justify-between text-xs text-[var(--text-muted)]">
-                <span className="font-mono text-[10px] text-[var(--text-muted)]">
-                  {t.guides.article.lastVerifiedPrefix} {guide.lastVerified}
-                </span>
-                <LocalizedLink
-                  href={`/guides/${guide.slug}`}
-                  className="text-xs font-medium text-[var(--brand-accent-deep)] hover:underline inline-flex items-center gap-1"
-                >
-                  {t.guides.index.readGuide}
+              <h2 className="text-2xl leading-tight font-bold decoration-2 underline-offset-4 group-hover:underline lg:col-span-5">
+                <LocalizedLink href={`/guides/${guide.slug}`} className="focus-ring rounded after:absolute after:inset-0">
+                  {localized?.title || guide.title}
                 </LocalizedLink>
+              </h2>
+              <div className="lg:col-span-5">
+                <p className="text-base text-[var(--text-body)]">{localized?.description || guide.description}</p>
+                <p className="mt-2 text-sm text-[var(--text-muted)]">{t.guides.article.lastVerifiedPrefix} {guide.lastVerified}</p>
               </div>
             </article>
           );
         })}
       </div>
 
-      {/* Tools Reference */}
-      <section className="pt-10 border-t border-[var(--border-hairline)]">
-        <h2 className="text-lg font-bold tracking-tight text-[var(--text-ink)] mb-4">
-          {t.guides.article.relatedToolsHeading}
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <section className="mt-20 sm:mt-28" aria-labelledby="guide-tools-heading">
+        <h2 id="guide-tools-heading" className="t-section">{t.guides.article.relatedToolsHeading}</h2>
+        <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {toolRegistry.slice(0, 3).map((tool) => (
             <ToolCard
               key={tool.id}
-              title={tool.title}
-              description={tool.description}
+              toolId={tool.id}
+              category={tool.category}
+              title={getToolTitle(t, tool.id, tool.title)}
+              description={getToolDescription(locale, tool.id, tool.description)}
               href={tool.href}
-              categoryLabel={tool.categoryLabel}
               badge={tool.badge}
               status={tool.status}
             />
@@ -105,4 +66,3 @@ export default function GuidesContent() {
     </div>
   );
 }
-

@@ -127,7 +127,7 @@ export default function DescriptionGenerator({}: DescriptionGeneratorProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-ink)] underline font-medium cursor-pointer"
+              className="text-xs text-[var(--text-muted)] hover:text-[var(--text-ink)] underline font-medium cursor-pointer"
             >
               {dg.buttonReset}
             </button>
@@ -146,7 +146,7 @@ export default function DescriptionGenerator({}: DescriptionGeneratorProps) {
                   onClick={() => handleSelectTemplate(tpl.id)}
                   className={`px-3 py-2 rounded-xl text-xs font-medium border text-left transition cursor-pointer ${
                     activeTemplate === tpl.id
-                      ? 'border-[var(--brand-accent)] bg-[var(--brand-accent-soft)] text-[var(--brand-accent-deep)] font-semibold shadow-xs'
+                      ? 'border-[var(--brand-accent)] bg-[var(--brand-accent-soft)] text-[var(--brand-accent-deep)] font-semibold'
                       : 'bg-[var(--bg-canvas-elevated)] text-[var(--text-muted)] border-[var(--border-hairline)] hover:border-[var(--border-hairline-strong)] hover:text-[var(--text-ink)]'
                   }`}
                 >
@@ -176,7 +176,7 @@ export default function DescriptionGenerator({}: DescriptionGeneratorProps) {
                 {dg.hookSummaryLabel}
               </label>
               <span
-                className={`text-[10px] font-mono ${
+                className={`text-sm tabular-nums ${
                   options.hookSummary.length > 200 ? 'text-amber-400 font-semibold' : 'text-[var(--text-muted)]'
                 }`}
               >
@@ -207,7 +207,7 @@ export default function DescriptionGenerator({}: DescriptionGeneratorProps) {
                 }))
               }
               placeholder={dg.keyPointsPlaceholder}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--border-control)] bg-[var(--bg-canvas-subtle)] text-[var(--text-ink)] focus:outline-none focus:border-[var(--brand-accent)] font-mono text-[11px] leading-relaxed"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--border-control)] bg-[var(--bg-canvas-subtle)] text-[var(--text-ink)] focus:outline-none focus:border-[var(--brand-accent)] text-sm tabular-nums leading-relaxed"
             />
           </div>
 
@@ -221,7 +221,7 @@ export default function DescriptionGenerator({}: DescriptionGeneratorProps) {
               value={options.timestamps}
               onChange={(e) => setOptions((prev) => ({ ...prev, timestamps: e.target.value }))}
               placeholder={dg.timestampsPlaceholder}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--border-control)] bg-[var(--bg-canvas-subtle)] text-[var(--text-ink)] focus:outline-none focus:border-[var(--brand-accent)] font-mono text-[11px] leading-relaxed"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-[var(--border-control)] bg-[var(--bg-canvas-subtle)] text-[var(--text-ink)] focus:outline-none focus:border-[var(--brand-accent)] text-sm tabular-nums leading-relaxed"
             />
           </div>
 
@@ -327,15 +327,15 @@ export default function DescriptionGenerator({}: DescriptionGeneratorProps) {
       results={
         <div className="space-y-6">
           {/* 5,000-Character Capacity & Copy Bar */}
-          <div className="p-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] shadow-[var(--shadow-whisper)] space-y-3">
+          <div className="p-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <span className="text-[11px] font-mono text-[var(--text-muted)] block">
+                <span className="text-sm tabular-nums text-[var(--text-muted)] block">
                   {dg.charCountLabel}
                 </span>
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span
-                    className={`text-2xl font-black font-mono tracking-tight ${
+                    className={`text-2xl font-extrabold tabular-nums tracking-tight ${
                       result.isOverLimit
                         ? 'text-[var(--state-error-text)]'
                         : isWarningLimit
@@ -345,7 +345,7 @@ export default function DescriptionGenerator({}: DescriptionGeneratorProps) {
                   >
                     {result.totalChars.toLocaleString()}
                   </span>
-                  <span className="text-xs text-[var(--text-muted)] font-mono">/ 5,000 characters</span>
+                  <span className="text-xs text-[var(--text-muted)] tabular-nums">/ 5,000 characters</span>
                 </div>
               </div>
 
@@ -394,7 +394,7 @@ export default function DescriptionGenerator({}: DescriptionGeneratorProps) {
                   style={{ width: `${charPercentage}%` }}
                 />
               </div>
-              <div className="flex justify-between items-center text-[10px] font-mono text-[var(--text-muted)]">
+              <div className="flex justify-between items-center text-sm tabular-nums text-[var(--text-muted)]">
                 <span>0</span>
                 {result.isOverLimit ? (
                   <span className="text-[var(--state-error-text)] font-bold">{dg.charLimitExceeded}</span>
@@ -409,8 +409,8 @@ export default function DescriptionGenerator({}: DescriptionGeneratorProps) {
           </div>
 
           {/* Above-The-Fold Preview Card */}
-          <div className="p-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] shadow-[var(--shadow-whisper)] space-y-2">
-            <div className="flex items-center justify-between text-[11px] font-mono">
+          <div className="p-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-2">
+            <div className="flex items-center justify-between text-sm tabular-nums">
               <span className="font-semibold text-[var(--brand-accent-deep)]">
                 {dg.foldIndicatorLabel}
               </span>
@@ -425,12 +425,12 @@ export default function DescriptionGenerator({}: DescriptionGeneratorProps) {
           </div>
 
           {/* Full Formatted Description Preview (YouTube Studio card style) */}
-          <div className="p-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] shadow-[var(--shadow-whisper)] space-y-3">
+          <div className="p-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-[var(--text-ink)]">
                 {dg.previewHeading}
               </span>
-              <span className="text-[11px] font-mono text-[var(--text-muted)]">
+              <span className="text-sm tabular-nums text-[var(--text-muted)]">
                 YouTube Studio Ready
               </span>
             </div>

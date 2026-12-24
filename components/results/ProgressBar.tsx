@@ -33,7 +33,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         <div className="flex items-center justify-between text-xs font-medium">
           {label && <span className="text-[var(--text-ink)]">{label}</span>}
           {showPercent && (
-            <span className="font-mono tabular-nums text-[var(--text-muted)] ml-auto">
+            <span className="tabular-nums text-[var(--text-muted)] ml-auto">
               {clamped}%
             </span>
           )}

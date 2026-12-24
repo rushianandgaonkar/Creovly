@@ -19,13 +19,13 @@ export interface NavItem {
   isFlagship?: boolean;
 }
 
-export type ToolCategory = 'thumbnail' | 'title' | 'money-growth' | 'publishing' | 'shorts';
+export type ToolCategory = 'thumbnail' | 'title' | 'money-growth';
 
 export type ToolStatus = 'planned' | 'preview' | 'available';
-export type HeroTone = 'blue' | 'violet' | 'teal' | 'rose' | 'amber' | 'indigo';
+/** Colour coding shared by the menu, home panels, cards and page headers (see [data-cat] in globals.css). */
+export type HeroTone = 'thumbnail' | 'title' | 'money-growth' | 'publishing';
 
 export interface ToolDefinition {
-  heroTone?: HeroTone;
   id: string;
   title: string;
   /** Shorter <title> for search results (≤50 chars; layout adds " | Creovly"). */

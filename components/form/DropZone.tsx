@@ -89,7 +89,7 @@ export const DropZone: React.FC<DropZoneProps> = ({
   return (
     <div className={`flex flex-col gap-2 w-full ${className}`}>
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-[var(--text-ink)] select-none">
+        <span className="text-sm font-semibold text-[var(--text-ink)] select-none">
           {effectiveLabel}
         </span>
         {effectivePrivacyNote && (
@@ -167,11 +167,11 @@ export const DropZone: React.FC<DropZoneProps> = ({
             <span className="text-xs font-medium text-[var(--text-body)]">
               {t.common.dropzone.sampleButtonPrefix}
             </span>
-            <span className="text-[10px] font-mono text-[var(--brand-accent-deep)] font-medium">
+            <span className="text-xs text-[var(--text-muted)]">
               {t.common.dropzone.oneClickTest}
             </span>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,12.5rem),1fr))] gap-2">
             {samples.map((sample) => {
               const isCurrentLoading = loadingSampleId === sample.id;
               return (
@@ -194,11 +194,11 @@ export const DropZone: React.FC<DropZoneProps> = ({
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="block text-xs font-medium text-[var(--text-ink)] truncate group-hover:text-[var(--brand-accent-deep)]">
+                    <span className="block text-sm font-medium text-[var(--text-ink)] truncate group-hover:text-[var(--brand-accent-deep)]">
                       {isCurrentLoading ? 'Loading…' : sample.label}
                     </span>
                     {sample.category && (
-                      <span className="block text-[10px] font-mono text-[var(--text-muted)] truncate">
+                      <span className="block text-xs tabular-nums text-[var(--text-muted)]">
                         {sample.category}
                       </span>
                     )}

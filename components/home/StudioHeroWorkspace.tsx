@@ -1,340 +1,105 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useI18n, LocalizedLink } from '@/lib/i18n';
+import { useState } from 'react';
+import { Check, TriangleAlert } from 'lucide-react';
+import ColorBars from '@/components/ui/ColorBars';
+import { useI18n } from '@/lib/i18n';
 
-interface ThumbnailPreset {
-  id: string;
-  name: string;
-  src: string;
-  aspect: string;
-  size: string;
-  timestamp: string;
-  format: '16:9' | '9:16';
-}
+const PHONE_CUTOFF = 50;
+const TITLE_LIMIT = 100;
 
+/** Working preview: type a title and see where a phone feed cuts it, next to a sample thumbnail. */
 export default function StudioHeroWorkspace() {
   const { t } = useI18n();
   const ws = t.home.studioWorkspace;
 
-  const presets: ThumbnailPreset[] = [
-    {
-      id: 'workflow',
-      name: ws.presetWorkflow,
-      src: '/examples/compressor-source.webp',
-      aspect: '1280 × 720 HD',
-      size: '1.1 MB JPEG',
-      timestamp: '14:20',
-      format: '16:9',
-    },
-    {
-      id: 'framing',
-      name: ws.presetFraming,
-      src: '/examples/thumbnail-source.webp',
-      aspect: '1280 × 720 HD',
-      size: '1.3 MB JPEG',
-      timestamp: '08:45',
-      format: '16:9',
-    },
-    {
-      id: 'shorts',
-      name: ws.presetShorts,
-      src: '/examples/shorts-source.webp',
-      aspect: '1080 × 1920 (9:16)',
-      size: '890 KB JPEG',
-      timestamp: '00:54',
-      format: '9:16',
-    },
+  const samples = [
+    { name: ws.presetWorkflow, title: ws.sampleTitle1, src: '/examples/thumb-podcast.webp', width: 1280, height: 720, time: '14:20' },
+    { name: ws.presetFraming, title: ws.sampleTitle2, src: '/examples/thumb-camera.webp', width: 1280, height: 720, time: '08:45' },
+    { name: ws.presetShorts, title: ws.sampleTitle3, src: '/examples/shorts-source.webp', width: 1080, height: 1920, time: '00:54' },
   ];
+  const [active, setActive] = useState(0);
+  const [draft, setDraft] = useState<string | null>(null);
+  const sample = samples[active];
+  const title = draft ?? sample.title;
+  const length = title.length;
+  const landscape = sample.width > sample.height;
 
-  const titlePresets = [
-    ws.sampleTitle1,
-    ws.sampleTitle2,
-    ws.sampleTitle3,
+  const checks = [
+    { label: ws.checkAspect, ok: landscape },
+    { label: ws.checkHook, ok: length > 0 && length <= PHONE_CUTOFF },
   ];
-
-  const [selectedTitleIdx, setSelectedTitleIdx] = useState<number | null>(0);
-  const [customTitle, setCustomTitle] = useState<string | null>(null);
-  const activeTitle =
-    customTitle !== null
-      ? customTitle
-      : titlePresets[selectedTitleIdx ?? 0] || titlePresets[0];
-
-  const [activePresetId, setActivePresetId] = useState<string>('workflow');
-  const activePreset = presets.find(p => p.id === activePresetId) || presets[0];
-
-  const [checklist, setChecklist] = useState({
-    resolution: true,
-    fileSize: true,
-    safeZone: true,
-    audioDisclosure: true,
-    descriptionChapters: true,
-  });
-
-  const toggleCheck = (key: keyof typeof checklist) => {
-    setChecklist(prev => ({ ...prev, [key]: !prev[key] }));
-  };
-
-  const titleLength = activeTitle.length;
-  const isHookSafe = titleLength <= 50;
-  const titleStatusText = isHookSafe
-    ? ws.statusOptimal
-    : titleLength <= 70
-    ? ws.statusTruncates
-    : ws.statusExceeds;
-
-  const totalChecks = 6;
-  const passedChecks =
-    Object.values(checklist).filter(Boolean).length + (isHookSafe ? 1 : 0);
-
-  const formattedCharsCount = ws.charsCount.replace('{count}', String(titleLength));
-  const formattedReadyCount = ws.readyCount
-    .replace('{passed}', String(passedChecks))
-    .replace('{total}', String(totalChecks));
 
   return (
-    <div
-      data-ui
-      className="w-full rounded-2xl border border-[var(--border-hairline-strong)] bg-zinc-950 text-zinc-100 shadow-[var(--shadow-floating)] overflow-hidden text-left"
-    >
-      {/* Studio Top Window Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-zinc-900/90 border-b border-zinc-800 text-xs">
-        <span className="font-semibold text-zinc-200">
-          {ws.title}{' '}
-          <span className="text-zinc-400 font-normal">{ws.projectDraft}</span>
-        </span>
-
-        <LocalizedLink
-          href="/studio"
-          className="text-xs font-semibold text-white bg-orange-700 hover:bg-orange-800 px-2.5 py-1 rounded transition-colors"
-        >
-          {ws.openStudio}
-        </LocalizedLink>
+    <div className="min-w-0">
+      <div className="relative aspect-video overflow-clip rounded-xl bg-[var(--mast-bg)]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          key={sample.src}
+          src={sample.src}
+          alt={ws.previewAlt}
+          width={sample.width}
+          height={sample.height}
+          fetchPriority="high"
+          className={`h-full w-full ${landscape ? 'object-cover' : 'object-contain'}`}
+        />
+        <span className="absolute right-3 bottom-3 rounded bg-black/85 px-1.5 py-0.5 text-xs font-semibold text-white tabular-nums">{sample.time}</span>
+        <span className="absolute bottom-3 left-3 rounded bg-black/85 px-1.5 py-0.5 font-mono text-xs text-white">{sample.width} × {sample.height}</span>
+        <ColorBars key={active} className="test-card" />
       </div>
 
-      {/* Main 3-Column Studio Workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-zinc-800/80">
-        {/* Column 1: Metadata & Title Stress-Tester (4 cols) */}
-        <div className="lg:col-span-4 p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xs font-semibold text-zinc-400">
-              {ws.colTitle}
-            </h2>
-            <span
-              className={`text-xs font-semibold px-2 py-0.5 rounded ${
-                isHookSafe
-                  ? 'bg-emerald-500/15 text-emerald-300'
-                  : 'bg-amber-500/15 text-amber-300'
-              }`}
-            >
-              {formattedCharsCount}
-            </span>
-          </div>
-
-          <div className="space-y-2">
-            <label htmlFor="hero-studio-title" className="text-xs text-zinc-300 font-medium block">
-              {ws.videoTitleLabel}
-            </label>
-            <input
-              id="hero-studio-title"
-              type="text"
-              value={activeTitle}
-              onChange={e => {
-                setCustomTitle(e.target.value);
-                setSelectedTitleIdx(null);
-              }}
-              className="w-full px-3 py-2 text-sm bg-zinc-900 border border-zinc-500 rounded-lg text-white"
-              placeholder={ws.titlePlaceholder}
-            />
-            <p className="text-[11px] text-zinc-400 flex items-center justify-between">
-              <span>{titleStatusText}</span>
-              {isHookSafe ? (
-                <span className="text-emerald-400 font-medium">{ws.badgeOptimal}</span>
-              ) : (
-                <span className="text-amber-400 font-medium">{ws.badgeReviewHook}</span>
-              )}
-            </p>
-          </div>
-
-          {/* Quick Preset Selector */}
-          <div className="space-y-1.5 pt-1">
-            <span className="text-xs font-medium text-zinc-400 block">
-              {ws.sampleTitlesLabel}
-            </span>
-            <div className="flex flex-col gap-1.5">
-              {titlePresets.map((preset, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => {
-                    setSelectedTitleIdx(idx);
-                    setCustomTitle(null);
-                  }}
-                  className={`text-left text-xs px-2.5 py-1.5 rounded transition-colors truncate ${
-                    activeTitle === preset
-                      ? 'bg-zinc-800 text-orange-300 border border-zinc-700'
-                      : 'bg-zinc-900/60 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
-                  }`}
-                >
-                  {preset}
-                </button>
-              ))}
-            </div>
-          </div>
+      <div className="mt-5">
+        <div className="flex items-baseline justify-between gap-4">
+          <label htmlFor="hero-studio-title" className="text-sm font-semibold text-[var(--text-ink)]">{ws.videoTitleLabel}</label>
+          <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">{ws.charsCount.replace('{count}', String(length))}</span>
         </div>
+        <input
+          id="hero-studio-title"
+          type="text"
+          value={title}
+          onChange={(event) => setDraft(event.target.value)}
+          placeholder={ws.titlePlaceholder}
+          aria-describedby="hero-title-status"
+          className="focus-ring mt-2 h-12 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas-elevated)] px-3.5 text-base font-medium text-[var(--text-ink)] placeholder:text-[var(--text-muted)]"
+        />
 
-        {/* Column 2: 16:9 Thumbnail Canvas (5 cols) */}
-        <div className="lg:col-span-5 p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xs font-semibold text-zinc-400">
-              {ws.colThumbnail}
-            </h2>
-            <span className="text-xs text-zinc-400">{activePreset.aspect}</span>
-          </div>
-
-          {/* Thumbnail Preview Screen */}
-          <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-black border border-zinc-700/80 shadow-inner group">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={activePreset.src}
-              alt={ws.previewAlt}
-              width={640}
-              height={360}
-              className={`w-full h-full ${
-                activePreset.format === '9:16'
-                  ? 'object-contain bg-zinc-950'
-                  : 'object-cover'
-              }`}
-              decoding="async"
-            />
-
-            {/* Platform Badges Overlay */}
-            <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 z-10">
-              <span className="px-2 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-emerald-500/40 text-[11px] font-semibold text-emerald-300">
-                {activePreset.size}
-              </span>
-              <span className="px-1.5 py-0.5 rounded bg-black/80 text-[11px] text-zinc-300">
-                {ws.badgeHdPass}
-              </span>
-            </div>
-
-            {/* Bottom-right YouTube Timestamp */}
-            <div className="absolute bottom-2.5 right-2.5 z-10 px-1.5 py-0.5 rounded bg-black/90 text-white font-medium text-[11px] tracking-tight">
-              {activePreset.timestamp}
-            </div>
-          </div>
-
-          {/* Switch Format / Artwork Preset */}
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-zinc-400">
-              {ws.previewStyleLabel}
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {presets.map(preset => (
-                <button
-                  key={preset.id}
-                  type="button"
-                  onClick={() => setActivePresetId(preset.id)}
-                  className={`text-xs px-2 py-1 rounded transition-colors ${
-                    activePreset.id === preset.id
-                      ? 'bg-orange-700 text-white font-medium'
-                      : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'
-                  }`}
-                >
-                  {preset.name}
-                </button>
-              ))}
-            </div>
-          </div>
+        {/* Character ruler: the first half is what a phone feed shows. */}
+        <div className="relative mt-3 h-2 overflow-clip rounded-sm bg-[var(--bg-canvas-inset)]" aria-hidden="true">
+          <div
+            className={`h-full origin-left transition-transform duration-200 ${length <= PHONE_CUTOFF ? 'bg-[var(--bar-green)]' : 'bg-[var(--bar-yellow)]'}`}
+            style={{ transform: `scaleX(${Math.min(length / TITLE_LIMIT, 1)})` }}
+          />
+          <span className="absolute inset-y-0 left-1/2 w-0.5 bg-[var(--text-ink)]" />
         </div>
+        <p id="hero-title-status" className="mt-2 text-sm text-[var(--text-body)]">
+          {length <= PHONE_CUTOFF ? ws.statusOptimal : length <= 70 ? ws.statusTruncates : ws.statusExceeds}
+        </p>
+      </div>
 
-        {/* Column 3: 11-point Pre-Publish Checklist (3 cols) */}
-        <div className="lg:col-span-3 p-5 space-y-4 bg-zinc-900/40 flex flex-col justify-between">
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xs font-semibold text-zinc-400">
-                {ws.colChecklist}
-              </h2>
-              <span className="text-xs font-bold text-emerald-400">
-                {formattedReadyCount}
-              </span>
-            </div>
-
-            {/* Mini Checklist */}
-            <div className="space-y-2 text-xs">
-              <button
-                type="button"
-                onClick={() => toggleCheck('resolution')}
-                className="w-full flex items-center justify-between text-left p-1.5 rounded hover:bg-zinc-800/60"
-              >
-                <span className="text-zinc-300 truncate">{ws.checkAspect}</span>
-                <span className={checklist.resolution ? 'text-emerald-400 font-bold' : 'text-zinc-400'}>
-                  {checklist.resolution ? ws.badgePass : ws.badgeSkip}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => toggleCheck('fileSize')}
-                className="w-full flex items-center justify-between text-left p-1.5 rounded hover:bg-zinc-800/60"
-              >
-                <span className="text-zinc-300 truncate">{ws.checkFileSize}</span>
-                <span className={checklist.fileSize ? 'text-emerald-400 font-bold' : 'text-zinc-400'}>
-                  {checklist.fileSize ? ws.badgePass : ws.badgeSkip}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => toggleCheck('safeZone')}
-                className="w-full flex items-center justify-between text-left p-1.5 rounded hover:bg-zinc-800/60"
-              >
-                <span className="text-zinc-300 truncate">{ws.checkSafeZone}</span>
-                <span className={checklist.safeZone ? 'text-emerald-400 font-bold' : 'text-zinc-400'}>
-                  {checklist.safeZone ? ws.badgePass : ws.badgeSkip}
-                </span>
-              </button>
-
-              <div className="flex items-center justify-between p-1.5 text-zinc-300">
-                <span className="truncate">{ws.checkHook}</span>
-                <span className={isHookSafe ? 'text-emerald-400 font-bold' : 'text-amber-400 font-bold'}>
-                  {isHookSafe ? ws.badgePass : ws.badgeWarn}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => toggleCheck('audioDisclosure')}
-                className="w-full flex items-center justify-between text-left p-1.5 rounded hover:bg-zinc-800/60"
-              >
-                <span className="text-zinc-300 truncate">{ws.checkAudio}</span>
-                <span className={checklist.audioDisclosure ? 'text-emerald-400 font-bold' : 'text-zinc-400'}>
-                  {checklist.audioDisclosure ? ws.badgePass : ws.badgeSkip}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => toggleCheck('descriptionChapters')}
-                className="w-full flex items-center justify-between text-left p-1.5 rounded hover:bg-zinc-800/60"
-              >
-                <span className="text-zinc-300 truncate">{ws.checkChapters}</span>
-                <span className={checklist.descriptionChapters ? 'text-emerald-400 font-bold' : 'text-zinc-400'}>
-                  {checklist.descriptionChapters ? ws.badgePass : ws.badgeSkip}
-                </span>
-              </button>
-            </div>
-          </div>
-
-          {/* Action Button */}
-          <div className="pt-3 border-t border-zinc-800">
-            <LocalizedLink
-              href="/studio"
-              className="w-full flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 transition-colors shadow"
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-[var(--border-hairline)] pt-4">
+        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium" aria-live="polite">
+          {checks.map((check) => (
+            <li key={check.label} className={`flex items-center gap-1.5 ${check.ok ? 'text-[var(--state-success-text)]' : 'text-[var(--state-warning-text)]'}`}>
+              {check.ok ? <Check className="h-4 w-4" aria-hidden="true" /> : <TriangleAlert className="h-4 w-4" aria-hidden="true" />}
+              {check.label}
+              <span className="sr-only">: {check.ok ? ws.badgePass : ws.badgeWarn}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="flex gap-2" role="group" aria-label={ws.previewStyleLabel}>
+          {samples.map((item, index) => (
+            <button
+              key={item.src}
+              type="button"
+              aria-label={item.name}
+              aria-pressed={active === index}
+              onClick={() => { setActive(index); setDraft(null); }}
+              className="focus-ring h-10 w-16 cursor-pointer overflow-clip rounded-md opacity-60 transition-opacity hover:opacity-100 aria-pressed:opacity-100 aria-pressed:outline-2 aria-pressed:outline-offset-2 aria-pressed:outline-[var(--text-ink)]"
             >
-              {ws.exportZip}
-            </LocalizedLink>
-          </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={item.src} alt="" width={64} height={40} className="h-full w-full object-cover" />
+            </button>
+          ))}
         </div>
       </div>
     </div>

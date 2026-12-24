@@ -24,7 +24,7 @@ function Switch({
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
         className={cn(
-          "pointer-events-none block h-4 w-4 rounded-full bg-white shadow-sm ring-0"
+          "pointer-events-none block h-4 w-4 rounded-full bg-white ring-0"
         )}
       />
     </SwitchPrimitive.Root>

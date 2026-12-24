@@ -2,6 +2,7 @@
 
 import React from 'react';
 import PageHero from '@/components/ui/PageHero';
+import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import { useI18n, LocalizedLink } from '@/lib/i18n';
 
 export default function TermsContent() {
@@ -10,95 +11,79 @@ export default function TermsContent() {
   const sections = terms.sections;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[var(--text-muted)] mb-6">
-        <LocalizedLink href="/" className="hover:text-[var(--text-ink)] transition-colors">
-          {t.tools.shell.breadcrumbHome}
-        </LocalizedLink>
-        <span aria-hidden="true" className="text-[var(--text-faint)]">/</span>
-        <span className="text-[var(--text-ink)] font-semibold" aria-current="page">
-          {terms.heading}
-        </span>
-      </nav>
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <Breadcrumbs items={[{ label: terms.heading }]} />
 
-      <PageHero tone="indigo" className="mb-12">
-        <p className="text-xs text-[var(--text-muted)] mb-2">{terms.lastUpdated}</p>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-ink)]">
+      <PageHero className="mb-4">
+        <h1 className="t-page">
           {terms.heading}
         </h1>
-        <p className="mt-3 text-sm sm:text-base text-[var(--text-body)] leading-relaxed">
-          {terms.subheading}
-        </p>
+        <p className="mt-3 max-w-[66ch] text-base text-[var(--text-body)] sm:text-lg">{terms.subheading}</p>
+        <p className="mt-4 text-sm text-[var(--text-body)]">{terms.lastUpdated}</p>
       </PageHero>
 
-      <div className="space-y-10 text-sm text-[var(--text-body)] leading-relaxed">
+      <div>
         {/* Purpose */}
-        <section className="p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3">
-          <h2 className="text-base font-semibold text-[var(--text-ink)]">
-            {sections.purposeTitle}
-          </h2>
-          <p>{sections.purposeBody}</p>
+        <section className="doc-section is-tight">
+          <div className="doc-head"><h2 className="t-title">{sections.purposeTitle}</h2></div>
+          <div className="doc-body doc-prose"><p>{sections.purposeBody}</p>
+        </div>
         </section>
 
         {/* Intellectual Property */}
-        <section className="p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3">
-          <h2 className="text-base font-semibold text-[var(--text-ink)]">
-            {sections.ipTitle}
-          </h2>
-          <p>
+        <section className="doc-section is-tight">
+          <div className="doc-head"><h2 className="t-title">{sections.ipTitle}</h2></div>
+          <div className="doc-body doc-prose"><p>
             <strong>{sections.ipOwnershipHeading}</strong> {sections.ipOwnershipBody}
           </p>
           <p>{sections.ipProcessingBody}</p>
+        </div>
         </section>
 
         {/* Disclaimers & Mathematical Scenarios */}
-        <section className="p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3">
-          <h2 className="text-base font-semibold text-[var(--text-ink)]">
-            {sections.disclaimerTitle}
-          </h2>
-          <p>{sections.disclaimerBody}</p>
-          <ul className="list-disc pl-5 space-y-1.5 text-xs text-[var(--text-muted)]">
+        <section className="doc-section is-tight">
+          <div className="doc-head"><h2 className="t-title">{sections.disclaimerTitle}</h2></div>
+          <div className="doc-body doc-prose"><p>{sections.disclaimerBody}</p>
+          <ul className="list-disc space-y-1.5 pl-5">
             <li>{sections.disclaimerItem1}</li>
             <li>{sections.disclaimerItem2}</li>
             <li>{sections.disclaimerItem3}</li>
           </ul>
+        </div>
         </section>
 
         {/* Platform Trademark Notice */}
-        <section className="p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3">
-          <h2 className="text-base font-semibold text-[var(--text-ink)]">
-            {sections.trademarksTitle}
-          </h2>
-          <p>{sections.trademarksBody1}</p>
-          <p className="text-xs text-[var(--text-muted)]">
+        <section className="doc-section is-tight">
+          <div className="doc-head"><h2 className="t-title">{sections.trademarksTitle}</h2></div>
+          <div className="doc-body doc-prose"><p>{sections.trademarksBody1}</p>
+          <p>
             {sections.trademarksBody2}
           </p>
+        </div>
         </section>
 
         {/* Limitation of Liability */}
-        <section className="p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3">
-          <h2 className="text-base font-semibold text-[var(--text-ink)]">
-            {sections.liabilityTitle}
-          </h2>
-          <p>{sections.liabilityBody}</p>
+        <section className="doc-section is-tight">
+          <div className="doc-head"><h2 className="t-title">{sections.liabilityTitle}</h2></div>
+          <div className="doc-body doc-prose"><p>{sections.liabilityBody}</p>
+        </div>
         </section>
 
         {/* Contact */}
-        <section className="p-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3">
-          <h2 className="text-base font-semibold text-[var(--text-ink)]">
-            {sections.contactTitle}
-          </h2>
-          <p>
+        <section className="doc-section is-tight">
+          <div className="doc-head"><h2 className="t-title">{sections.contactTitle}</h2></div>
+          <div className="doc-body doc-prose"><p>
             {sections.contactBodyPrefix}
-            <a href="mailto:support@creovly.com" className="text-[var(--brand-accent-deep)] font-medium hover:underline">
+            <a href="mailto:support@creovly.com" className="text-link focus-ring rounded">
               support@creovly.com
             </a>
             {sections.contactBodyMid}
-            <LocalizedLink href="/contact" className="text-[var(--brand-accent-deep)] font-medium hover:underline">
+            <LocalizedLink href="/contact" className="text-link focus-ring rounded">
               {sections.contactFormLink}
             </LocalizedLink>
             .
           </p>
+        </div>
         </section>
       </div>
     </div>

@@ -65,7 +65,7 @@ function SizeCard({ videoId, size, label }: { videoId: string; size: ThumbnailSi
     <li className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] p-3 space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-sm font-semibold text-[var(--text-ink)]">{label}</h3>
-        <span className="text-xs font-mono text-[var(--text-muted)]">
+        <span className="text-sm tabular-nums text-[var(--text-muted)]">
           {size.width} × {size.height}
         </span>
       </div>
@@ -105,8 +105,8 @@ function SizeCard({ videoId, size, label }: { videoId: string; size: ThumbnailSi
           </a>
         </div>
       )}
-      {download === 'fallback' && <p className="text-[11px] text-[var(--text-body)]">{d.fallbackNote}</p>}
-      {copy === 'failed' && <p className="text-[11px] text-[var(--state-error)]">{d.copyFailed}</p>}
+      {download === 'fallback' && <p className="text-xs text-[var(--text-body)]">{d.fallbackNote}</p>}
+      {copy === 'failed' && <p className="text-xs text-[var(--state-error)]">{d.copyFailed}</p>}
       <p role="status" aria-live="polite" className="sr-only">
         {copy === 'copied' ? d.copied : ''}
       </p>
@@ -143,7 +143,7 @@ export default function ThumbnailDownloader() {
             error={video.trim() && !videoId ? d.videoError : undefined}
             hint={videoId ? fillTemplate(d.videoFound, { id: videoId }) : undefined}
           />
-          {!video.trim() && <p className="-mt-4 text-[11px] text-[var(--text-muted)]">{d.videoHint}</p>}
+          {!video.trim() && <p className="-mt-4 text-xs text-[var(--text-muted)]">{d.videoHint}</p>}
 
           {videoId && (
             <section aria-labelledby="thumb-dl-sizes" className="space-y-3">

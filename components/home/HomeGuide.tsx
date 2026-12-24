@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react';
 import { toolRegistry } from '@/config/site';
 
 const availableCount = toolRegistry.filter((tool) => tool.status === 'available').length;
@@ -17,32 +18,24 @@ const items = [
   },
   {
     q: 'Where do I start?',
-    a: 'Pick a single tool from the carousel above for a quick job, or open Publish Studio to prepare a title, description and thumbnail together and export them as a ZIP.',
+    a: 'Pick a single tool from the lists above for a quick job, or open Publish Studio to prepare a title, description and thumbnail together and export them as a ZIP.',
   },
 ];
 
 export default function HomeGuide() {
   return (
-    <section
-      aria-labelledby="home-guide-heading"
-      className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-[var(--border-hairline)]"
-    >
-      <h2
-        id="home-guide-heading"
-        className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-ink)] mb-6"
-      >
-        Common questions
-      </h2>
-      <dl className="space-y-5">
-        {items.map((item) => (
-          <div key={item.q}>
-            <dt className="text-base font-semibold text-[var(--text-ink)]">{item.q}</dt>
-            <dd className="mt-1 text-sm sm:text-base leading-relaxed text-[var(--text-body)]">
-              {item.a}
-            </dd>
-          </div>
-        ))}
-      </dl>
+    <section aria-labelledby="home-guide-heading" className="mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:pb-32">
+      <div className="doc-section">
+        <h2 id="home-guide-heading" className="doc-head t-section">Common questions</h2>
+        <div className="doc-body">
+          {items.map((item, index) => (
+            <details key={item.q} className="fold" open={index === 0}>
+              <summary>{item.q}<Plus className="h-5 w-5" aria-hidden="true" /></summary>
+              <p className="max-w-[68ch] pb-6 text-base leading-relaxed text-[var(--text-body)]">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

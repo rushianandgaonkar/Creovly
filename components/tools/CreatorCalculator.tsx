@@ -164,7 +164,7 @@ export default function CreatorCalculator({ kind }: { kind: CalculatorKind }) {
           </div>
 
           <div className="flex items-center justify-between pb-2 border-b border-[var(--border-hairline-subtle)]">
-            <span className="text-xs font-mono font-medium text-[var(--text-ink)]">
+            <span className="text-base font-semibold text-[var(--text-ink)]">
               {t.calculator.shared.parametersHeading.replace('{title}', localizedTitle)}
             </span>
             <button
@@ -173,7 +173,7 @@ export default function CreatorCalculator({ kind }: { kind: CalculatorKind }) {
                 clear();
                 setInput({ ...definition.example });
               }}
-              className="text-[11px] font-mono text-[var(--brand-accent-deep)] hover:underline focus-ring cursor-pointer"
+              className="text-sm font-medium text-[var(--brand-accent-deep)] hover:underline focus-ring cursor-pointer"
             >
               {t.calculator.shared.loadExample}
             </button>
@@ -201,7 +201,7 @@ export default function CreatorCalculator({ kind }: { kind: CalculatorKind }) {
             })}
           </div>
 
-          <p className="text-xs text-[var(--text-body)] leading-relaxed">
+          <p className="text-sm text-[var(--text-body)] leading-relaxed">
             {localizedNote}
           </p>
 
@@ -220,7 +220,7 @@ export default function CreatorCalculator({ kind }: { kind: CalculatorKind }) {
             <Button type="submit">{t.calculator.shared.calculateButton}</Button>
           </div>
 
-          <p role="status" className="text-xs text-[var(--text-muted)]">
+          <p role="status" className="text-sm text-[var(--text-muted)]">
             {result
               ? t.calculator.shared.completeStatus
               : t.calculator.shared.initialStatus}
@@ -251,19 +251,19 @@ export default function CreatorCalculator({ kind }: { kind: CalculatorKind }) {
             </div>
 
             <div className="p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] space-y-2">
-              <span className="text-xs font-mono font-medium text-[var(--text-ink)] block">
+              <span className="text-base font-semibold text-[var(--text-ink)] block">
                 {t.calculator.shared.formulaPrefix.trim()}
               </span>
-              <p className="text-xs font-mono text-[var(--text-muted)] break-words">
+              <p className="text-sm tabular-nums text-[var(--text-muted)] break-words">
                 {result.formula}
               </p>
-              <p className="text-xs text-[var(--text-body)] leading-relaxed">
+              <p className="text-sm text-[var(--text-body)] leading-relaxed">
                 {result.explanation}
               </p>
             </div>
           </ResultSummaryPanel>
         ) : (
-          <div className="py-16 text-center text-xs text-[var(--text-muted)] font-mono">
+          <div className="py-16 text-center text-base text-[var(--text-muted)]">
             {t.calculator.shared.initialStatus}
           </div>
         )

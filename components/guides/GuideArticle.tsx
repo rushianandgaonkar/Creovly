@@ -1,16 +1,18 @@
 'use client';
 
 import React from 'react';
+import { ExternalLink, Plus } from 'lucide-react';
 import type { GuideItem } from '@/lib/guides';
 import PageHero from '@/components/ui/PageHero';
-import Badge from '@/components/ui/Badge';
+import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import ToolCard from '@/components/ui/ToolCard';
 import { toolRegistry } from '@/config/site';
 import WorkedExampleCard from './WorkedExampleCard';
 import ActionChecklist from './ActionChecklist';
 import { useI18n, LocalizedLink } from '@/lib/i18n';
 import { getLocalizedGuide } from '@/config/guides-i18n';
-import { translations } from '@/config/i18n';
+import { translations, getToolDescription } from '@/config/i18n';
+import { getToolTitle } from '@/lib/tool-titles';
 import { toolSeoContent } from '@/config/tool-guidance-i18n';
 import { guideLinks } from '@/config/guide-links';
 
@@ -53,201 +55,140 @@ export default function GuideArticle({ guide }: GuideArticleProps) {
     label: locGuide?.officialSources?.[idx]?.label || source.label,
   }));
 
-  return (
-    <article className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-      {/* Navigation Breadcrumbs */}
-      <nav aria-label="Breadcrumb" className="mb-6">
-        <ol className="flex items-center space-x-2 text-xs text-[var(--text-muted)]">
-          <li>
-            <LocalizedLink href="/" className="hover:text-[var(--text-ink)] transition-colors">
-              {t.tools.shell.breadcrumbHome}
-            </LocalizedLink>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <LocalizedLink href="/guides" className="hover:text-[var(--text-ink)] transition-colors">
-              {t.guides.article.breadcrumbGuides}
-            </LocalizedLink>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li className="text-[var(--text-ink)] truncate max-w-[200px] sm:max-w-none">
-            {displayTitle}
-          </li>
-        </ol>
-      </nav>
+  const anchor = (index: number) => `section-${index + 1}`;
 
-      {/* Guide Hero with approved violet tone */}
-      <PageHero tone="violet" className="mb-10">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3 text-xs text-[var(--text-muted)]">
-          <Badge variant="neutral">{displayCategory}</Badge>
-          <span>{displayReadTime}</span>
+  return (
+    <article className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <Breadcrumbs items={[{ label: t.guides.article.breadcrumbGuides, href: '/guides' }, { label: displayTitle }]} />
+
+      <PageHero className="mb-10 sm:mb-14">
+        <h1 className="t-page max-w-[22ch]">{displayTitle}</h1>
+        <p className="mt-4 max-w-[66ch] text-base text-[var(--text-body)] sm:text-lg">{displayDesc}</p>
+        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm text-[var(--text-body)]">
           <span>{t.guides.article.author}</span>
-          <span>
-            {t.guides.article.lastVerifiedPrefix} <time>{guide.lastVerified}</time>
-          </span>
-        </div>
-        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text-ink)] leading-tight">
-          {displayTitle}
-        </h1>
-        <p className="mt-3 text-sm sm:text-base text-[var(--text-body)] leading-relaxed">
-          {displayDesc}
+          <span>{t.guides.article.lastVerifiedPrefix} <time>{guide.lastVerified}</time></span>
+          <span>{displayReadTime}</span>
+          <span>{displayCategory}</span>
         </p>
       </PageHero>
 
-      {companion && (
-        <p className="mb-8 -mt-4 text-sm text-[var(--text-body)]">
-          {guideLinks[locale]?.cta[companion.cta] ?? guideLinks.en.cta[companion.cta]}{' '}
-          {companion.tools.map((slug, i) => {
-            const entry = toolRegistry.find((tool) => tool.slug === slug);
-            if (!entry) return null;
-            return (
-              <React.Fragment key={slug}>
-                {i > 0 && ', '}
-                <LocalizedLink href={entry.href} className="font-medium text-[var(--brand-accent-deep)] underline hover:no-underline">
-                  {(locale === 'en' && englishExactAnchors[slug]) || translations[locale]?.tools?.[slug]?.title || entry.title}
-                </LocalizedLink>
-              </React.Fragment>
-            );
-          })}
-        </p>
-      )}
-
-      {guide.slug === 'youtube-thumbnail-blueprint' && (
-        <section className="mb-10 overflow-x-auto" aria-labelledby="thumb-specs-heading">
-          <h2 id="thumb-specs-heading" className="text-lg font-bold tracking-tight text-[var(--text-ink)] mb-3">
-            {specs.heading}
-          </h2>
-          <table className="w-full text-sm border border-[var(--border-hairline)] rounded-xl overflow-hidden">
-            <tbody className="divide-y divide-[var(--border-hairline)]">
-              {[
-                [specs.recommendedSize, specs.recommendedSizeVal],
-                [specs.aspectRatio, specs.aspectRatioVal],
-                [specs.maxSize, specs.maxSizeVal],
-                [specs.formats, specs.formatsVal],
-              ].map(([label, value]) => (
-                <tr key={label}>
-                  <th scope="row" className="text-left font-medium text-[var(--text-muted)] bg-[var(--bg-canvas-subtle)] px-4 py-2.5 w-2/5">
-                    {label}
-                  </th>
-                  <td className="px-4 py-2.5 font-semibold text-[var(--text-ink)]">{value}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mt-2 text-xs text-[var(--text-muted)]">{specs.note}</p>
-        </section>
-      )}
-
-      {/* Official Documentation Citations */}
-      {displaySources.length > 0 && (
-        <aside
-          aria-label="Official Documentation"
-          className="mb-10 p-5 rounded-xl border border-[var(--border-hairline-strong)] bg-[var(--bg-canvas-subtle)]"
-        >
-          <p className="text-sm font-semibold text-[var(--text-ink)] mb-1">
-            {t.guides.article.verifiedLabel}
-          </p>
-          <p className="text-xs text-[var(--text-muted)] mb-3">
-            {t.guides.article.sourcesDescription}
-          </p>
-          <ul className="space-y-2">
-            {displaySources.map((source, idx) => (
-              <li key={idx} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2 text-xs">
-                <a
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-[var(--brand-accent-deep)] hover:underline inline-flex items-center gap-1"
-                >
-                  {source.label}
-                  <svg aria-hidden="true" className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                    />
-                  </svg>
-                </a>
-                <span className="text-[var(--text-body)]">{source.description}</span>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      )}
-
-      {/* Main Editorial Content */}
-      <div className="space-y-8 text-[var(--text-body)] leading-relaxed text-sm sm:text-base">
-        {displaySections.map((section, idx) => (
-          <section key={idx} className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-[var(--text-ink)]">
-              {section.heading}
-            </h2>
-            <p className="text-sm sm:text-base text-[var(--text-body)] leading-relaxed">
-              {section.body}
+      <div className="gap-x-16 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,21rem)]">
+        <div className="max-w-[46rem] min-w-0 space-y-12 text-lg leading-relaxed text-[var(--text-body)]">
+          {companion && (
+            <p>
+              {guideLinks[locale]?.cta[companion.cta] ?? guideLinks.en.cta[companion.cta]}{' '}
+              {companion.tools.map((slug, i) => {
+                const entry = toolRegistry.find((tool) => tool.slug === slug);
+                if (!entry) return null;
+                return (
+                  <React.Fragment key={slug}>
+                    {i > 0 && ', '}
+                    <LocalizedLink href={entry.href} className="text-link focus-ring rounded">
+                      {(locale === 'en' && englishExactAnchors[slug]) || translations[locale]?.tools?.[slug]?.title || entry.title}
+                    </LocalizedLink>
+                  </React.Fragment>
+                );
+              })}
             </p>
-            {section.keyTakeaway && (
-              <div className="my-3 p-3.5 rounded-lg border-l-2 border-[var(--brand-accent)] bg-[var(--bg-canvas-subtle)] text-xs sm:text-sm text-[var(--text-ink)]">
-                <strong className="font-semibold text-[var(--text-ink)]">{t.guides.article.keyTakeawayPrefix} </strong>
-                {section.keyTakeaway}
-              </div>
-            )}
-          </section>
-        ))}
+          )}
+
+          {guide.slug === 'youtube-thumbnail-blueprint' && (
+            <section aria-labelledby="thumb-specs-heading">
+              <h2 id="thumb-specs-heading" className="t-title text-2xl text-[var(--text-ink)]">{specs.heading}</h2>
+              <table className="mt-3 w-full border-b border-[var(--border-hairline)] text-base">
+                <tbody>
+                  {[
+                    [specs.recommendedSize, specs.recommendedSizeVal],
+                    [specs.aspectRatio, specs.aspectRatioVal],
+                    [specs.maxSize, specs.maxSizeVal],
+                    [specs.formats, specs.formatsVal],
+                  ].map(([label, value]) => (
+                    <tr key={label} className="border-t border-[var(--border-hairline)]">
+                      <th scope="row" className="w-2/5 py-3 pr-4 text-left font-normal">{label}</th>
+                      <td className="py-3 font-semibold text-[var(--text-ink)] tabular-nums">{value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-3 text-base text-[var(--text-muted)]">{specs.note}</p>
+            </section>
+          )}
+
+          {displaySections.map((section, idx) => (
+            <section key={section.heading} id={anchor(idx)} className="scroll-mt-24">
+              <h2 className="t-title text-2xl text-[var(--text-ink)] sm:text-3xl">{section.heading}</h2>
+              <p className="mt-3">{section.body}</p>
+              {section.keyTakeaway && (
+                <p data-cat="publishing" className="cat-field mt-5 rounded-lg p-4 text-base">
+                  <strong className="font-bold">{t.guides.article.keyTakeawayPrefix} </strong>
+                  {section.keyTakeaway}
+                </p>
+              )}
+            </section>
+          ))}
+
+          <WorkedExampleCard example={displayWorkedExample} />
+          <ActionChecklist items={displayChecklist} guideTitle={displayTitle} />
+
+          {displayFaqs.length > 0 && (
+            <section aria-labelledby="guide-faqs-heading">
+              <h2 id="guide-faqs-heading" className="t-title mb-4 text-2xl text-[var(--text-ink)]">{t.tools.shell.faqHeading}</h2>
+              {displayFaqs.map((faq) => (
+                <details key={faq.question} className="fold">
+                  <summary className="focus-ring">
+                    {faq.question}
+                    <Plus className="h-5 w-5" aria-hidden="true" />
+                  </summary>
+                  <p className="pb-6 text-base">{faq.answer}</p>
+                </details>
+              ))}
+            </section>
+          )}
+        </div>
+
+        <aside className="mt-14 space-y-10 text-base lg:sticky lg:top-24 lg:mt-0 lg:self-start">
+          <nav aria-label={displayTitle} className="hidden lg:block">
+            <ol>
+              {displaySections.map((section, idx) => (
+                <li key={section.heading} className="border-t border-[var(--border-hairline)]">
+                  <a href={`#${anchor(idx)}`} className="focus-ring block rounded py-2.5 leading-snug text-[var(--text-body)] hover:text-[var(--text-ink)] hover:underline">{section.heading}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          {displaySources.length > 0 && (
+            <section aria-label="Official Documentation" className="border-t-2 border-[var(--text-ink)] pt-4">
+              <h2 className="t-title text-[var(--text-ink)]">{t.guides.article.verifiedLabel}</h2>
+              <p className="mt-2 text-[var(--text-body)]">{t.guides.article.sourcesDescription}</p>
+              <ul className="mt-4 space-y-4">
+                {displaySources.map((source) => (
+                  <li key={source.url}>
+                    <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-link focus-ring rounded">
+                      {source.label}
+                      <ExternalLink className="ml-1.5 inline h-4 w-4 align-[-2px]" aria-hidden="true" />
+                    </a>
+                    <p className="mt-1 text-sm text-[var(--text-body)]">{source.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </aside>
       </div>
 
-      {/* Worked Example */}
-      <WorkedExampleCard example={displayWorkedExample} />
-
-      {/* Actionable Pre-Publish Checklist */}
-      <ActionChecklist items={displayChecklist} guideTitle={displayTitle} />
-
-      {/* Frequently Asked Questions */}
-      {displayFaqs.length > 0 && (
-        <section className="mt-14 pt-8 border-t border-[var(--border-hairline)]" aria-labelledby="guide-faqs-heading">
-          <div className="mb-6">
-            <h2 id="guide-faqs-heading" className="text-xl font-bold tracking-tight text-[var(--text-ink)]">
-              {t.tools.shell.faqHeading}
-            </h2>
-          </div>
-          <div className="space-y-3">
-            {displayFaqs.map((faq, idx) => (
-              <details
-                key={idx}
-                className="group rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] p-4 open:bg-[var(--bg-canvas-elevated)] transition-colors"
-              >
-                <summary className="cursor-pointer font-semibold text-sm sm:text-base text-[var(--text-ink)] flex items-center justify-between list-none">
-                  <span>{faq.question}</span>
-                  <span className="text-xs text-[var(--text-muted)] group-open:rotate-180 transition-transform ml-2">▼</span>
-                </summary>
-                <p className="mt-3 text-xs sm:text-sm text-[var(--text-body)] leading-relaxed border-t border-[var(--border-hairline)] pt-3">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Related Tools Section */}
       {relatedTools.length > 0 && (
-        <section className="mt-16 pt-10 border-t border-[var(--border-hairline)]">
-          <div className="mb-6">
-            <h2 className="text-xl font-bold tracking-tight text-[var(--text-ink)]">
-              {t.guides.article.relatedToolsHeading}
-            </h2>
-            <p className="text-xs sm:text-sm text-[var(--text-body)] mt-1">
-              {t.guides.article.appliedUtilitiesDesc}
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <section className="mt-20 border-t border-[var(--border-hairline)] pt-12 sm:mt-28" aria-labelledby="guide-tools-heading">
+          <h2 id="guide-tools-heading" className="t-section text-[var(--text-ink)]">{t.guides.article.relatedToolsHeading}</h2>
+          <p className="t-lead mt-3 max-w-[60ch]">{t.guides.article.appliedUtilitiesDesc}</p>
+          <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {relatedTools.map((tool) => (
               <ToolCard
                 key={tool.id}
-                title={tool.title}
-                description={tool.description}
+                toolId={tool.id}
+                category={tool.category}
+                title={getToolTitle(t, tool.id, tool.title)}
+                description={getToolDescription(locale, tool.id, tool.description)}
                 href={tool.href}
-                categoryLabel={tool.categoryLabel}
                 badge={tool.badge}
                 status={tool.status}
               />

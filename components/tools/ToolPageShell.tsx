@@ -1,11 +1,14 @@
 'use client';
 
 import React from 'react';
+import { Download, Plus } from 'lucide-react';
 import ToolCard from '@/components/ui/ToolCard';
 import Alert from '@/components/feedback/Alert';
 import ToolWorkspaceLayout from './ToolWorkspaceLayout';
-import { toolRegistry, categoryHeroTones } from '@/config/site';
+import { toolRegistry } from '@/config/site';
 import PageHero from '@/components/ui/PageHero';
+import Breadcrumbs from '@/components/ui/Breadcrumbs';
+import { toolFacts } from '@/config/tool-facts';
 import type { FAQItem } from '@/types';
 import { toolGuidance } from '@/config/tool-guidance';
 import ToolDemonstration from './ToolDemonstration';
@@ -14,6 +17,7 @@ import { useI18n, LocalizedLink } from '@/lib/i18n';
 import { translations, getToolDescription } from '@/config/i18n';
 import { toolSeoContent } from '@/config/tool-guidance-i18n';
 import { guideLinks } from '@/config/guide-links';
+import { getToolTitle } from '@/lib/tool-titles';
 
 export interface ToolPageShellProps {
   title: string;
@@ -108,73 +112,42 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({
     })
     .slice(0, 3);
 
-  const getToolLocalizedTitle = (id: string, fallback: string): string => {
-    switch (id) {
-      case 'youtube-thumbnail-compressor':
-        return t.compressor.title;
-      case 'youtube-thumbnail-resizer':
-        return t.resizer.title;
-      case 'youtube-banner-size':
-        return t.banner?.title || 'YouTube Banner Size';
-      case 'youtube-channel-name-generator':
-        return t.channelName?.title || 'YouTube Channel Name Generator';
-      case 'youtube-tag-generator':
-        return t.tagGenerator?.title || 'YouTube Tag Generator';
-      case 'youtube-description-generator':
-        return t.descriptionGenerator?.title || 'YouTube Description Generator';
-      case 'logo-background-remover':
-        return t.logoRemover.title;
-      case 'youtube-shorts-safe-zone':
-        return t.shorts.title;
-      case 'youtube-title-checker':
-        return t.titleChecker.title;
-      case 'youtube-revenue-calculator':
-        return t.calculator.revenue.title;
-      case 'youtube-rpm-calculator':
-        return t.calculator.rpm.title;
-      case 'youtube-watch-hours-calculator':
-        return t.calculator.watchHours.title;
-      case 'youtube-monetization-calculator':
-        return t.calculator.monetization.title;
-      case 'youtube-link-generator':
-        return t.linkGenerator.title;
-      case 'youtube-profile-picture-resizer':
-        return t.profilePicture.title;
-      case 'engagement-rate-calculator':
-        return t.engagement.title;
-      case 'youtube-thumbnail-downloader':
-        return t.thumbnailDownloader.title;
-      case 'youtube-thumbnail-tester':
-        return t.thumbnailTester.title;
-      case 'youtube-timestamp-generator':
-        return t.chapterGenerator.title;
-      case 'words-to-minutes-calculator':
-        return t.scriptLength.title;
-      case 'youtube-thumbnail-size':
-        return t.thumbnailSize.title;
-      case 'best-time-to-post-on-youtube':
-        return t.bestTimeToPost.title;
-      case 'youtube-hashtag-generator':
-        return t.hashtagGenerator.title;
-      case 'youtube-cpm-calculator':
-        return t.calculator.cpm.title;
-      case 'youtube-banner-maker':
-        return t.bannerMaker.title;
-      default:
-        return fallback;
-    }
-  };
 
   const seo = toolSeoContent[locale] || toolSeoContent.en;
   const gl = guideLinks[locale] || guideLinks.en;
   const guideSentence = (href: string, text: { lead: string; link: string; end: string }) => (
-    <p className="text-xs pt-1">
+    <p>
       {text.lead}{' '}
-      <LocalizedLink href={href} className="text-[var(--brand-accent-deep)] underline hover:no-underline font-medium">
+      <LocalizedLink href={href} className="text-link focus-ring rounded">
         {text.link}
       </LocalizedLink>
       {text.end}
     </p>
+  );
+
+  const specTable = (heading: string, rows: [string, string][], note: string) => (
+    <div>
+      <h2 className="t-title text-[var(--text-ink)]">{heading}</h2>
+      <dl className="mt-4 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+        {rows.map(([label, value]) => (
+          <div key={label} className="border-t border-[var(--border-hairline)] py-3">
+            <dt className="text-sm text-[var(--text-muted)]">{label}</dt>
+            <dd className="text-base font-semibold text-[var(--text-ink)] tabular-nums">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 text-sm text-[var(--text-muted)]">{note}</p>
+    </div>
+  );
+  const templateBox = (Heading: 'h2' | 'h3', heading: string, text: string, file: string, action: string) => (
+    <div className="rounded-xl bg-[var(--bg-canvas-subtle)] p-5 sm:p-6">
+      <Heading className="t-title text-[var(--text-ink)]">{heading}</Heading>
+      <p className="mt-2">{text}</p>
+      <a href={`/templates/${file}`} download={file} className="focus-ring mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--brand-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)]">
+        <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+        {action}
+      </a>
+    </div>
   );
 
   const renderGuidance = () => {
@@ -187,7 +160,7 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({
           <p>
             <a
               href="https://support.google.com/youtube/answer/72431?hl=en"
-              className="text-[var(--brand-accent-deep)] underline focus-ring"
+              className="text-link focus-ring rounded"
             >
               {g.linkText}
             </a>{' '}
@@ -201,32 +174,7 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({
       const specs = seo.thumbnailSpecs;
       return (
         <>
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] p-4 sm:p-5 my-2">
-            <h2 className="text-base font-bold text-[var(--text-ink)] mb-3">
-              {specs.heading}
-            </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div className="p-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)]">
-                <span className="font-mono text-[var(--text-muted)] block text-[11px]">{specs.recommendedSize}</span>
-                <span className="font-semibold text-[var(--text-ink)] text-sm">{specs.recommendedSizeVal}</span>
-              </div>
-              <div className="p-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)]">
-                <span className="font-mono text-[var(--text-muted)] block text-[11px]">{specs.aspectRatio}</span>
-                <span className="font-semibold text-[var(--text-ink)] text-sm">{specs.aspectRatioVal}</span>
-              </div>
-              <div className="p-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)]">
-                <span className="font-mono text-[var(--text-muted)] block text-[11px]">{specs.maxSize}</span>
-                <span className="font-semibold text-[var(--text-ink)] text-sm">{specs.maxSizeVal}</span>
-              </div>
-              <div className="p-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)]">
-                <span className="font-mono text-[var(--text-muted)] block text-[11px]">{specs.formats}</span>
-                <span className="font-semibold text-[var(--text-ink)] text-sm">{specs.formatsVal}</span>
-              </div>
-            </div>
-            <p className="text-xs text-[var(--text-muted)] mt-3">
-              {specs.note}
-            </p>
-          </div>
+          {specTable(specs.heading, [[specs.recommendedSize, specs.recommendedSizeVal], [specs.aspectRatio, specs.aspectRatioVal], [specs.maxSize, specs.maxSizeVal], [specs.formats, specs.formatsVal]], specs.note)}
           <p>{g.p1}</p>
           <p>{g.p2}</p>
           <p>{g.p3}</p>
@@ -239,50 +187,8 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({
       const specs = seo.bannerSpecs;
       return (
         <>
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] p-4 sm:p-5 my-2">
-            <h2 className="text-base font-bold text-[var(--text-ink)] mb-3">
-              {specs.heading}
-            </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div className="p-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)]">
-                <span className="font-mono text-[var(--text-muted)] block text-[11px]">{specs.recommendedSize}</span>
-                <span className="font-semibold text-[var(--text-ink)] text-sm">{specs.recommendedSizeVal}</span>
-              </div>
-              <div className="p-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)]">
-                <span className="font-mono text-[var(--text-muted)] block text-[11px]">{specs.safeArea}</span>
-                <span className="font-semibold text-[var(--text-ink)] text-sm">{specs.safeAreaVal}</span>
-              </div>
-              <div className="p-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)]">
-                <span className="font-mono text-[var(--text-muted)] block text-[11px]">{specs.maxSize}</span>
-                <span className="font-semibold text-[var(--text-ink)] text-sm">{specs.maxSizeVal}</span>
-              </div>
-              <div className="p-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)]">
-                <span className="font-mono text-[var(--text-muted)] block text-[11px]">{specs.formats}</span>
-                <span className="font-semibold text-[var(--text-ink)] text-sm">{specs.formatsVal}</span>
-              </div>
-            </div>
-            <p className="text-xs text-[var(--text-muted)] mt-3">
-              {specs.note}
-            </p>
-          </div>
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] p-4 sm:p-5 my-3">
-            <h3 className="text-sm font-bold text-[var(--text-ink)] mb-2">
-              {specs.cardTitle}
-            </h3>
-            <p className="text-xs text-[var(--text-body)] leading-relaxed mb-3">
-              {specs.cardDesc}
-            </p>
-            <a
-              href="/templates/youtube-banner-size-template.png"
-              download="youtube-banner-size-template.png"
-              className="inline-flex items-center gap-2 rounded-lg bg-[var(--brand-primary)] text-[var(--brand-on-primary)] px-4 py-2.5 text-xs font-semibold hover:opacity-90 transition-opacity focus-ring shadow-[var(--shadow-whisper)]"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              {specs.downloadTemplateBtn}
-            </a>
-          </div>
+          {specTable(specs.heading, [[specs.recommendedSize, specs.recommendedSizeVal], [specs.safeArea, specs.safeAreaVal], [specs.maxSize, specs.maxSizeVal], [specs.formats, specs.formatsVal]], specs.note)}
+          {templateBox('h3', specs.cardTitle, specs.cardDesc, 'youtube-banner-size-template.png', specs.downloadTemplateBtn)}
           {guideSentence('/guides/youtube-banner-size', gl.banner)}
         </>
       );
@@ -303,24 +209,7 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({
       return (
         <>
           <p>{g.p1}</p>
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] p-4 sm:p-5 my-3">
-            <h2 className="text-base font-bold text-[var(--text-ink)] mb-2">
-              {tmpl.heading}
-            </h2>
-            <p className="text-xs text-[var(--text-body)] leading-relaxed mb-3">
-              {tmpl.body}
-            </p>
-            <a
-              href="/templates/youtube-shorts-safe-zone-template.png"
-              download="youtube-shorts-safe-zone-template.png"
-              className="inline-flex items-center gap-2 rounded-lg bg-[var(--brand-primary)] text-[var(--brand-on-primary)] px-4 py-2.5 text-xs font-semibold hover:opacity-90 transition-opacity focus-ring shadow-[var(--shadow-whisper)]"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              {tmpl.downloadBtn}
-            </a>
-          </div>
+          {templateBox('h2', tmpl.heading, tmpl.body, 'youtube-shorts-safe-zone-template.png', tmpl.downloadBtn)}
           <p>{g.p2}</p>
           <p>{g.p3}</p>
           {guideSentence('/guides/youtube-shorts-safe-zone', gl.shorts)}
@@ -367,7 +256,7 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({
           <p>{about.about2}</p>
           {source && source.label && (
             <p>
-              <a href={source.href} target="_blank" rel="noopener noreferrer" className="text-[var(--brand-accent-deep)] underline hover:no-underline font-medium focus-ring">
+              <a href={source.href} target="_blank" rel="noopener noreferrer" className="text-link focus-ring rounded">
                 {source.label}
               </a>
             </p>
@@ -379,240 +268,121 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({
   };
 
   const activeGuidance = renderGuidance();
+  const facts = locale === 'en' ? toolFacts[toolSlug] : undefined;
+  const { step1Title, step1Heading, step1Body, step2Title, step2Heading, step2Body, step3Title, step3Heading, step3Body } = t.tools.shell.defaultSteps;
 
   return (
-    <div className={`max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 ${className}`}>
-      {/* Precision Breadcrumb */}
-      <nav
-        className="flex items-center gap-2 text-xs text-[var(--text-muted)] mb-6 overflow-x-auto whitespace-nowrap"
-        aria-label="Breadcrumb"
-      >
-        <LocalizedLink href="/" className="hover:text-[var(--text-ink)] transition-colors">
-          {t.tools.shell.breadcrumbHome}
-        </LocalizedLink>
-        <span aria-hidden="true" className="text-[var(--text-faint)]">
-          /
-        </span>
-        <LocalizedLink href="/tools" className="hover:text-[var(--text-ink)] transition-colors">
-          {t.tools.shell.breadcrumbTools}
-        </LocalizedLink>
-        <span aria-hidden="true" className="text-[var(--text-faint)]">
-          /
-        </span>
-        <LocalizedLink
-          href={categoryHref}
-          className="hover:text-[var(--text-ink)] transition-colors"
-        >
-          {displayCategory}
-        </LocalizedLink>
-        <span aria-hidden="true" className="text-[var(--text-faint)]">
-          /
-        </span>
-        <span
-          className="text-[var(--text-ink)] font-semibold truncate"
-          aria-current="page"
-        >
-          {displayTitle}
-        </span>
-      </nav>
+    <div className={`mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 ${className}`}>
+      <Breadcrumbs
+        items={[
+          { label: t.tools.shell.breadcrumbTools, href: '/tools' },
+          ...(categoryHref === '/tools' ? [] : [{ label: displayCategory, href: categoryHref }]),
+          { label: displayTitle },
+        ]}
+      />
 
-      {/* Tool Header / PageHero */}
-      <PageHero
-        tone={tool?.heroTone ?? categoryHeroTones[tool?.category ?? 'publishing']}
-        className="mb-8"
-      >
-        <div className="flex flex-wrap items-center gap-2 mb-3">
-          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] text-[var(--text-ink)]">
-            {displayCategory}
-          </span>
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-[var(--state-success-text)] border border-[var(--state-success-border)] bg-[var(--state-success-bg)]">
-            <svg
-              className="w-3 h-3"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-              />
-            </svg>
-            {t.tools.shell.badgeInBrowser}
-          </span>
+      <PageHero tone={tool?.category} className="mb-4 grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+        <div>
+          <h1 className="t-page">{displayTitle}</h1>
+          <p className="mt-3 max-w-[58ch] text-base text-[var(--text-body)] sm:text-lg">{displayDescription}</p>
         </div>
-
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[var(--text-ink)]">
-          {displayTitle}
-        </h1>
-        <p className="mt-2.5 text-sm sm:text-base text-[var(--text-body)] max-w-3xl leading-relaxed">
-          {displayDescription}
-        </p>
+        {facts ? (
+          <dl className="text-base">
+            {([['You add', facts.add], ['You get', facts.get], ['Limits', facts.limit]] as const).map(([label, value]) => (
+              <div key={label} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 border-t border-[var(--field-rule)] py-2">
+                <dt className="text-[var(--text-body)]">{label}</dt>
+                <dd className="font-semibold">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <ul className="text-base font-semibold">
+            {[t.home.hero.clientSide, t.home.hero.noAccount].map((fact) => (
+              <li key={fact} className="border-t border-[var(--field-rule)] py-2">{fact}</li>
+            ))}
+          </ul>
+        )}
       </PageHero>
 
       {isPreview && (
-        <div className="mb-6">
+        <div className="mb-4">
           <Alert variant="info" title={t.tools.shell.previewAlertTitle}>
             {t.tools.shell.previewAlertBody}
           </Alert>
         </div>
       )}
 
-      {/* Main Workspace */}
-      {children ?? (
-        <ToolWorkspaceLayout
-          workspace={workspace}
-          results={results}
-          preview={isPreview}
-        />
-      )}
+      {children ?? <ToolWorkspaceLayout workspace={workspace} results={results} preview={isPreview} />}
 
-      {/* Tool Demonstration & Step Guides */}
-      {!isPreview && (
-        <>
-          <ToolDemonstration slug={toolSlug} />
-          <ToolSteps slug={toolSlug} />
-        </>
-      )}
+      <div className="mt-12 sm:mt-20">
+        {!isPreview && (
+          <>
+            <ToolSteps slug={toolSlug} />
+            <ToolDemonstration slug={toolSlug} />
+          </>
+        )}
 
-      {/* Educational / Guidance Content */}
-      <section className="mt-14 pt-10 border-t border-[var(--border-hairline)]" aria-labelledby="guide-heading">
-        <h2
-          id="guide-heading"
-          className="text-xl font-bold tracking-tight text-[var(--text-ink)]"
-        >
-          {t.tools.shell.aboutHeading.replace('{title}', displayTitle)}
-        </h2>
-        <div className="mt-4 prose prose-zinc dark:prose-invert max-w-none text-sm text-[var(--text-body)] leading-relaxed space-y-4">
-          {activeGuidance ? (
-            activeGuidance
-          ) : (
-            <>
-              <p>
-                {t.tools.shell.previewAlertBody}
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
-                <div className="p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] shadow-[var(--shadow-whisper)]">
-                  <span className="text-xs font-mono font-bold text-[var(--brand-accent-deep)]">
-                    {t.tools.shell.defaultSteps.step1Title}
-                  </span>
-                  <h3 className="text-sm font-semibold text-[var(--text-ink)] mt-1">
-                    {t.tools.shell.defaultSteps.step1Heading}
-                  </h3>
-                  <p className="text-xs text-[var(--text-body)] mt-1.5 leading-relaxed">
-                    {t.tools.shell.defaultSteps.step1Body}
-                  </p>
-                </div>
-                <div className="p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] shadow-[var(--shadow-whisper)]">
-                  <span className="text-xs font-mono font-bold text-[var(--brand-accent-deep)]">
-                    {t.tools.shell.defaultSteps.step2Title}
-                  </span>
-                  <h3 className="text-sm font-semibold text-[var(--text-ink)] mt-1">
-                    {t.tools.shell.defaultSteps.step2Heading}
-                  </h3>
-                  <p className="text-xs text-[var(--text-body)] mt-1.5 leading-relaxed">
-                    {t.tools.shell.defaultSteps.step2Body}
-                  </p>
-                </div>
-                <div className="p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] shadow-[var(--shadow-whisper)]">
-                  <span className="text-xs font-mono font-bold text-[var(--brand-accent-deep)]">
-                    {t.tools.shell.defaultSteps.step3Title}
-                  </span>
-                  <h3 className="text-sm font-semibold text-[var(--text-ink)] mt-1">
-                    {t.tools.shell.defaultSteps.step3Heading}
-                  </h3>
-                  <p className="text-xs text-[var(--text-body)] mt-1.5 leading-relaxed">
-                    {t.tools.shell.defaultSteps.step3Body}
-                  </p>
-                </div>
-              </div>
-            </>
-          )}
-        </div>
-      </section>
+        <section className="doc-section" aria-labelledby="guide-heading">
+          <div className="doc-head">
+            <h2 id="guide-heading" className="t-section text-[var(--text-ink)]">
+              {t.tools.shell.aboutHeading.replace('{title}', displayTitle)}
+            </h2>
+          </div>
+          <div className="doc-body doc-prose">
+            {activeGuidance ?? (
+              <>
+                <p>{t.tools.shell.previewAlertBody}</p>
+                {[[step1Title, step1Heading, step1Body], [step2Title, step2Heading, step2Body], [step3Title, step3Heading, step3Body]].map(([label, heading, text]) => (
+                  <div key={label} className="border-t border-[var(--border-hairline)] pt-4">
+                    <h3 className="font-semibold text-[var(--text-ink)]">{label}: {heading}</h3>
+                    <p className="mt-1">{text}</p>
+                  </div>
+                ))}
+              </>
+            )}
+          </div>
+        </section>
 
-      {/* Frequently Asked Questions */}
-      {displayedFaqs.length > 0 && (
-        <section
-          className="mt-14 pt-10 border-t border-[var(--border-hairline)]"
-          aria-labelledby="faq-heading"
-        >
-          <h2
-            id="faq-heading"
-            className="text-xl font-bold tracking-tight text-[var(--text-ink)]"
-          >
-            {t.tools.shell.faqHeading}
-          </h2>
-          <div className="mt-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] shadow-[var(--shadow-whisper)] divide-y divide-[var(--border-hairline)] overflow-hidden">
-            {displayedFaqs.map((faq) => (
-              <details
-                key={faq.question}
-                className="group p-4 sm:p-5 transition-colors [&_summary::-webkit-details-marker]:hidden"
-              >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-left text-sm font-semibold text-[var(--text-ink)] hover:text-[var(--brand-accent-deep)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)] rounded">
-                  <span>{faq.question}</span>
-                  <svg
-                    className="w-4 h-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 group-open:rotate-180"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    aria-hidden="true"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </summary>
-                <div className="mt-3 text-sm text-[var(--text-body)] leading-relaxed pt-2 border-t border-[var(--border-hairline)]/60">
-                  {faq.answer}
-                </div>
-              </details>
+        {displayedFaqs.length > 0 && (
+          <section className="doc-section" aria-labelledby="faq-heading">
+            <div className="doc-head">
+              <h2 id="faq-heading" className="t-section text-[var(--text-ink)]">{t.tools.shell.faqHeading}</h2>
+            </div>
+            <div className="doc-body">
+              {displayedFaqs.map((faq) => (
+                <details key={faq.question} className="fold">
+                  <summary className="focus-ring">
+                    {faq.question}
+                    <Plus className="h-5 w-5" aria-hidden="true" />
+                  </summary>
+                  <div className="doc-prose pb-6">{faq.answer}</div>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className="border-t border-[var(--border-hairline)] pt-10 sm:pt-16" aria-labelledby="related-heading">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2 id="related-heading" className="t-section text-[var(--text-ink)]">{t.tools.shell.relatedHeading}</h2>
+            <LocalizedLink href="/tools" className="text-link focus-ring rounded text-base">{t.tools.shell.relatedViewAll}</LocalizedLink>
+          </div>
+          <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {relatedTools.map((relTool) => (
+              <ToolCard
+                key={relTool.id}
+                toolId={relTool.id}
+                category={relTool.category}
+                title={getToolTitle(t, relTool.id, relTool.title)}
+                description={getToolDescription(locale, relTool.id, relTool.description)}
+                href={relTool.href}
+                badge={relTool.badge}
+                status={relTool.status}
+              />
             ))}
           </div>
         </section>
-      )}
-
-      {/* Related Creovly Tools */}
-      <section
-        className="mt-16 pt-12 border-t border-[var(--border-hairline)]"
-        aria-labelledby="related-heading"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <div>
-            <h2
-              id="related-heading"
-              className="text-xl font-bold tracking-tight text-[var(--text-ink)]"
-            >
-              {t.tools.shell.relatedHeading}
-            </h2>
-            <p className="text-xs text-[var(--text-muted)] mt-0.5">
-              {t.tools.shell.relatedSubheading}
-            </p>
-          </div>
-          <LocalizedLink
-            href="/tools"
-            className="text-sm font-medium text-[var(--brand-accent-deep)] hover:underline"
-          >
-            {t.tools.shell.relatedViewAll}
-          </LocalizedLink>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {relatedTools.map((relTool) => (
-            <ToolCard
-              key={relTool.id}
-              illustration={relTool.id}
-              title={getToolLocalizedTitle(relTool.id, relTool.title)}
-              description={getToolDescription(locale, relTool.id, relTool.description)}
-              href={relTool.href}
-              categoryLabel={translations[locale]?.tools?.[relTool.id]?.categoryLabel || relTool.categoryLabel}
-              badge={relTool.badge}
-              status={relTool.status}
-            />
-          ))}
-        </div>
-      </section>
+      </div>
     </div>
   );
 };

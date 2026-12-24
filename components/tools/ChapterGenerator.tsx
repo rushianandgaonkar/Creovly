@@ -160,9 +160,9 @@ export default function ChapterGenerator() {
                 <tbody className="divide-y divide-[var(--border-hairline)]">
                   {chapters.map((chapter, index) => (
                     <tr key={chapter.line}>
-                      <td className="py-1.5 pr-2 font-mono text-[var(--text-ink)]">{formatChapterTime(chapter.seconds, useHours, padded)}</td>
+                      <td className="py-1.5 pr-2 tabular-nums text-[var(--text-ink)]">{formatChapterTime(chapter.seconds, useHours, padded)}</td>
                       <td className="py-1.5 pr-2 text-[var(--text-ink)] break-words">{chapter.title || '—'}</td>
-                      <td className="py-1.5 text-right font-mono text-[var(--text-muted)]">
+                      <td className="py-1.5 text-right tabular-nums text-[var(--text-muted)]">
                         {durations[index] !== null ? formatDuration(durations[index] as number) : '—'}
                       </td>
                     </tr>

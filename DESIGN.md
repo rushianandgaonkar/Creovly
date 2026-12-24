@@ -4,12 +4,11 @@ This document is the source of truth for how Creovly looks and behaves. Change t
 
 ## Quick reference
 
-- Theme: **Paper and tally**. Warm paper canvas, charcoal ink, one tally-orange accent. Dark mode is a warm darkroom, not a cold black.
-- Fonts: Bricolage Grotesque for H1/H2 and the hero; Geist Sans for interface and body; Geist Mono only for real technical values.
-- One accent-filled action per view. Everything else is ink, paper, and hairlines.
-- No gradient panels on inner pages. The only atmospheric wash is the homepage hero light leak.
-- Cards: 12px radius, 1px hairline, soft shadow in light mode, surface steps in dark mode.
-- Every color pair in section 3 is checked against WCAG AA. Do not introduce new text colors without checking contrast.
+- Theme: **Test card**. White canvas, ink actions, flat colour fields. Each tool category owns one colour, taken from a broadcast test card.
+- Fonts: Archivo for everything, narrow and heavy in headings; Geist Mono only for real technical values.
+- Primary buttons are ink. The tally orange marks focus, links and selection, never a button fill.
+- Depth comes from flat colour and hairlines. Only floating layers (menus, dialogs, the consent bar) cast a shadow.
+- Radii: 8px controls, 10 to 12px panels. No pills.
 
 ## 1. Product Identity
 
@@ -17,61 +16,77 @@ Creovly is a modern pre-publish workspace for YouTube creators.
 
 Brand promise: **Create smarter. Publish better.**
 
-Creovly should feel like a creator's workbench: focused, fast, trustworthy, warm, and useful before a creator hits Publish. It must not look like a generic SEO-tools directory, an admin dashboard template, or a copy of another SaaS brand's palette and type.
+Creovly should feel like a creator's workbench: focused, fast, trustworthy, and useful before a creator hits Publish. It must not look like a generic SEO-tools directory, an admin dashboard template, or a copy of another SaaS brand's palette and type.
 
-## 2. Visual Theme: Paper and Tally
+## 2. Visual Theme: Test Card
 
-The metaphor is a creator's desk and studio:
-- **Paper**: the canvas is warm off-white paper, not cold white. Cards are clean white sheets laid on it. The hanging tool gallery's Polaroid cards belong naturally in this world.
-- **Ink**: text is warm charcoal, never pure black.
-- **Tally**: the single accent is the orange of a camera's recording light. It marks the one thing to do next: the primary action, focus, and selection.
-- **Darkroom**: dark mode is a warm near-black with lifted warm-gray surfaces, so creators working late get the same calm.
+Before a broadcast, a test card proves the picture is right. Creovly does the same job for an upload.
 
-Character: minimal, editorial, tactile. Strong typography and generous whitespace carry the design; color is used sparingly and with intent.
+- **Bars**: yellow, sky, green, pink and tally orange. The first four are the tool categories; the fifth is the recording light.
+- **Fields**: a page opens on its category's colour as one flat panel. Working areas below it are neutral.
+- **Ink**: near-black text and actions on white. In dark mode the canvas is a cool near-black and the fields become deep tints.
+
+Character: direct, bold, practical. Large narrow headings, real thumbnails and real values carry the page.
 
 ## 3. Color Tokens
 
-Use CSS variables. Never hard-code brand hex values in components. Token names below are the existing names where they already exist; only values change. New tokens are marked *(new)*.
+Use CSS variables from `app/globals.css`. Never hard-code brand hex values in components.
 
 ### Brand
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--brand-primary` | `#1A1714` | `#F3EFE8` | Ink buttons, strong UI marks |
-| `--brand-on-primary` | `#FFFFFF` | `#1A1714` | Text on `--brand-primary` |
-| `--brand-accent` | `#C2410C` | `#FB923C` | Primary action fill, focus ring, selected marks, accent icons |
-| `--brand-on-accent` *(new)* | `#FFFFFF` | `#1A1714` | Text on `--brand-accent` |
-| `--brand-accent-deep` | `#9A3412` | `#FDBA74` | Accent hover/pressed fill, **text links** |
-| `--brand-accent-soft` | `#FCE8DA` | `#3A2416` | Selected backgrounds, accent tints; text on it uses `--brand-accent-deep` |
+| `--brand-primary` | `#131417` | `#f1f2f5` | Primary buttons, strong marks |
+| `--brand-primary-hover` | `#33363e` | `#cfd3da` | Primary button hover |
+| `--brand-on-primary` | `#ffffff` | `#131417` | Text on primary |
+| `--brand-accent` | `#d6360f` | `#ff7a52` | Focus ring, selection, progress |
+| `--brand-on-accent` | `#ffffff` | `#131417` | Text on accent |
+| `--brand-accent-deep` | `#b02a08` | `#ff9d7e` | Text links |
+| `--brand-accent-soft` | `#ffe8e0` | `#3a1c13` | Selected backgrounds |
 
-Rule: in light mode `--brand-accent` is a fill color, not a text color. It fails AA as text on the darker paper surfaces. Use `--brand-accent-deep` for any accent-colored text, including links.
+### Category colour
 
-### Surfaces
+| Category | `data-cat` | Bar | Field |
+| --- | --- | --- | --- |
+| Thumbnails and Shorts | `thumbnail` | `--bar-yellow` | `--field-thumbnail` |
+| Titles | `title` | `--bar-sky` | `--field-title` |
+| Money and growth | `money-growth` | `--bar-green` | `--field-money` |
+| Publishing, guides, support | `publishing` | `--bar-pink` | `--field-publishing` |
+
+Set `data-cat` on a wrapper and use `.cat-field` for the panel; it re-points the text tokens so nested text stays legible. Bars keep one value in both themes. A category name always appears with its colour.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--bg-canvas` | `#F5F3EE` | `#12100E` | Page background (paper / darkroom) |
-| `--bg-canvas-elevated` | `#FFFFFF` | `#1C1916` | Cards, panels, inputs, header on scroll |
-| `--bg-canvas-subtle` | `#EFECE5` | `#24201C` | Hover rows, secondary panels, gallery wash; dark mode's highest card step |
-| `--bg-canvas-inset` | `#E9E5DC` | `#0C0A09` | Wells, code blocks, drop-zone interior, progress tracks |
+| `--field-thumbnail` | `#ffdf5e` | `#37300f` | Yellow field |
+| `--field-title` | `#a6dcff` | `#10303f` | Sky field |
+| `--field-money` | `#97e6b6` | `#12351f` | Green field |
+| `--field-publishing` | `#ffbfd8` | `#3e1f2c` | Pink field |
+| `--field-ink` | `#131417` | `#f6f7f9` | Headings on a field |
+| `--field-body` | `#33363e` | `#d5d8de` | Body text on a field |
+| `--field-rule` | `rgb(19 20 23 / 0.2)` | `rgb(246 247 249 / 0.2)` | Rules on a field |
+| `--bar-yellow` | `#ffd23c` | same | Bar, both themes |
+| `--bar-sky` | `#74c8ff` | same | Bar, both themes |
+| `--bar-green` | `#5fd98f` | same | Bar, both themes |
+| `--bar-pink` | `#ff9cc3` | same | Bar, both themes |
+| `--bar-tally` | `#ff5a30` | same | Bar, both themes |
 
-### Text
+### Surfaces, text and borders
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--text-ink` | `#1A1714` | `#F3EFE8` | Headings, primary text |
-| `--text-body` | `#4A443D` | `#CFC8BD` | Body copy |
-| `--text-muted` | `#6B635A` | `#A39B90` | Supporting text, captions, metadata |
-| `--text-faint` | `#9C948A` | `#6F675E` | Disabled text and decoration only; never essential information |
-
-### Borders
-
-| Token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| `--border-hairline` | `#E4DFD5` | `#2E2A25` | Card and divider hairlines |
-| `--border-hairline-subtle` | `#EDE9E1` | `#24201C` | Quiet separators inside cards |
-| `--border-hairline-strong` | `#D3CCBF` | `#3D3832` | Hover borders, hanging gallery line |
-| `--border-control` *(new)* | `#8C8378` | `#6F675E` | Resting border of inputs, selects, checkboxes, toggles (meets 3:1) |
+| `--bg-canvas` | `#ffffff` | `#121316` | Page background |
+| `--bg-canvas-elevated` | `#ffffff` | `#1b1c21` | Panels, inputs, menus |
+| `--bg-canvas-subtle` | `#f3f4f6` | `#25272d` | Hover rows, results pane |
+| `--bg-canvas-inset` | `#e8eaee` | `#0b0c0e` | Wells, tracks, secondary buttons |
+| `--mast-bg` | `#131417` | `#0b0c0e` | Footer |
+| `--text-ink` | `#131417` | `#f1f2f5` | Headings, primary text |
+| `--text-body` | `#3a3d45` | `#c9cdd5` | Body copy |
+| `--text-muted` | `#5b5f69` | `#9a9faa` | Supporting text |
+| `--text-faint` | `#9398a3` | `#666b76` | Disabled text and decoration only |
+| `--border-hairline` | `#dfe2e7` | `#2b2e35` | Dividers |
+| `--border-hairline-subtle` | `#eceef1` | `#25272d` | Quiet separators |
+| `--border-hairline-strong` | `#c1c6cf` | `#40444e` | Panel outlines |
+| `--border-control` | `#7d838f` | `#737985` | Input and outline-button borders, at least 3:1 |
 
 ### States
 
@@ -86,112 +101,71 @@ States never reuse the brand accent. Always pair state color with an icon and te
 
 Text on a `-bg` background uses the matching `-text` token.
 
-### Category tags
+### Contrast
 
-Categories are shown with a small tag, not with full-color panels. Use Tailwind's palette: light `bg-{hue}-100 text-{hue}-800`, dark `bg-{hue}-950 text-{hue}-300`.
-
-| Category | Hue |
-| --- | --- |
-| Thumbnails | `blue` |
-| Shorts | `rose` |
-| Titles and guides | `violet` |
-| Money and growth | `teal` |
-| Checklist | `amber` |
-| Directory and Publish Studio | `indigo` |
-
-### Verified contrast
-
-Checked with the WCAG 2 formula (AA: 4.5:1 text, 3:1 UI boundaries):
-- Light: ink/canvas 16.1, body/canvas 8.7, muted/canvas 5.3, muted/inset 4.7, white on accent 5.2, accent-deep/canvas 6.6, accent-deep on accent-soft 6.2, control border on white 3.7, success 6.4, warning 6.2, error 5.8, info 6.0 (all on canvas).
-- Dark: ink/canvas 16.6, body/canvas 11.4, muted/canvas 6.9, muted/subtle 5.9, ink on accent 7.9, accent/canvas 8.4, accent-deep on accent-soft 8.6, control border on elevated 3.2, all state colors ≥ 6.8 on canvas.
+All text pairs meet 4.5:1 and control borders meet 3:1 in both themes, including text on every category field. Recheck when a token changes.
 
 ## 4. Typography
 
-### Families
-
 | Role | Family | Loading |
 | --- | --- | --- |
-| Display (hero, H1, H2) | **Bricolage Grotesque** | `next/font/google`, variable, `latin` + `latin-ext` subsets |
-| Interface and body | **Geist Sans** | existing setup |
-| Technical values | **Geist Mono** | existing setup |
+| Headings, interface, body | **Archivo** variable, with its width axis | `next/font/google` |
+| Real technical values | **Geist Mono** | `next/font` |
 
-- Japanese and Korean pages: the display and interface fonts do not cover CJK. Fall back to the system CJK stack (`"Hiragino Sans", "Yu Gothic", "Noto Sans JP"` / `"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR"`), and remove negative letter-spacing for those locales.
-- Geist Mono is for real values only: dimensions, durations, file sizes, character counts, RPM figures. It is not a decorative eyebrow style.
+- Japanese and Korean pages fall back to the system CJK fonts, and headings drop negative tracking.
+- Mono is for real values and code only: dimensions, file names, storage keys, timestamps typed by the user. Figures in results use Archivo with `tabular-nums`.
 
-### Scale
-
-| Style | Size | Line height | Tracking | Weight | Family |
-| --- | --- | --- | --- | --- | --- |
-| Hero | `clamp(2.5rem, 5.5vw, 4.25rem)` | 1.02 | -0.03em | 700 | Display |
-| H1 | `clamp(2rem, 4vw, 2.75rem)` | 1.08 | -0.025em | 650 | Display |
-| H2 | `clamp(1.5rem, 3vw, 2rem)` | 1.15 | -0.02em | 600 | Display |
-| H3 | 1.25rem | 1.3 | -0.01em | 600 | Sans |
-| Body large | 1.125rem | 1.65 | 0 | 400 | Sans |
-| Body | 1rem | 1.65 | 0 | 400 | Sans |
-| Small | 0.875rem | 1.5 | 0 | 400/500 | Sans |
-| Meta | 0.75rem | 1.4 | 0 | 500 | Mono |
+| Class | Size | Weight | Width | Use |
+| --- | --- | --- | --- | --- |
+| `.t-display` | `clamp(2.75rem, 5.6vw, 5rem)` | 800 | 80% | Home hero |
+| `.t-section` | `clamp(2rem, 3.6vw, 3.25rem)` | 750 | 82% | Section headings |
+| `.t-page` | `clamp(2rem, 3.4vw, 3rem)` | 780 | 82% | Inner page H1 |
+| `.t-title` | 1.375rem | 700 | 100% | Card and panel headings |
+| `.t-lead` | `clamp(1.0625rem, 1.3vw, 1.25rem)` | 400 | 100% | Intro sentence |
+| Body | 1rem / 1.65 | 400 | 100% | Prose, 68ch at most |
+| `text-sm` / `text-xs` | 15px / 13px | 400 to 600 | 100% | Interface / captions |
 
 Rules:
-- Sentence case for headings, buttons, and labels. No all-caps eyebrows or wide-tracked uppercase.
-- Body text measure: 60–72 characters.
-- Typography should communicate creator confidence, not developer documentation.
+- Sentence case. No eyebrows, tracked capitals or one accented word inside a heading.
+- Headings are left-aligned, on the same edge as the text below them.
+- Nothing a person must read is smaller than 13px.
 
 ## 5. Shape, Spacing, and Elevation
 
-### Radius
-
-| Element | Radius |
-| --- | --- |
-| Marketing CTAs, tags, chips, segmented toggles | 9999px (pill) |
-| Product buttons, inputs, selects | 8px |
-| Cards, tool cards, alerts, panels | 12px |
-| Large panels, product screenshot frames | 16px |
-| Polaroid cards (picture inset 14px) | 20px |
-
-### Spacing
-
-- 4px base unit. Common steps: 4, 8, 12, 16, 24, 32, 48, 64, 96.
-- Section padding: 96px desktop, 64px mobile. Card padding: 24px desktop, 20px mobile.
-
-### Elevation
-
-Light mode uses hairlines plus soft, warm shadows:
-- `--shadow-whisper` (cards, inputs, page hero): `0 1px 2px rgb(26 23 20 / 0.06), 0 4px 16px rgb(26 23 20 / 0.04)`
-- `--shadow-floating` (hover, popovers): `0 2px 4px rgb(26 23 20 / 0.06), 0 12px 32px rgb(26 23 20 / 0.08)`
-- `--shadow-button-primary`: a faint orange-tinted lift under the accent button
-
-Dark mode keeps shadows minimal and black (never white or colored glows). Hierarchy comes from surface steps: canvas → elevated → subtle, each with a hairline border.
-
-Avoid glassmorphism, giant shadows, neon glow, and decorative blobs.
-
-### Focus
-
-- `:focus-visible`: 2px solid `--brand-accent` outline with 2px offset. Never remove focus without replacing it.
-- Every interactive control has visible hover, focus, pressed, disabled, error, and selected states.
+- Radius: 8px buttons and inputs, 10px inner panels, 12px page panels, dialogs and the bench.
+- 4px base unit. Panel padding `clamp(1.25rem, 2.2vw, 2rem)`; page-section padding `clamp(2.5rem, 5vw, 4.5rem)`.
+- One container: `max-w-6xl`, set to 82rem.
+- `--shadow-floating` is for menus, dialogs and the consent bar. Everything else is flat.
+- `:focus-visible`: 2px `--brand-accent` outline, 2px offset. Every control has hover, focus, pressed, disabled, error and selected states.
 
 ## 6. Motion
 
-- Hover and focus transitions: 150ms ease-out. Panels and disclosure: 200–240ms ease-out.
-- Polaroid cards may tilt or lift slightly on hover/focus. No autoplay anywhere.
-- Respect `prefers-reduced-motion`: remove transforms and smooth scrolling, keep instant state changes.
-- No animation libraries for marketing sections; CSS transitions are enough.
+CSS only, transform and opacity only.
+
+| Motion | Where | Class |
+| --- | --- | --- |
+| Colour bars lift off the thumbnail | Home hero, once | `.test-card` |
+| Bars grow with scroll | Above the footer | `.bars-grow` |
+| Content rises into place with scroll | Home sections | `.reveal` |
+| Menu drops, columns follow | Header menus | `.menu-drop`, `[data-col]` |
+| Arrow slides in on hover or focus | Tool and guide links | `.row-link` |
+| Answer fades in, plus turns | FAQ, mobile menu | `.fold` |
+
+- Resting state is always the visible state, so content shows without scripts or scroll timelines.
+- `prefers-reduced-motion` removes all of the above. No autoplay and no animation libraries.
 
 ## 7. Signature Treatments
 
-These are the only decorative elements. Do not add others without updating this section.
+These are the only decorative elements. Add to this list before adding another.
 
-1. **Homepage hero light leak.** Two soft warm-orange radial washes (`rgb(251 146 60 / 0.24)` and `rgb(253 186 116 / 0.22)`, 45% opacity in dark mode) fading into the canvas behind the top of the homepage hero. It is the `.hero-aurora` class in `globals.css`, used only by `CreatorHero`.
-2. **Paper page hero.** Inner pages use the shared `PageHero`: a white sheet (`--bg-canvas-elevated`, 16px radius, hairline, `--shadow-whisper`) on the canvas, with a small 44×4px category tab on its top edge colored by the `tone` prop. Inside: the category chip, H1 in `--text-ink`, a one-sentence benefit, optionally a mono metadata row. No gradient panels, no colored titles.
-3. **Hanging tool gallery.** Polaroid cards on `--bg-canvas-elevated` with restrained tilt and a fine hanging line in a warm string color, on a scoped `--bg-canvas-subtle` → `--bg-canvas` wash. Hover and selection use an accent border with a faint orange lift. In dark mode the cards are elevated dark paper on the canvas.
-4. **Mono metadata chips.** Small Geist Mono values such as `1280×720 · 1.8 MB` or `58 / 100 characters`, shown only for values that come from the user's actual file or input. Never fabricated.
-5. **Real product frames.** Marketing may show real Publish Studio captures in a 16px-radius elevated frame with a hairline border. No invented results, scores, or usage numbers.
-6. **Resizer workspace wash.** The channel-artwork resizer keeps its scoped background wash around the workspace, retinted to warm neutral (`--bg-canvas-subtle` to `--bg-canvas`). Its preset selector keeps the small layered folder diagrams; selection is explicit and keyboard accessible.
-
-Working forms, results, and educational sections always sit on neutral surfaces.
+1. **The test card.** Five colour bars cover the hero thumbnail and lift to reveal it. The same bars sit above the footer.
+2. **Category field.** Inner pages use the shared `PageHero`: one flat field in the category colour with the H1, one sentence and optional facts.
+3. **Tool pictures.** `ToolIllustration` draws each tool's own subject at any size. Sample values are labelled "Example:". Never present one as a live result.
+4. **Real pictures.** Sample thumbnails in `public/examples/` are real files, and any size printed beside one is that file's size.
 
 ## 8. Layout Principles
 
-- Marketing content max width: approximately 1152–1200px.
+- Marketing content max width: 82rem.
 - Tool workspace content may be wider where necessary.
 - Mobile-first responsive behavior with strong vertical rhythm.
 - Tool pages put the working interface above explanatory SEO content.
@@ -206,61 +180,48 @@ Do not duplicate these primitives inside individual pages.
 
 ### Specs
 
-- **Button, primary** (`variant="primary"`, default): `--brand-accent` fill, `--brand-on-accent` text, hover `--brand-accent-deep`. One per view; when a later step becomes the main action, demote the earlier one to `outline`.
-- **Button, outline**: `--bg-canvas-elevated` fill, hairline border, `--text-ink` text, soft lift on hover. The usual partner to a primary button.
-- **Button, secondary**: `--bg-canvas-subtle` fill, hairline border, `--text-ink` text.
-- **Button, ghost**: transparent, `--text-body` text, hover `--bg-canvas-subtle`.
-- **Inputs, selects, textareas**: `--bg-canvas-elevated` fill, `--border-control` border, 8px radius, 40px minimum height (44px touch targets on mobile), accent focus ring, `--state-error` border plus message on error.
-- **Card / tool card**: `--bg-canvas-elevated`, `--border-hairline`, 12px radius, `--shadow-whisper` in light mode; hover raises to `--shadow-floating` and `--border-hairline-strong`.
-- **Badge / tag**: pill, category tint from section 3, `0.75rem` text, weight 500.
-- **Alert**: state `-soft` background, state-colored icon and title, `--text-body` description.
-- **Drop zone**: `--bg-canvas-inset`, 1.5px dashed `--border-control`; drag-over switches to `--brand-accent-soft` with an accent border.
-- **Progress / score**: track `--bg-canvas-inset`, fill `--brand-accent`; score meaning comes from text and state color, never color alone.
-- **Links**: `--brand-accent-deep`, underlined on hover and focus; inline body links are always underlined.
+- **Button, primary**: `--brand-primary` fill. One per view or workspace section.
+- **Button, outline**: `--border-control` border; the usual partner to a primary button.
+- **Button, secondary / ghost**: inset fill / no fill.
+- `Button` sets its own `display`. To hide one at a breakpoint, wrap it.
+- **Inputs**: elevated fill, `--border-control`, 8px radius, label always visible, error border plus message.
+- **Bench** (`ToolWorkspaceLayout`): one outlined panel, inputs left, results right on the subtle surface; stacked below 64rem.
+- **Tool card**: picture, name, one sentence. No nested cards.
+- **Drop zone**: dashed `--border-control`; drag-over uses `--brand-accent-soft`.
+- **Doc section** (`.doc-section`): heading left and sticky, content right. Used by guides, FAQ, legal and about pages.
+- **Links**: `.text-link` in prose, `.row-link` in lists.
 
-## 10. Header and Navigation
+## 10. Header, Menu and Footer
 
-- Primary navigation contains Tools, Publish Studio, and Checklist, followed by the language selector and the theme toggle.
-- Thumbnail, title, and money/growth categories belong in tool-discovery filters and group headings, not in duplicated header links.
-- Preserve existing category and individual tool URLs.
-- Mobile navigation must be intentional and accessible.
-- Publish Studio is a working local workspace. Guides remain a secondary destination.
+- Header: wordmark, Tools, Checklist, Creator Guides, then search, language, theme and Publish Studio.
+- Tools opens a menu with every live tool grouped by category colour, read from `toolRegistry`.
+- Below 64rem the same list becomes one disclosure per category, followed by the main pages, Publish Studio and languages.
+- Menus close on Escape, outside press, focus leaving and navigation; Escape returns focus to the toggle.
+- Footer: colour bars, then a dark panel with every tool by category, site pages, languages and legal links.
+- Preserve existing category and tool URLs.
 
 ## 11. Tool Page Experience
 
-Every real tool page follows this pattern:
-1. Paper page hero: tool name and one-sentence benefit
-2. Working interface near the top
-3. Results/preview state
-4. Privacy/local-processing note only when technically true
-5. Concise instructions
-6. Relevant technical/spec information
-7. FAQ when useful
-8. Related Creovly tools and guides
+1. Breadcrumbs
+2. Category field: name, one-sentence benefit, and what you add, what you get, limits (`config/tool-facts.ts`)
+3. The bench, before any explanation
+4. Steps
+5. A worked example when one exists
+6. Specifications and background
+7. FAQ
+8. Related tools and guides
 
-Do not fabricate functionality. If a tool is not implemented, label it as preview/coming soon or keep it out of production navigation.
+Facts must match the code: check the component before changing a limit. Facts are English only; other languages show the translated privacy and account lines. Do not fabricate functionality.
 
 ## 12. Homepage Rules
 
-The homepage is a customer-facing product page, not a design-system playground.
+1. Hero: headline, one sentence, two actions, and a working title and thumbnail check
+2. Jobs: common tasks linked straight to the tool that does them
+3. Tool boards: every live tool, on its category colour
+4. Workflow: three steps with real sample file sizes and real package file names
+5. Destinations, guide links and frequent questions
 
-Keep:
-- compact centered introduction with the brand promise, the hero light leak, and direct tool/Publish Studio actions
-- the registry-fed hanging Polaroid tool gallery directly after the introduction, showing every available tool from the tool registry
-- Polaroid cards with existing decorative tool diagrams, without fabricated live results
-- manual arrow controls, native horizontal/touch scrolling, desktop dragging, and keyboard navigation with visible focus and semantic links to the existing tool URLs
-- named jump selectors below the cards, with a clear current selection and tool count derived from the registry
-- subtle hover/focus motion only; no autoplay, with reduced-motion support
-- a direct link to the tool directory, where working search and category filters remain available
-- working Publish Studio introduction below the tools, using a real product frame
-- category/product benefits and a creator-oriented workflow story
-- privacy or browser-processing claims only where true
-
-Do not expose:
-- design token showcases or component primitive demos
-- implementation notes or internal developer terminology
-- references to other brands used as inspiration
-- fake usage metrics or unsupported product claims
+Do not expose design tokens, implementation notes, inspiration sources, usage counts or product claims the code does not support.
 
 ## 13. Content Voice
 
@@ -318,22 +279,19 @@ Unless the current phase allows it: no publishing to YouTube, external AI APIs, 
 ## 19. Do and Don't
 
 Do:
-- let paper, ink, and type do the work
-- keep one accent-filled action per view
-- show real values in mono, only when they come from the user's input
-- use category tags to signal tool type
-- check contrast for every new text color
+- let category colour, type and real pictures do the work
+- keep one ink button per view
+- keep working areas neutral
+- check contrast for every new text and field pair
 
 Don't:
-- add gradient panels, glass effects, neon, or blobs
-- use the accent for warnings, errors, or decoration
-- color headings by category
-- use pure black `#000` or pure white `#FFF` canvas
-- show fabricated scores, results, counts, or testimonials
+- add gradients, glass effects, glows or blobs
+- use a category colour for state, or the tally orange for a button
+- add soft card shadows or cards inside cards
+- show fabricated scores, results, counts or testimonials
 
 ## 20. Intentional Exceptions
 
-These deliberately differ from the rules above:
-- **Blue stays** for the Thumbnails category dot, the info state and `Alert` info variant, thumbnail illustrations and safe-zone guides in `ToolIllustration` and `BannerResizer`, and the YouTube-style "…more" link in the description preview.
-- **Uppercase labels stay** inside `ToolIllustration`, whose tiny decorative mockups imitate tool screens.
-- **One primary per section** in long workspaces such as Publish Studio, where each section has its own main action. Toolbars use outline and ghost buttons.
+- **Info blue stays** in `Alert`, safe-zone guides, and the YouTube-style "…more" link in the description preview.
+- **Platform previews** (YouTube cards, Shorts player) copy the platform's own small sizes and colours.
+- **One primary per section** in long workspaces such as Publish Studio.

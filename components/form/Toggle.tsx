@@ -57,9 +57,9 @@ export const Toggle: React.FC<ToggleProps> = ({
       className={`flex items-start justify-between gap-4 select-none ${className}`}
     >
       <label htmlFor={id} className="flex flex-col cursor-pointer">
-        <span className="text-xs font-medium text-[var(--text-ink)] leading-snug">{label}</span>
+        <span className="text-sm font-semibold text-[var(--text-ink)] leading-snug">{label}</span>
         {hint && (
-          <span className="text-[11px] text-[var(--text-muted)] leading-relaxed mt-0.5">
+          <span className="text-xs text-[var(--text-muted)] leading-relaxed mt-0.5">
             {hint}
           </span>
         )}

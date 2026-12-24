@@ -1,283 +1,82 @@
-'use client';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import ToolIllustration from '@/components/tools/ToolIllustration';
+import { defaultLocale, translatePath, type Locale } from '@/config/i18n';
+import { getMessages } from '@/messages';
+import { getToolTitle } from '@/lib/tool-titles';
 
-import React, { useState } from 'react';
-import Button from '@/components/ui/Button';
-import BeforeAfterDemo from './BeforeAfterDemo';
-import { useI18n, LocalizedLink } from '@/lib/i18n';
+/** Real numbers: public/examples/compressor-source.jpg and thumbnail-compressed.jpg. */
+const sizes = [
+  { file: 'compressor-source.jpg', label: '1.1 MB', scale: 1 },
+  { file: 'thumbnail-compressed.jpg', label: '229 KB', scale: 0.2 },
+];
 
-export default function WorkflowShowcase() {
-  const { t } = useI18n();
-  const [activeStepIndex, setActiveStepIndex] = useState(0);
+/** The files Publish Studio writes into its ZIP. */
+const packageFiles = ['thumbnail.jpg', 'metadata.txt', 'checks.txt', 'project.json'];
 
-  const steps = [
+/** Heading stays put while the three steps scroll past it. */
+export default function WorkflowShowcase({ locale = defaultLocale }: { locale?: Locale }) {
+  const t = getMessages(locale);
+  const { heading, subheading, steps } = t.home.workflow;
+
+  const rows: { copy: { title: string; description: string }; cat: string; picture: ReactNode; href: string; link: string }[] = [
     {
-      id: 'visuals',
-      number: '01',
-      title: t.home.workflow.steps.pack.title,
-      description: t.home.workflow.steps.pack.description,
-      highlights: [
-        'Automatic 16:9 aspect ratio verification (1280×720 up to 3840×2160)',
-        'Client-side JPEG compression for smaller, faster uploads',
-        'Timestamp & Shorts mobile UI danger-zone clearance',
-      ],
-      toolLink: '/tools/youtube-thumbnail-compressor',
-      toolLabel: 'Explore Thumbnail Compressor',
+      copy: steps.pack,
+      cat: 'thumbnail',
+      href: '/tools/youtube-thumbnail-compressor',
+      link: getToolTitle(t, 'youtube-thumbnail-compressor', 'YouTube Thumbnail Compressor'),
+      picture: (
+        <div className="grid h-full content-center gap-5 p-6 sm:p-10">
+          {sizes.map((size) => (
+            <div key={size.file}>
+              <p className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <span className="text-3xl font-extrabold tracking-tight tabular-nums [font-stretch:80%] sm:text-5xl">{size.label}</span>
+                <span className="font-mono text-xs text-[var(--field-body)]">{size.file}</span>
+              </p>
+              <span className="mt-2 block h-4 origin-left rounded-sm bg-[var(--field-ink)]" style={{ transform: `scaleX(${size.scale})` }} aria-hidden="true" />
+            </div>
+          ))}
+        </div>
+      ),
     },
     {
-      id: 'metadata',
-      number: '02',
-      title: t.home.workflow.steps.audit.title,
-      description: t.home.workflow.steps.audit.description,
-      highlights: [
-        'Real-time ~50 character mobile feed boundary alert',
-        'Desktop search vs. smartphone feed preview',
-        'Length and wrapping checks that run in your browser',
-      ],
-      toolLink: '/tools/youtube-title-checker',
-      toolLabel: 'Explore Title Checker',
+      copy: steps.audit,
+      cat: 'title',
+      href: '/tools/youtube-title-checker',
+      link: getToolTitle(t, 'youtube-title-checker', 'YouTube Title Checker'),
+      picture: <ToolIllustration toolId="youtube-title-checker" />,
     },
     {
-      id: 'package',
-      number: '03',
-      title: t.home.workflow.steps.export.title,
-      description: t.home.workflow.steps.export.description,
-      highlights: [
-        '11-point automated and manual upload checks',
-        'Local draft saving directly in browser memory',
-        'Single-click complete project package (.zip) export',
-      ],
-      toolLink: '/studio',
-      toolLabel: 'Open Publish Studio',
+      copy: steps.export,
+      cat: 'publishing',
+      href: '/studio',
+      link: t.home.destinations.studio.buttonText,
+      picture: (
+        <ul className="grid h-full content-center p-6 font-mono text-base sm:p-10 sm:text-xl">
+          {packageFiles.map((file) => (
+            <li key={file} className="border-t border-[var(--field-rule)] py-2.5 first:border-t-0">{file}</li>
+          ))}
+        </ul>
+      ),
     },
   ];
 
-  const activeStep = steps[activeStepIndex];
-
   return (
-    <section
-      aria-label="How Creovly prepares your YouTube upload"
-      className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 border-t border-[var(--border-hairline)]"
-    >
-      {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-3">
-        <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text-ink)]">
-          {t.home.workflow.heading}
-        </h2>
-        <p className="text-sm sm:text-base text-[var(--text-body)] leading-relaxed">
-          {t.home.workflow.subheading}
-        </p>
+    <section aria-labelledby="workflow-heading" className="mx-auto max-w-6xl px-4 pt-24 sm:px-6 lg:grid lg:grid-cols-12 lg:gap-x-16 lg:pt-36">
+      <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+        <h2 id="workflow-heading" className="t-section">{heading}</h2>
+        <p className="t-lead mt-4 max-w-[46ch]">{subheading}</p>
       </div>
-
-      {/* Step Selector Tabs (Top on Mobile, Sidebar on Desktop) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Step Navigation Cards */}
-        <div className="lg:col-span-5 space-y-3 lg:sticky lg:top-24" role="tablist" aria-label="Workflow steps">
-          {steps.map((step, idx) => {
-            const isActive = activeStepIndex === idx;
-            return (
-              <button
-                key={step.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveStepIndex(idx)}
-                className={`w-full text-left p-5 rounded-xl border transition duration-200 focus-ring ${
-                  isActive
-                    ? 'border-[var(--brand-accent)] bg-[var(--bg-canvas-elevated)] shadow-sm'
-                    : 'border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] hover:border-[var(--border-hairline-strong)]'
-                }`}
-              >
-                <div className="flex items-start gap-4">
-                  <span
-                    aria-hidden="true"
-                    className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold [font-variant-numeric:tabular-nums] transition-colors ${
-                      isActive
-                        ? 'bg-[var(--brand-accent)] text-white'
-                        : 'bg-[var(--bg-canvas-subtle)] text-[var(--text-body)] border border-[var(--border-hairline)]'
-                    }`}
-                  >
-                    {step.number}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-base font-semibold tracking-tight text-[var(--text-ink)]">
-                      {step.title}
-                    </span>
-                    <span className="block mt-1 text-[13px] leading-relaxed text-[var(--text-body)] line-clamp-2">
-                      {step.description}
-                    </span>
-                  </span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Dynamic Interactive Preview Panel */}
-        <div className="lg:col-span-7">
-          <div
-            data-ui
-            className="rounded-2xl border border-[var(--border-hairline-strong)] bg-[var(--bg-canvas-elevated)] p-6 sm:p-8 shadow-[var(--shadow-floating)] space-y-6"
-          >
-            {/* Step Header */}
-            <div className="space-y-2 border-b border-[var(--border-hairline)] pb-5">
-              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-ink)]">
-                {activeStep.title}
-              </h3>
-              <p className="text-sm text-[var(--text-body)] leading-relaxed">
-                {activeStep.description}
-              </p>
-            </div>
-
-            {/* High-Fidelity Visual Graphic for Current Step */}
-            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-subtle)] p-4 sm:p-5 space-y-4">
-              <p className="text-[11px] font-medium text-[var(--text-muted)]">
-                Illustrative example with sample media. Your results depend on your own files.
-              </p>
-              {activeStepIndex === 0 && (
-                <BeforeAfterDemo />
-              )}
-
-              {activeStepIndex === 1 && (
-                /* Step 2 Graphic: Authentic YouTube Mobile Feed Preview */
-                <div className="space-y-4">
-                  <div className="p-3.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3">
-                    <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-                      <span className="font-semibold text-[var(--text-ink)]">
-                        YouTube Smartphone Feed Simulation
-                      </span>
-                      <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                        First 50 Chars Hook Safe
-                      </span>
-                    </div>
-
-                    {/* YouTube Mobile Card Replica */}
-                    <div className="flex gap-3 items-start p-2 rounded-lg bg-[var(--bg-canvas-subtle)] border border-[var(--border-hairline)]">
-                      <div className="relative w-28 aspect-video rounded overflow-hidden shrink-0 bg-black">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src="/examples/thumbnail-source.webp"
-                          alt="Mobile feed video thumbnail preview"
-                          width={160}
-                          height={90}
-                          className="w-full h-full object-cover"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span className="absolute bottom-1 right-1 bg-black/85 text-white text-[9px] font-medium px-1 rounded">
-                          14:20
-                        </span>
-                      </div>
-                      <div className="space-y-1 min-w-0">
-                        <p className="text-xs font-semibold text-[var(--text-ink)] leading-snug">
-                          <span className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-1 py-0.5 rounded">
-                            How I Automated My Video Production
-                          </span>{' '}
-                          <span className="text-[var(--text-muted)]">
-                            (And Saved 15 Hours)...
-                          </span>
-                        </p>
-                        <div className="flex items-center gap-1.5 text-[10px] text-[var(--text-muted)]">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src="/examples/avatar-tech.webp"
-                            alt="Channel Avatar"
-                            width={14}
-                            height={14}
-                            className="rounded-full"
-                          />
-                          <span>Example channel</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Metrics Row */}
-                  <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                    <div className="p-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)]">
-                      <span className="block text-[11px] text-[var(--text-muted)]">Character Count</span>
-                      <strong className="text-[var(--text-ink)] text-sm">48 / 100</strong>
-                    </div>
-                    <div className="p-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)]">
-                      <span className="block text-[11px] text-[var(--text-muted)]">Mobile Feed</span>
-                      <strong className="text-[var(--text-ink)] text-sm">Wrap preview</strong>
-                    </div>
-                    <div className="p-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)]">
-                      <span className="block text-[11px] text-[var(--text-muted)]">Sample data</span>
-                      <strong className="text-[var(--text-muted)] text-sm">Illustrative</strong>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {activeStepIndex === 2 && (
-                /* Step 3 Graphic: Publish Package ZIP Explorer */
-                <div className="space-y-3">
-                  <div className="p-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas-elevated)] space-y-3">
-                    <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-                      <span className="font-semibold text-[var(--text-ink)] flex items-center gap-2">
-                        Package Contents (ZIP Archive)
-                      </span>
-                      <span className="text-[var(--brand-accent-deep)] font-semibold">Ready to Export</span>
-                    </div>
-
-                    <div className="space-y-2 text-xs text-[var(--text-body)]">
-                      <div className="flex items-center justify-between p-2 rounded-lg bg-[var(--bg-canvas-subtle)]">
-                        <span className="font-semibold text-[var(--text-ink)]">/project-assets.zip</span>
-                        <span className="text-[var(--text-muted)]">Complete Package</span>
-                      </div>
-                      <div className="flex items-center justify-between px-3 py-1.5 border-l-2 border-zinc-300 dark:border-zinc-700 ml-3">
-                        <span className="text-[var(--text-ink)] font-medium">video-metadata.txt</span>
-                        <span className="text-emerald-600 dark:text-emerald-400">Title &amp; Description</span>
-                      </div>
-                      <div className="flex items-center justify-between px-3 py-1.5 border-l-2 border-zinc-300 dark:border-zinc-700 ml-3">
-                        <span className="text-[var(--text-ink)] font-medium">thumbnail.jpg</span>
-                        <span className="text-emerald-600 dark:text-emerald-400">1280&times;720 HD (1.1 MB)</span>
-                      </div>
-                      <div className="flex items-center justify-between px-3 py-1.5 border-l-2 border-zinc-300 dark:border-zinc-700 ml-3">
-                        <span className="text-[var(--text-ink)] font-medium">pre-publish-checklist.json</span>
-                        <span className="text-emerald-600 dark:text-emerald-400">11 Checks Passed</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-lg border border-emerald-500/20 bg-emerald-500/5 text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
-                    <svg aria-hidden="true" className="w-4 h-4 shrink-0 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clipRule="evenodd" />
-                    </svg>
-                    <span>100% browser-generated ZIP. Media and draft text never touch external servers.</span>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Checklist Highlights */}
-            <div className="space-y-2">
-              <ul className="text-[13px] text-[var(--text-body)] space-y-2">
-                {activeStep.highlights.map((item, idx) => (
-                  <li key={idx} className="flex items-center gap-2">
-                    <svg aria-hidden="true" className="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
-                    </svg>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Step Action Button */}
-            <div className="pt-2 border-t border-[var(--border-hairline)] flex items-center justify-between">
-              <LocalizedLink href={activeStep.toolLink}>
-                <Button variant="primary">
-                  {activeStep.toolLabel}
-                </Button>
-              </LocalizedLink>
-              <span className="text-xs text-[var(--text-muted)]">
-                Step {activeStep.number} of 03
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <ol className="mt-10 space-y-14 lg:col-span-7 lg:mt-0 lg:space-y-20">
+        {rows.map((row) => (
+          <li key={row.href} data-cat={row.cat} className="reveal">
+            <div className="cat-field aspect-[16/11] overflow-clip rounded-xl sm:aspect-[16/8]">{row.picture}</div>
+            <h3 className="t-title mt-5">{row.copy.title}</h3>
+            <p className="mt-2 max-w-[60ch] text-base text-[var(--text-body)]">{row.copy.description}</p>
+            <p className="mt-3 text-base"><Link href={translatePath(row.href, locale)} className="text-link focus-ring rounded">{row.link}</Link></p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
