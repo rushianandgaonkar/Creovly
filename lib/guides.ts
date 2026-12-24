@@ -309,7 +309,7 @@ export const guides: GuideItem[] = [
     category: 'Channel Branding',
     readTime: '5 min read',
     description:
-      'Verified YouTube banner size guidelines: 2560×1440 resolution, 1235×338 central safe area for mobile and desktop, 6 MB file limit, and templates.',
+      'Verified YouTube banner size guidelines: 2560×1440 resolution, 1546×423 central safe area for mobile and desktop, 6 MB file limit, and templates.',
     lastVerified: 'November 2026',
     officialSources: [
       {
@@ -326,9 +326,9 @@ export const guides: GuideItem[] = [
         keyTakeaway: 'Standardize on a 2560 × 1440 canvas (16:9) with at least 2048 × 1152 pixels for upload acceptance.',
       },
       {
-        heading: '2. Central safe area for text and logos: 1235×338',
-        body: 'Because YouTube displays channel banners across mobile phones, tablets, desktops, and television screens, the image is cropped differently depending on the viewer’s device. To prevent channel names, slogans, social handles, or faces from being cut off, keep all vital content inside the central 1235 × 338 pixel safe area (centered both horizontally and vertically). Outer canvas areas will be cropped on mobile devices.',
-        keyTakeaway: 'Place all critical typography, logos, and focal elements strictly within the central 1235 × 338 safe zone.',
+        heading: '2. Central safe area for text and logos: 1546×423',
+        body: 'Because YouTube displays channel banners across mobile phones, tablets, desktops, and television screens, the image is cropped differently depending on the viewer’s device. To prevent channel names, slogans, social handles, or faces from being cut off, keep all vital content inside the central 1546 × 423 pixel safe area (centered both horizontally and vertically). Outer canvas areas will be cropped on mobile devices. On the 2048 × 1152 minimum canvas, the same area is 1235 × 338 pixels.',
+        keyTakeaway: 'Place all critical typography, logos, and focal elements strictly within the central 1546 × 423 safe zone.',
       },
       {
         heading: '3. Maximum file size and supported formats',
@@ -337,7 +337,7 @@ export const guides: GuideItem[] = [
       },
       {
         heading: '4. Formatting your banner with Creovly’s resizer template',
-        body: 'You can test and format your channel art using Creovly’s YouTube Thumbnail Resizer. The built-in 2560 × 1440 banner preset includes an interactive visual guide showing the 1235 × 338 central safe area, allowing you to preview how your design frames before uploading to YouTube Studio.',
+        body: 'You can test and format your channel art using Creovly’s YouTube Thumbnail Resizer. The built-in 2560 × 1440 banner preset includes an interactive visual guide showing the 1546 × 423 central safe area, allowing you to preview how your design frames before uploading to YouTube Studio.',
         keyTakeaway: 'Use the 2560 × 1440 preset in the resizer tool to inspect mobile and desktop crop boundaries.',
       },
     ],
@@ -345,8 +345,8 @@ export const guides: GuideItem[] = [
       title: 'Centering Channel Header Art to Prevent Mobile Clipping',
       scenario: 'A creator designs a 2560×1440 channel banner. When viewed on mobile, their logo and upload schedule are partially cropped off because the graphics were positioned outside the central safe area.',
       steps: [
-        'Identify mobile crop boundaries: The YouTube mobile app displays only the central 1235 × 338 strip of the 2560 × 1440 image.',
-        'Re-position text and logos: Move channel branding and release schedule into the central 1235 × 338 boundary.',
+        'Identify mobile crop boundaries: The YouTube mobile app displays only the central 1546 × 423 strip of the 2560 × 1440 image.',
+        'Re-position text and logos: Move channel branding and release schedule into the central 1546 × 423 boundary.',
         'Preserve full-canvas background: Extend textures and graphics across the full 2560 × 1440 canvas so television displays see a complete image.',
         'Compress under 6 MB: Export the final image as an optimized JPEG under 6 MB using Creovly image utilities.',
       ],
@@ -359,7 +359,7 @@ export const guides: GuideItem[] = [
       },
       {
         title: 'Central Safe Area',
-        detail: 'Confine all text, logos, and critical graphics within the 1235 × 338 pixel center zone.',
+        detail: 'Confine all text, logos, and critical graphics within the 1546 × 423 pixel center zone.',
       },
       {
         title: 'File Weight Ceiling',

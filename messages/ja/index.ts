@@ -984,7 +984,7 @@ export const messagesJa: Messages = {
       },
     },
     warnings: {
-      bannerSafeZone: 'スマホやタブレットでは中央の1235×338ピクセルのみが確実に表示されます。',
+      bannerSafeZone: 'スマホやタブレットでは中央の1546×423ピクセルのみが確実に表示されます。',
       underSize: '元の画像が目標サイズより小さいため、拡大により画像が粗くなる可能性があります。',
     },
   },
@@ -1992,7 +1992,7 @@ export const messagesJa: Messages = {
           {
             id: 'thumb-mobile',
             title: '小さなモバイル画面でもサムネイル内の文字がはっきり読める',
-            description: 'YouTubeの総再生の70%以上はスマートフォン等のモバイル機器から行われます。',
+            description: 'スマートフォンではサムネイルが小さく表示されるため、短く大きな文字のほうが読みやすくなります。',
           },
           {
             id: 'shorts-overlay',

@@ -31,7 +31,7 @@ export const checklist = {
         {
           id: 'thumb-mobile',
           title: 'Thumbnail text is readable on mobile devices (small screen check)',
-          description: 'Over 70% of YouTube viewership occurs on mobile viewports.',
+          description: 'Phones show thumbnails at a small size, so short, large text is easier to read.',
         },
         {
           id: 'shorts-overlay',

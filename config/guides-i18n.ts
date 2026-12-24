@@ -271,7 +271,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
       seoTitle: 'How to Design a YouTube Banner That Fits Every Device',
       category: 'Channel Branding',
       readTime: '5 min read',
-      description: 'Verified YouTube banner size guidelines: 2560×1440 resolution, 1235×338 central safe area for mobile and desktop, 6 MB file limit, and templates.',
+      description: 'Verified YouTube banner size guidelines: 2560×1440 resolution, 1546×423 central safe area for mobile and desktop, 6 MB file limit, and templates.',
       officialSources: [
         {
           label: 'YouTube Help: Manage your channel branding',
@@ -285,9 +285,9 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
           keyTakeaway: 'Standardize on a 2560 × 1440 canvas (16:9) with at least 2048 × 1152 pixels for upload acceptance.',
         },
         {
-          heading: '2. Central safe area for text and logos: 1235×338',
-          body: 'Because YouTube displays channel banners across mobile phones, tablets, desktops, and television screens, the image is cropped differently depending on the viewer’s device. To prevent channel names, slogans, social handles, or faces from being cut off, keep all vital content inside the central 1235 × 338 pixel safe area (centered both horizontally and vertically). Outer canvas areas will be cropped on mobile devices.',
-          keyTakeaway: 'Place all critical typography, logos, and focal elements strictly within the central 1235 × 338 safe zone.',
+          heading: '2. Central safe area for text and logos: 1546×423',
+          body: 'Because YouTube displays channel banners across mobile phones, tablets, desktops, and television screens, the image is cropped differently depending on the viewer’s device. To prevent channel names, slogans, social handles, or faces from being cut off, keep all vital content inside the central 1546 × 423 pixel safe area (centered both horizontally and vertically). Outer canvas areas will be cropped on mobile devices. On the 2048 × 1152 minimum canvas, the same area is 1235 × 338 pixels.',
+          keyTakeaway: 'Place all critical typography, logos, and focal elements strictly within the central 1546 × 423 safe zone.',
         },
         {
           heading: '3. Maximum file size and supported formats',
@@ -296,7 +296,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         },
         {
           heading: '4. Formatting your banner with Creovly’s resizer template',
-          body: 'You can test and format your channel art using Creovly’s YouTube Thumbnail Resizer. The built-in 2560 × 1440 banner preset includes an interactive visual guide showing the 1235 × 338 central safe area, allowing you to preview how your design frames before uploading to YouTube Studio.',
+          body: 'You can test and format your channel art using Creovly’s YouTube Thumbnail Resizer. The built-in 2560 × 1440 banner preset includes an interactive visual guide showing the 1546 × 423 central safe area, allowing you to preview how your design frames before uploading to YouTube Studio.',
           keyTakeaway: 'Use the 2560 × 1440 preset in the resizer tool to inspect mobile and desktop crop boundaries.',
         },
       ],
@@ -304,8 +304,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         title: 'Centering Channel Header Art to Prevent Mobile Clipping',
         scenario: 'A creator designs a 2560×1440 channel banner. When viewed on mobile, their logo and upload schedule are partially cropped off because the graphics were positioned outside the central safe area.',
         steps: [
-          'Identify mobile crop boundaries: The YouTube mobile app displays only the central 1235 × 338 strip of the 2560 × 1440 image.',
-          'Re-position text and logos: Move channel branding and release schedule into the central 1235 × 338 boundary.',
+          'Identify mobile crop boundaries: The YouTube mobile app displays only the central 1546 × 423 strip of the 2560 × 1440 image.',
+          'Re-position text and logos: Move channel branding and release schedule into the central 1546 × 423 boundary.',
           'Preserve full-canvas background: Extend textures and graphics across the full 2560 × 1440 canvas so television displays see a complete image.',
           'Compress under 6 MB: Export the final image as an optimized JPEG under 6 MB using Creovly image utilities.',
         ],
@@ -318,7 +318,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         },
         {
           title: 'Central Safe Area',
-          detail: 'Confine all text, logos, and critical graphics within the 1235 × 338 pixel center zone.',
+          detail: 'Confine all text, logos, and critical graphics within the 1546 × 423 pixel center zone.',
         },
         {
           title: 'File Weight Ceiling',
@@ -336,7 +336,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         },
         {
           question: 'What is the YouTube banner safe area?',
-          answer: 'The safe area for text and logos is 1235 × 338 pixels centered horizontally and vertically. Any content inside this area will be visible across mobile phones, tablets, desktops, and TVs.',
+          answer: 'The safe area for text and logos is 1546 × 423 pixels centered horizontally and vertically. Any content inside this area will be visible across mobile phones, tablets, desktops, and TVs.',
         },
         {
           question: 'What is the maximum file size for a YouTube banner?',
@@ -940,7 +940,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         "seoTitle": "Tamaño del banner de YouTube: Dimensiones y zona segura",
         "category": "Identidad del canal",
         "readTime": "5 min de lectura",
-        "description": "Guía verificada del tamaño del banner de YouTube: resolución 2560×1440, zona segura central de 1235×338 para móvil y escritorio, límite de 6 MB y plantillas.",
+        "description": "Guía verificada del tamaño del banner de YouTube: resolución 2560×1440, zona segura central de 1546×423 para móvil y escritorio, límite de 6 MB y plantillas.",
         "officialSources": [
             {
                 "label": "Ayuda de YouTube: Gestionar la imagen de marca de tu canal",
@@ -954,9 +954,9 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "keyTakeaway": "Usa un lienzo de 2560 × 1440 (16:9) con al menos 2048 × 1152 píxeles para ser aceptado por YouTube."
             },
             {
-                "heading": "2. Zona segura central para textos y logotipos: 1235×338",
-                "body": "Debido a que YouTube muestra el banner en móviles, tabletas, ordenadores y televisiones, la imagen se recorta según el dispositivo. Para evitar que el nombre del canal, eslogan, redes o rostros se corten, mantén todo el contenido vital dentro de la zona segura central de 1235 × 338 píxeles (centrada horizontal y verticalmente).",
-                "keyTakeaway": "Sitúa toda la tipografía crítica, logotipos y elementos principales dentro de la zona segura de 1235 × 338."
+                "heading": "2. Zona segura central para textos y logotipos: 1546×423",
+                "body": "Debido a que YouTube muestra el banner en móviles, tabletas, ordenadores y televisiones, la imagen se recorta según el dispositivo. Para evitar que el nombre del canal, eslogan, redes o rostros se corten, mantén todo el contenido vital dentro de la zona segura central de 1546 × 423 píxeles (centrada horizontal y verticalmente). En el lienzo mínimo de 2048 × 1152, esa misma zona mide 1235 × 338 píxeles.",
+                "keyTakeaway": "Sitúa toda la tipografía crítica, logotipos y elementos principales dentro de la zona segura de 1546 × 423."
             },
             {
                 "heading": "3. Tamaño máximo de archivo y formatos compatibles",
@@ -965,7 +965,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "4. Diseña tu cabecera con el redimensionador de Creovly",
-                "body": "Puedes comprobar el encuadre de tu cabecera con el Redimensionador de Miniaturas de YouTube de Creovly. La plantilla de banner 2560 × 1440 incluye una guía visual interactiva con la zona segura central de 1235 × 338 para previsualizar antes de publicar.",
+                "body": "Puedes comprobar el encuadre de tu cabecera con el Redimensionador de Miniaturas de YouTube de Creovly. La plantilla de banner 2560 × 1440 incluye una guía visual interactiva con la zona segura central de 1546 × 423 para previsualizar antes de publicar.",
                 "keyTakeaway": "Usa el ajuste 2560 × 1440 en la herramienta para previsualizar el recorte móvil y de escritorio."
             }
         ],
@@ -973,8 +973,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             "title": "Centrado de la cabecera para evitar cortes en teléfonos móviles",
             "scenario": "Un creador diseña un banner de 2560×1440. En móviles, su logotipo y horario de subida quedan cortados porque se colocaron fuera de la zona segura central.",
             "steps": [
-                "Identificar el área de recorte móvil: La app móvil de YouTube solo muestra la franja central de 1235 × 338 píxeles.",
-                "Reubicar textos y logotipos: Mueve la marca y el horario dentro del límite central de 1235 × 338.",
+                "Identificar el área de recorte móvil: La app móvil de YouTube solo muestra la franja central de 1546 × 423 píxeles.",
+                "Reubicar textos y logotipos: Mueve la marca y el horario dentro del límite central de 1546 × 423.",
                 "Mantener el fondo completo: Extiende texturas y degradados por todo el lienzo de 2560 × 1440 para que en televisiones se vea completo.",
                 "Comprimir por debajo de 6 MB: Exporta la imagen en JPG optimizado por debajo de 6 MB con las herramientas de Creovly."
             ],
@@ -987,7 +987,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "title": "Zona segura central",
-                "detail": "Mantén texto, logos y elementos clave dentro de los 1235 × 338 píxeles centrales."
+                "detail": "Mantén texto, logos y elementos clave dentro de los 1546 × 423 píxeles centrales."
             },
             {
                 "title": "Límite de peso del archivo",
@@ -1005,7 +1005,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "question": "¿Cuál es la zona segura del banner de YouTube?",
-                "answer": "La zona segura para texto y logotipos es de 1235 × 338 píxeles centrada vertical y horizontalmente. Cualquier elemento dentro de esta área se verá en móviles, tabletas, ordenadores y televisores."
+                "answer": "La zona segura para texto y logotipos es de 1546 × 423 píxeles centrada vertical y horizontalmente. Cualquier elemento dentro de esta área se verá en móviles, tabletas, ordenadores y televisores."
             },
             {
                 "question": "¿Cuál es el tamaño máximo de archivo para el banner de YouTube?",
@@ -1485,7 +1485,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         "seoTitle": "YouTubeバナーサイズ：寸法とセーフゾーン",
         "category": "チャンネルブランディング",
         "readTime": "読了目安 5分",
-        "description": "YouTubeバナー推奨サイズ公式解説：2560×1440解像度、スマホ・PC共通の中央セーフゾーン1235×338、ファイル容量6MB制限とテンプレート。",
+        "description": "YouTubeバナー推奨サイズ公式解説：2560×1440解像度、スマホ・PC共通の中央セーフゾーン1546×423、ファイル容量6MB制限とテンプレート。",
         "officialSources": [
             {
                 "label": "YouTube ヘルプ: チャンネルのブランディングの管理",
@@ -1499,9 +1499,9 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "keyTakeaway": "2560 × 1440（16:9）のキャンバスサイズで作成し、最低2048 × 1152ピクセル以上を確保します。"
             },
             {
-                "heading": "2. テキストとロゴの中央セーフエリア：1235×338",
-                "body": "YouTubeはスマホ、タブレット、PC、テレビなど多様な機器で閲覧されるため、機器に応じてバナーの外側が切り取られます。チャンネル名、キャッチコピー、アイコン、顔写真などの重要要素が見切れないよう、中央の1235 × 338ピクセルのセーフエリア内に配置してください。",
-                "keyTakeaway": "重要な文字、ロゴ、デザイン要素は中央1235 × 338ピクセルのセーフゾーン内に収めます。"
+                "heading": "2. テキストとロゴの中央セーフエリア：1546×423",
+                "body": "YouTubeはスマホ、タブレット、PC、テレビなど多様な機器で閲覧されるため、機器に応じてバナーの外側が切り取られます。チャンネル名、キャッチコピー、アイコン、顔写真などの重要要素が見切れないよう、中央の1546 × 423ピクセルのセーフエリア内に配置してください。最小サイズの2048 × 1152では、同じ範囲は1235 × 338ピクセルになります。",
+                "keyTakeaway": "重要な文字、ロゴ、デザイン要素は中央1546 × 423ピクセルのセーフゾーン内に収めます。"
             },
             {
                 "heading": "3. 最大ファイル容量と対応画像形式：6MB以下",
@@ -1510,7 +1510,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "4. Creovlyのリサイズツールでバナーを整える",
-                "body": "CreovlyのYouTubeサムネイルリサイズツールを使えば、バナーの切り取り枠をリアルタイムでシミュレーションできます。2560 × 1440プリセットには1235 × 338のセーフエリア枠が表示され、アップロード前に見切れをチェックできます。",
+                "body": "CreovlyのYouTubeサムネイルリサイズツールを使えば、バナーの切り取り枠をリアルタイムでシミュレーションできます。2560 × 1440プリセットには1546 × 423のセーフエリア枠が表示され、アップロード前に見切れをチェックできます。",
                 "keyTakeaway": "リサイズツールの2560 × 1440プリセットを活用して、スマホとPCでの見え方を確認します。"
             }
         ],
@@ -1518,8 +1518,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             "title": "スマホ表示での見切れを防ぐ中央セーフゾーン配置",
             "scenario": "2560×1440でバナーを作成したクリエイターが、スマホアプリで確認したところ、ロゴと更新スケジュールが左右で見切れてしまっていた事例。",
             "steps": [
-                "スマホの切り取り範囲を確認：スマホ版YouTubeアプリでは中央の1235 × 338ピクセルのみが表示されます。",
-                "文字とロゴを中央へ移動：チャンネルロゴや告知テキストを中央1235 × 338の枠内に再配置します。",
+                "スマホの切り取り範囲を確認：スマホ版YouTubeアプリでは中央の1546 × 423ピクセルのみが表示されます。",
+                "文字とロゴを中央へ移動：チャンネルロゴや告知テキストを中央1546 × 423の枠内に再配置します。",
                 "キャンバス全体に背景を配置：テレビ画面で全体が見えるよう、背景のテクスチャやグラデーションは2560 × 1440全体に拡張します。",
                 "6MB以下に圧縮：Creovlyの圧縮ツールで品質を保ったまま容量を6MB以下に落とします。"
             ],
@@ -1532,7 +1532,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "title": "中央セーフエリアの遵守",
-                "detail": "文字やロゴを中央の1235 × 338ピクセル内に配置。"
+                "detail": "文字やロゴを中央の1546 × 423ピクセル内に配置。"
             },
             {
                 "title": "ファイル容量6MB上限",
@@ -1550,7 +1550,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "question": "YouTubeバナーのセーフエリアとは？",
-                "answer": "セーフエリアとは、中央の1235 × 338ピクセルの領域です。この中に配置された文字やロゴは、スマホ、タブレット、PC、テレビの全端末で確実に表示されます。"
+                "answer": "セーフエリアとは、中央の1546 × 423ピクセルの領域です。この中に配置された文字やロゴは、スマホ、タブレット、PC、テレビの全端末で確実に表示されます。"
             },
             {
                 "question": "YouTubeバナーの最大ファイル容量は？",
@@ -2033,7 +2033,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         "seoTitle": "Taille Bannière YouTube : Dimensions & Gabarit",
         "category": "Image de marque",
         "readTime": "5 min de lecture",
-        "description": "Guide vérifié de la taille de bannière YouTube : résolution 2560×1440, zone sécurisée centrale 1235×338 pour mobile et ordinateur, limite de 6 Mo et modèles.",
+        "description": "Guide vérifié de la taille de bannière YouTube : résolution 2560×1440, zone sécurisée centrale 1546×423 pour mobile et ordinateur, limite de 6 Mo et modèles.",
         "officialSources": [
             {
                 "label": "Aide YouTube : Gérer les éléments de branding de votre chaîne",
@@ -2047,9 +2047,9 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "keyTakeaway": "Créez votre visuel sur un canevas de 2560 × 1440 (16:9) avec un minimum de 2048 × 1152 pixels."
             },
             {
-                "heading": "2. Zone sécurisée centrale pour textes et logos : 1235×338",
-                "body": "YouTube affiche votre bannière sur smartphones, tablettes, ordinateurs et téléviseurs. L’image est rognée selon l’appareil. Pour éviter que le nom de votre chaîne, votre slogan ou votre visage ne soient coupés, placez tous les éléments essentiels dans la zone centrale sécurisée de 1235 × 338 pixels.",
-                "keyTakeaway": "Concentrez tous les textes, logos et éléments graphiques majeurs dans le rectangle central de 1235 × 338 pixels."
+                "heading": "2. Zone sécurisée centrale pour textes et logos : 1546×423",
+                "body": "YouTube affiche votre bannière sur smartphones, tablettes, ordinateurs et téléviseurs. L’image est rognée selon l’appareil. Pour éviter que le nom de votre chaîne, votre slogan ou votre visage ne soient coupés, placez tous les éléments essentiels dans la zone centrale sécurisée de 1546 × 423 pixels. Sur le format minimum de 2048 × 1152, cette même zone mesure 1235 × 338 pixels.",
+                "keyTakeaway": "Concentrez tous les textes, logos et éléments graphiques majeurs dans le rectangle central de 1546 × 423 pixels."
             },
             {
                 "heading": "3. Taille maximale de fichier et formats compatibles",
@@ -2058,7 +2058,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "4. Formatez votre bannière avec l’outil de redimensionnement Creovly",
-                "body": "Testez le cadrage de votre bannière grâce au Redimensionneur de Miniatures YouTube de Creovly. Le préréglage bannière 2560 × 1440 intègre une grille visuelle affichant la zone sécurisée 1235 × 338 pour valider votre mise en page avant publication.",
+                "body": "Testez le cadrage de votre bannière grâce au Redimensionneur de Miniatures YouTube de Creovly. Le préréglage bannière 2560 × 1440 intègre une grille visuelle affichant la zone sécurisée 1546 × 423 pour valider votre mise en page avant publication.",
                 "keyTakeaway": "Utilisez le préréglage 2560 × 1440 pour prévisualiser les bordures de rognage mobile et bureau."
             }
         ],
@@ -2066,8 +2066,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             "title": "Centrage de la bannière pour éviter la troncature sur smartphone",
             "scenario": "Un créateur conçoit une bannière 2560×1440. Sur mobile, son logo et son calendrier de publication sont coupés car ils ont été positionnés trop près des bords extérieurs.",
             "steps": [
-                "Identifier la fenêtre mobile : L’application mobile YouTube n’affiche que la bande centrale de 1235 × 338 pixels.",
-                "Recentrer les éléments clés : Déplacer le logo et les textes dans la zone centrale de 1235 × 338.",
+                "Identifier la fenêtre mobile : L’application mobile YouTube n’affiche que la bande centrale de 1546 × 423 pixels.",
+                "Recentrer les éléments clés : Déplacer le logo et les textes dans la zone centrale de 1546 × 423.",
                 "Conserver un arrière-plan complet : Étendre les textures et visuels sur la totalité des 2560 × 1440 pour l’affichage TV.",
                 "Compresser sous 6 Mo : Exporter l’image en JPEG optimisé à moins de 6 Mo avec les outils Creovly."
             ],
@@ -2080,7 +2080,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "title": "Zone sécurisée centrale",
-                "detail": "Textes et logos strictement contenus dans les 1235 × 338 pixels centraux."
+                "detail": "Textes et logos strictement contenus dans les 1546 × 423 pixels centraux."
             },
             {
                 "title": "Poids du fichier sous 6 Mo",
@@ -2098,7 +2098,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "question": "Qu’est-ce que la zone sécurisée d’une bannière YouTube ?",
-                "answer": "La zone sécurisée est le rectangle central de 1235 × 338 pixels centré verticalement et horizontalement. Tout élément situé dans cette zone reste visible sur tous les écrans (mobiles, tablettes, ordinateurs, téléviseurs)."
+                "answer": "La zone sécurisée est le rectangle central de 1546 × 423 pixels centré verticalement et horizontalement. Tout élément situé dans cette zone reste visible sur tous les écrans (mobiles, tablettes, ordinateurs, téléviseurs)."
             },
             {
                 "question": "Quel est le poids maximal autorisé pour une bannière YouTube ?",
@@ -2581,7 +2581,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         "seoTitle": "YouTube-Banner-Größe: Maße & Safe-Zone",
         "category": "Kanal-Branding",
         "readTime": "5 Min. Lesezeit",
-        "description": "Geprüfter Leitfaden zur YouTube-Banner-Größe: 2560×1440 Auflösung, 1235×338 zentrale Safe-Zone für Smartphone und PC, 6 MB Limit und Vorlagen.",
+        "description": "Geprüfter Leitfaden zur YouTube-Banner-Größe: 2560×1440 Auflösung, 1546×423 zentrale Safe-Zone für Smartphone und PC, 6 MB Limit und Vorlagen.",
         "officialSources": [
             {
                 "label": "YouTube-Hilfe: Branding für deinen Kanal verwalten",
@@ -2595,9 +2595,9 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "keyTakeaway": "Erstellen Sie Ihr Banner mit 2560 × 1440 Pixeln (16:9) und mindestens 2048 × 1152 Pixeln."
             },
             {
-                "heading": "2. Zentrale Safe-Zone für Text und Logos: 1235×338",
-                "body": "Da YouTube-Banner auf Mobilgeräten, Tablets, Desktop-PCs und Fernsehern angezeigt werden, variiert der sichtbare Bildausschnitt. Platzieren Sie Kanalnamen, Slogans und Logos unbedingt im zentralen Bereich von 1235 × 338 Pixeln, damit sie auf Smartphones nicht abgeschnitten werden.",
-                "keyTakeaway": "Alle wichtigen Texte und Grafikelemente gehören in die zentrale 1235 × 338 Safe-Zone."
+                "heading": "2. Zentrale Safe-Zone für Text und Logos: 1546×423",
+                "body": "Da YouTube-Banner auf Mobilgeräten, Tablets, Desktop-PCs und Fernsehern angezeigt werden, variiert der sichtbare Bildausschnitt. Platzieren Sie Kanalnamen, Slogans und Logos unbedingt im zentralen Bereich von 1546 × 423 Pixeln, damit sie auf Smartphones nicht abgeschnitten werden. Bei der Mindestgröße von 2048 × 1152 misst derselbe Bereich 1235 × 338 Pixel.",
+                "keyTakeaway": "Alle wichtigen Texte und Grafikelemente gehören in die zentrale 1546 × 423 Safe-Zone."
             },
             {
                 "heading": "3. Maximale Dateigröße und unterstützte Bildformate",
@@ -2606,7 +2606,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "4. Banner formatieren mit dem Creovly Resizer",
-                "body": "Testen Sie Ihren Bildausschnitt mit dem YouTube Thumbnail Resizer von Creovly. Die 2560 × 1440 Banner-Vorlage blendet die 1235 × 338 Safe-Zone direkt ein, damit Sie den mobilen Beschnitt vor dem Upload prüfen können.",
+                "body": "Testen Sie Ihren Bildausschnitt mit dem YouTube Thumbnail Resizer von Creovly. Die 2560 × 1440 Banner-Vorlage blendet die 1546 × 423 Safe-Zone direkt ein, damit Sie den mobilen Beschnitt vor dem Upload prüfen können.",
                 "keyTakeaway": "Nutzen Sie die 2560 × 1440 Vorlage, um Zuschnitte für Mobil- und Desktopgeräte zu visualisieren."
             }
         ],
@@ -2614,8 +2614,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             "title": "Kanalbanner zentrieren, um mobile Zuschnitte zu verhindern",
             "scenario": "Ein Creator erstellt ein Banner mit 2560×1440. Auf Smartphones werden Logo und Upload-Tage abgeschnitten, weil sie zu nah am Rand platziert wurden.",
             "steps": [
-                "Mobilen Anzeigebereich ermitteln: Die YouTube-App zeigt nur den mittleren Streifen von 1235 × 338 Pixeln.",
-                "Texte und Logos zentrieren: Alle wichtigen Markenelemente in den 1235 × 338 Bereich verschieben.",
+                "Mobilen Anzeigebereich ermitteln: Die YouTube-App zeigt nur den mittleren Streifen von 1546 × 423 Pixeln.",
+                "Texte und Logos zentrieren: Alle wichtigen Markenelemente in den 1546 × 423 Bereich verschieben.",
                 "Hintergrund vollflächig anlegen: Farben und Texturen über die gesamten 2560 × 1440 Pixel spannen.",
                 "Unter 6 MB komprimieren: Mit Creovly-Tools als optimiertes JPG exportieren."
             ],
@@ -2628,7 +2628,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "title": "Zentrale Safe-Zone",
-                "detail": "Alle Texte und Logos strikt innerhalb von 1235 × 338 Pixeln halten."
+                "detail": "Alle Texte und Logos strikt innerhalb von 1546 × 423 Pixeln halten."
             },
             {
                 "title": "Dateigrößenlimit 6 MB",
@@ -2646,7 +2646,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "question": "Was ist die YouTube-Banner-Safe-Zone?",
-                "answer": "Die Safe-Zone ist der zentrale Bereich von 1235 × 338 Pixeln. Inhalte in diesem Bereich sind auf Smartphones, Tablets, Computern und Fernsehern garantiert sichtbar."
+                "answer": "Die Safe-Zone ist der zentrale Bereich von 1546 × 423 Pixeln. Inhalte in diesem Bereich sind auf Smartphones, Tablets, Computern und Fernsehern garantiert sichtbar."
             },
             {
                 "question": "Wie groß darf die Bannerdatei maximal sein?",
@@ -3129,7 +3129,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         "seoTitle": "Tamanho do Banner do YouTube: Dimensões & Área Segura",
         "category": "Identidade do canal",
         "readTime": "5 min de leitura",
-        "description": "Guia verificado de tamanho de banner do YouTube: resolução 2560×1440, área segura central de 1235×338 para celular e PC, limite de 6 MB e modelos.",
+        "description": "Guia verificado de tamanho de banner do YouTube: resolução 2560×1440, área segura central de 1546×423 para celular e PC, limite de 6 MB e modelos.",
         "officialSources": [
             {
                 "label": "Ajuda do YouTube: Gerenciar o branding do canal",
@@ -3143,9 +3143,9 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "keyTakeaway": "Crie sua arte em 2560 × 1440 (16:9) com pelo menos 2048 × 1152 pixels para upload."
             },
             {
-                "heading": "2. Área segura central para textos e logotipos: 1235×338",
-                "body": "Como os banners do YouTube são visualizados em celulares, tablets, computadores e televisões, o corte varia conforme o aparelho. Para que nome do canal, slogans, links ou fotos não sejam cortados, mantenha todo o conteúdo fundamental dentro da área segura central de 1235 × 338 pixels.",
-                "keyTakeaway": "Concentre tipografia, logotipos e elementos cruciais na área segura de 1235 × 338 pixels."
+                "heading": "2. Área segura central para textos e logotipos: 1546×423",
+                "body": "Como os banners do YouTube são visualizados em celulares, tablets, computadores e televisões, o corte varia conforme o aparelho. Para que nome do canal, slogans, links ou fotos não sejam cortados, mantenha todo o conteúdo fundamental dentro da área segura central de 1546 × 423 pixels. No tamanho mínimo de 2048 × 1152, essa mesma área mede 1235 × 338 pixels.",
+                "keyTakeaway": "Concentre tipografia, logotipos e elementos cruciais na área segura de 1546 × 423 pixels."
             },
             {
                 "heading": "3. Limite de tamanho de arquivo e formatos aceitos",
@@ -3154,7 +3154,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "4. Ajuste seu banner com o redimensionador Creovly",
-                "body": "Você pode testar e ajustar sua capa com o Redimensionador de Miniaturas do YouTube da Creovly. O modelo 2560 × 1440 inclui uma grade interativa mostrando a área segura central de 1235 × 338 para pré-visualizar antes de publicar.",
+                "body": "Você pode testar e ajustar sua capa com o Redimensionador de Miniaturas do YouTube da Creovly. O modelo 2560 × 1440 inclui uma grade interativa mostrando a área segura central de 1546 × 423 para pré-visualizar antes de publicar.",
                 "keyTakeaway": "Use o modelo 2560 × 1440 para verificar o corte no celular e no computador."
             }
         ],
@@ -3162,8 +3162,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             "title": "Centralização de arte para evitar corte em celulares",
             "scenario": "Um criador fez um banner 2560×1440, mas no celular o logotipo e os dias de novos vídeos foram cortados por estarem fora da área segura.",
             "steps": [
-                "Verificar área do celular: O app do YouTube exibe apenas a faixa central de 1235 × 338 pixels.",
-                "Mover textos e marcas: Reposicionar logotipo e textos essenciais para dentro do limite de 1235 × 338.",
+                "Verificar área do celular: O app do YouTube exibe apenas a faixa central de 1546 × 423 pixels.",
+                "Mover textos e marcas: Reposicionar logotipo e textos essenciais para dentro do limite de 1546 × 423.",
                 "Estender fundo da arte: Preencher toda a tela de 2560 × 1440 com texturas para exibição em TVs.",
                 "Comprimir para menos de 6 MB: Exportar o arquivo final em JPG com menos de 6 MB usando Creovly."
             ],
@@ -3176,7 +3176,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "title": "Área segura central",
-                "detail": "Textos e logotipos restritos a 1235 × 338 pixels centrais."
+                "detail": "Textos e logotipos restritos a 1546 × 423 pixels centrais."
             },
             {
                 "title": "Teto de 6 MB",
@@ -3194,7 +3194,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "question": "O que é a área segura do banner do YouTube?",
-                "answer": "A área segura é o retângulo central de 1235 × 338 pixels. Qualquer conteúdo dentro desse espaço será exibido em celulares, tablets, computadores e televisores."
+                "answer": "A área segura é o retângulo central de 1546 × 423 pixels. Qualquer conteúdo dentro desse espaço será exibido em celulares, tablets, computadores e televisores."
             },
             {
                 "question": "Qual é o tamanho máximo do arquivo de banner?",
@@ -3674,7 +3674,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         "seoTitle": "유튜브 배너 사이즈: 권장 규격 및 안전 영역",
         "category": "채널 브랜딩",
         "readTime": "5분 읽기",
-        "description": "공식 유튜브 배너 사이즈 완벽 가이드: 2560×1440 해상도, 스마트폰과 PC 공통 1235×338 중앙 안전 영역, 6MB 용량 제한 및 제작 템플릿.",
+        "description": "공식 유튜브 배너 사이즈 완벽 가이드: 2560×1440 해상도, 스마트폰과 PC 공통 1546×423 중앙 안전 영역, 6MB 용량 제한 및 제작 템플릿.",
         "officialSources": [
             {
                 "label": "YouTube 고객센터: 채널 브랜딩 관리하기",
@@ -3688,9 +3688,9 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "keyTakeaway": "2560 × 1440(16:9) 캔버스 크기를 기준으로 작업하며 최소 2048 × 1152 픽셀 이상을 유지하세요."
             },
             {
-                "heading": "2. 텍스트와 로고를 위한 중앙 안전 영역: 1235×338",
-                "body": "유튜브 배너는 스마트폰, 태블릿, PC, 스마트 TV 등 기기에 따라 외곽이 잘려서 표시됩니다. 채널명, 핵심 문구, 로고, 인물 얼굴이 잘리지 않도록 모든 중요 콘텐츠는 중앙의 1235 × 338 픽셀 안전 영역 안에 배치해야 합니다.",
-                "keyTakeaway": "핵심 텍스트와 로고는 반드시 중앙 1235 × 338 픽셀 안전 영역 내에 위치시키세요."
+                "heading": "2. 텍스트와 로고를 위한 중앙 안전 영역: 1546×423",
+                "body": "유튜브 배너는 스마트폰, 태블릿, PC, 스마트 TV 등 기기에 따라 외곽이 잘려서 표시됩니다. 채널명, 핵심 문구, 로고, 인물 얼굴이 잘리지 않도록 모든 중요 콘텐츠는 중앙의 1546 × 423 픽셀 안전 영역 안에 배치해야 합니다. 최소 크기인 2048 × 1152에서는 같은 영역이 1235 × 338 픽셀입니다.",
+                "keyTakeaway": "핵심 텍스트와 로고는 반드시 중앙 1546 × 423 픽셀 안전 영역 내에 위치시키세요."
             },
             {
                 "heading": "3. 최대 파일 크기 및 지원 이미지 형식: 6MB 이하",
@@ -3699,7 +3699,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "4. Creovly 리사이즈 도구로 배너 비율 맞추기",
-                "body": "Creovly 유튜브 썸네일 리사이즈 도구를 이용하면 1235 × 338 안전 영역 가이드라인이 표시되어 모바일과 PC에서 어떻게 잘리는지 미리 확인하고 제작할 수 있습니다.",
+                "body": "Creovly 유튜브 썸네일 리사이즈 도구를 이용하면 1546 × 423 안전 영역 가이드라인이 표시되어 모바일과 PC에서 어떻게 잘리는지 미리 확인하고 제작할 수 있습니다.",
                 "keyTakeaway": "2560 × 1440 프리셋을 통해 모바일과 데스크톱 화면 잘림을 사전에 점검하세요."
             }
         ],
@@ -3707,8 +3707,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             "title": "모바일 화면 잘림을 방지하기 위한 배너 중앙 안전 영역 정렬",
             "scenario": "2560×1440 크기로 배너를 제작했으나 스마트폰 유튜브 앱에서 채널 로고와 업로드 일정이 양옆으로 잘려 보이는 문제 해결.",
             "steps": [
-                "모바일 노출 영역 확인: 스마트폰 유튜브 앱에서는 중앙 1235 × 338 픽셀 영역만 노출됩니다.",
-                "텍스트 및 로고 재배치: 브랜드 로고와 주요 안내 문구를 중앙 1235 × 338 픽셀 안으로 이동합니다.",
+                "모바일 노출 영역 확인: 스마트폰 유튜브 앱에서는 중앙 1546 × 423 픽셀 영역만 노출됩니다.",
+                "텍스트 및 로고 재배치: 브랜드 로고와 주요 안내 문구를 중앙 1546 × 423 픽셀 안으로 이동합니다.",
                 "전체 캔버스 배경 유지: TV 화면 대응을 위해 배경 패턴과 질감은 2560 × 1440 전체에 유지합니다.",
                 "6MB 이하로 압축: Creovly 이미지 도구로 고화질을 유지하며 6MB 이하로 최적화하여 내보냅니다."
             ],
@@ -3721,7 +3721,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "title": "중앙 안전 영역 준수",
-                "detail": "텍스트와 로고를 중앙 1235 × 338 픽셀 안에 배치."
+                "detail": "텍스트와 로고를 중앙 1546 × 423 픽셀 안에 배치."
             },
             {
                 "title": "파일 용량 6MB 한도",
@@ -3739,7 +3739,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "question": "유튜브 배너의 안전 영역(Safe Area)이란 무엇인가요?",
-                "answer": "안전 영역은 중앙의 1235 × 338 픽셀 공간입니다. 이 영역 안에 들어간 텍스트와 로고는 모바일, 태블릿, PC, TV 등 모든 기기에서 잘리지 않고 표시됩니다."
+                "answer": "안전 영역은 중앙의 1546 × 423 픽셀 공간입니다. 이 영역 안에 들어간 텍스트와 로고는 모바일, 태블릿, PC, TV 등 모든 기기에서 잘리지 않고 표시됩니다."
             },
             {
                 "question": "배너 이미지의 최대 파일 크기는 얼마인가요?",
@@ -4222,7 +4222,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
         "seoTitle": "Dimensioni Banner YouTube: Misure e Safe Area",
         "category": "Branding del canale",
         "readTime": "5 min di lettura",
-        "description": "Guida verificata alle dimensioni del banner YouTube: risoluzione 2560×1440, safe area centrale di 1235×338 per smartphone e PC, limite di 6 MB e modelli.",
+        "description": "Guida verificata alle dimensioni del banner YouTube: risoluzione 2560×1440, safe area centrale di 1546×423 per smartphone e PC, limite di 6 MB e modelli.",
         "officialSources": [
             {
                 "label": "Guida di YouTube: Gestire il branding del canale",
@@ -4236,9 +4236,9 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
                 "keyTakeaway": "Usa una tela di 2560 × 1440 pixel (16:9) e almeno 2048 × 1152 pixel per l’accettazione."
             },
             {
-                "heading": "2. Safe area centrale per testi e loghi: 1235×338",
-                "body": "Poiché YouTube visualizza il banner su smartphone, tablet, computer e TV, l’inquadratura cambia in base al dispositivo. Per evitare che nome del canale, slogan, social o volti vengano tagliati, mantieni tutti i contenuti essenziali all’interno della safe area centrale di 1235 × 338 pixel.",
-                "keyTakeaway": "Posiziona tutti i testi critici, i loghi e i punti focali nell’area sicura centrale di 1235 × 338."
+                "heading": "2. Safe area centrale per testi e loghi: 1546×423",
+                "body": "Poiché YouTube visualizza il banner su smartphone, tablet, computer e TV, l’inquadratura cambia in base al dispositivo. Per evitare che nome del canale, slogan, social o volti vengano tagliati, mantieni tutti i contenuti essenziali all’interno della safe area centrale di 1546 × 423 pixel. Sulla dimensione minima di 2048 × 1152, la stessa area misura 1235 × 338 pixel.",
+                "keyTakeaway": "Posiziona tutti i testi critici, i loghi e i punti focali nell’area sicura centrale di 1546 × 423."
             },
             {
                 "heading": "3. Dimensione massima del file e formati supportati",
@@ -4247,7 +4247,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "heading": "4. Formatta il tuo banner con il ridimensionatore Creovly",
-                "body": "Puoi collaudare l’inquadratura con il Ridimensionatore di Miniature YouTube di Creovly. Il modello preimpostato 2560 × 1440 include una guida interattiva con la safe area centrale 1235 × 338 per controllare i tagli prima di pubblicare.",
+                "body": "Puoi collaudare l’inquadratura con il Ridimensionatore di Miniature YouTube di Creovly. Il modello preimpostato 2560 × 1440 include una guida interattiva con la safe area centrale 1546 × 423 per controllare i tagli prima di pubblicare.",
                 "keyTakeaway": "Sfrutta il preset 2560 × 1440 per verificare i margini di ritaglio su mobile e desktop."
             }
         ],
@@ -4255,8 +4255,8 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             "title": "Centratura della copertina per evitare tagli su smartphone",
             "scenario": "Un creator realizza un banner 2560×1440. Su smartphone, il logo e i giorni di pubblicazione risultano tagliati perché posizionati fuori dalla safe area centrale.",
             "steps": [
-                "Individuare la finestra mobile: L’app YouTube per smartphone mostra unicamente la fascia centrale di 1235 × 338 pixel.",
-                "Riposizionare testi e loghi: Spostare il marchio e i testi all’interno del riquadro di 1235 × 338.",
+                "Individuare la finestra mobile: L’app YouTube per smartphone mostra unicamente la fascia centrale di 1546 × 423 pixel.",
+                "Riposizionare testi e loghi: Spostare il marchio e i testi all’interno del riquadro di 1546 × 423.",
                 "Estendere lo sfondo completo: Mantenere texture ed effetti visivi su tutti i 2560 × 1440 pixel per gli schermi TV.",
                 "Comprimere sotto i 6 MB: Esportare l’immagine finale in JPG ottimizzato sotto i 6 MB con Creovly."
             ],
@@ -4269,7 +4269,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "title": "Safe area centrale",
-                "detail": "Testi e loghi confinati entro i 1235 × 338 pixel centrali."
+                "detail": "Testi e loghi confinati entro i 1546 × 423 pixel centrali."
             },
             {
                 "title": "Limite di peso 6 MB",
@@ -4287,7 +4287,7 @@ export const localizedGuides: Record<Locale, Record<string, LocalizedGuideData>>
             },
             {
                 "question": "Cos’è la safe area del banner di YouTube?",
-                "answer": "La safe area è il rettangolo centrale di 1235 × 338 pixel. Qualsiasi elemento collocato in questo spazio sarà visibile su telefoni, tablet, PC e televisori."
+                "answer": "La safe area è il rettangolo centrale di 1546 × 423 pixel. Qualsiasi elemento collocato in questo spazio sarà visibile su telefoni, tablet, PC e televisori."
             },
             {
                 "question": "Qual è il peso massimo consentito per il file del banner?",

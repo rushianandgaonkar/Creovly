@@ -984,7 +984,7 @@ export const messagesDe: Messages = {
       },
     },
     warnings: {
-      bannerSafeZone: 'Nur der zentrale Bereich von 1235 × 338 Pixeln ist auf Smartphones und Tablets garantiert sichtbar.',
+      bannerSafeZone: 'Nur der zentrale Bereich von 1546 × 423 Pixeln ist auf Smartphones und Tablets garantiert sichtbar.',
       underSize: 'Das Ausgangsbild ist kleiner als das Zielformat. Ein Vergrößern kann zu Unschärfe führen.',
     },
   },
@@ -1992,7 +1992,7 @@ export const messagesDe: Messages = {
           {
             id: 'thumb-mobile',
             title: 'Schrift auf dem Thumbnail ist auf Smartphone-Displays gut lesbar',
-            description: 'Über 70 % der YouTube-Aufrufe erfolgen auf Mobilgeräten.',
+            description: 'Smartphones zeigen Thumbnails sehr klein an. Kurzer, großer Text ist besser lesbar.',
           },
           {
             id: 'shorts-overlay',

@@ -984,7 +984,7 @@ export const messagesKo: Messages = {
       },
     },
     warnings: {
-      bannerSafeZone: '스마트폰과 태블릿에서는 중앙의 1235 × 338 픽셀 영역만 잘림 없이 안전하게 표시됩니다.',
+      bannerSafeZone: '스마트폰과 태블릿에서는 중앙의 1546 × 423 픽셀 영역만 잘림 없이 안전하게 표시됩니다.',
       underSize: '원본 이미지가 목표 해상도보다 작습니다. 억지로 확대하면 화질이 깨져 보일 수 있습니다.',
     },
   },
@@ -1992,7 +1992,7 @@ export const messagesKo: Messages = {
           {
             id: 'thumb-mobile',
             title: '작은 스마트폰 화면에서도 썸네일 텍스트가 명확하게 읽히는지 확인',
-            description: 'YouTube 전체 시청의 70% 이상이 모바일 기기에서 발생합니다.',
+            description: '스마트폰에서는 썸네일이 작게 표시되므로 짧고 큰 글자가 더 읽기 쉽습니다.',
           },
           {
             id: 'shorts-overlay',

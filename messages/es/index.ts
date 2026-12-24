@@ -984,7 +984,7 @@ export const messagesEs: Messages = {
       },
     },
     warnings: {
-      bannerSafeZone: 'Solo el área central de 1235 × 338 píxeles es visible de forma garantizada en teléfonos y tabletas.',
+      bannerSafeZone: 'Solo el área central de 1546 × 423 píxeles es visible de forma garantizada en teléfonos y tabletas.',
       underSize: 'La imagen de origen es más pequeña que el lienzo objetivo. La ampliación puede restar nitidez.',
     },
   },
@@ -1992,7 +1992,7 @@ export const messagesEs: Messages = {
           {
             id: 'thumb-mobile',
             title: 'El texto de la miniatura es legible en pantallas móviles pequeñas',
-            description: 'Más del 70% de las reproducciones en YouTube ocurren en dispositivos móviles.',
+            description: 'Los móviles muestran las miniaturas en tamaño pequeño: un texto corto y grande se lee mejor.',
           },
           {
             id: 'shorts-overlay',

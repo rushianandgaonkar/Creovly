@@ -984,7 +984,7 @@ export const messagesIt: Messages = {
       },
     },
     warnings: {
-      bannerSafeZone: 'Solo l’area centrale di 1235 × 338 pixel è garantita visibile su smartphone e tablet.',
+      bannerSafeZone: 'Solo l’area centrale di 1546 × 423 pixel è garantita visibile su smartphone e tablet.',
       underSize: 'L’immagine di partenza è più piccola delle dimensioni finali. L’ingrandimento potrebbe sgranare la resa.',
     },
   },
@@ -1992,7 +1992,7 @@ export const messagesIt: Messages = {
           {
             id: 'thumb-mobile',
             title: 'Il testo della miniatura risulta perfettamente leggibile sugli smartphone',
-            description: 'Oltre il 70% delle visualizzazioni su YouTube avviene su dispositivi mobili.',
+            description: 'Gli smartphone mostrano le miniature in piccolo: un testo breve e grande si legge meglio.',
           },
           {
             id: 'shorts-overlay',
